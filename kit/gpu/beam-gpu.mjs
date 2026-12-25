@@ -4,6 +4,9 @@ import SHADERS from "xray:shaders";
 const RAYS = 4;
 const GRID = 64;
 const SHELL_MOTES = 8192;
+const GLOW = { film: 4, depth: 8 };
+const FINE = 512;
+const HAND = 96;
 const ADD = { color: { src: "one", dst: "one" }, alpha: { src: "one", dst: "one" } };
 const KEY = [-0.52, -0.7, -0.44];
 
@@ -258,6 +261,48 @@ function settleDown(px, w, h) {
   return out;
 }
 
+const alike = (a, b) => a.length === b.length && a.every((loop, i) => loop.length === b[i].length && loop.every((p, j) => p[0] === b[i][j][0] && p[1] === b[i][j][1]));
+function trim(f, span) {
+  const [, , w, h] = f.sdf.box, n = f.thin ? 1024 : Math.max(w, h) > span * 0.3 ? 512 : 256, lo = [Infinity, Infinity], hi = [-Infinity, -Infinity];
+  for (const loop of f.sdf.loops) for (const p of loop) for (const k of [0, 1]) { if (p[k] < lo[k]) lo[k] = p[k]; if (p[k] > hi[k]) hi[k] = p[k]; }
+  const wide = [hi[0] - lo[0], hi[1] - lo[1]], rim = Math.min(f.sdf.pad, Math.max(...wide) * 0.02 + 0.06 + (2 * Math.max(w, h)) / n), box = [lo[0] - rim, lo[1] - rim, wide[0] + 2 * rim, wide[1] + 2 * rim];
+  f.sdf.box = box;
+  f.sdf.resolution = Math.min(n, Math.max(32, Math.ceil((n * Math.max(box[2] / w, box[3] / h)) / 16) * 16));
+}
+export function ready(prepared, kit) {
+  const { sorted, runs } = lineUp(prepared, kit);
+  const isPrism = (h) => h.faces.length === 1 && !(h.wall > 0) && !h.faces[0].kind && h.faces[0].plane < 3;
+  const scanned = (h) => h.faces.some((f) => f.kind && f.kind < 5), scans = prepared.hulls.filter(scanned), hulls = [...prepared.hulls.filter(isPrism), ...prepared.hulls.filter((h) => !isPrism(h) && !scanned(h)), ...scans];
+  const span = Math.max(...[0, 1, 2].map((k) => prepared.bounds.max[k] - prepared.bounds.min[k]));
+  const reliefs = [], outlines = [], towers = [], finer = [], lines = [], traces = [], known = new Map();
+  let size32 = 0, from_ = 0;
+  for (const h of hulls) for (const f of h.inner ? [...h.faces, h.inner] : h.faces) if (f.kind) { f.fine = { box: f.sdf.box, resolution: FINE }; f.slot = size32; size32 += FINE ** 2; reliefs.push(f); }
+  for (const h of hulls) for (const f of h.faces) if (!f.kind) {
+    if (!f.sdf.traced) trim(f, span);
+    const key = `${f.sdf.resolution} ${f.sdf.box}`, twin = known.get(key)?.find((g) => alike(g.sdf.loops, f.sdf.loops));
+    if (twin) { f.slot = twin.slot; f.twin = twin; } else { f.slot = size32; size32 += f.sdf.resolution ** 2; known.set(key, [...(known.get(key) ?? []), f]); }
+    outlines.push(f);
+  }
+  for (const h of hulls) for (const f of h.faces) if (f.kind && f.kind < 5) { const data = tower(f, h.wall); towers.push({ at: size32, data }); f.towerAt = size32; size32 += data.length; }
+  const rough = new Float32Array(reliefs.reduce((sum, f) => sum + f.sdf.resolution ** 2, 0));
+  for (const f of reliefs) { rough.set(f.sdf.data, from_); finer.push({ from_, n: f.sdf.resolution, at: f.slot, m: FINE }); from_ += f.sdf.resolution ** 2; }
+  for (const f of outlines) {
+    if (f.twin) continue;
+    const first = lines.length / 4;
+    for (const loop of f.sdf.loops) loop.forEach((p, i) => { const q = loop[(i + 1) % loop.length]; lines.push(p[0], p[1], q[0], q[1]); });
+    traces.push({ box: f.sdf.box, first, count: lines.length / 4 - first, at: f.slot, n: f.sdf.resolution });
+  }
+  const packed = new Float32Array(Math.max(1, hulls.length) * 56);
+  hulls.forEach((h, k) => {
+    const opens = kit.beamOpens(h), none = opens.length || h.faces.some((f) => f.cap) ? -1 : -2, at = k * 56;
+    const lo = h.min.map((v, i) => Math.max(v, h.tight.min[i] - 0.02 * (h.tight.max[i] - h.tight.min[i]) - 0.05)), hi = h.max.map((v, i) => Math.min(v, h.tight.max[i] + 0.02 * (h.tight.max[i] - h.tight.min[i]) + 0.05));
+    packed.set([...lo, h.inner?.wall ?? h.wall, ...hi, h.fillet, h.mu, kit.beamBlend(h.photo, h.base), h.part, h.faces.length, ...(opens[0] ?? [none, 0, 0, 0]), ...(opens[1] ?? [-1, 0, 0, 0])], at);
+    if (opens[0]?.[0] < 0) packed[at + 12] = -1;
+    h.faces.forEach((f, i) => packed.set([...f.sdf.box, f.centre, f.kind === 5 ? f.half * 1.0005 + 0.01 : f.half, f.plane, f.trim ? 6 : f.kind ?? 0, f.slot, (f.fine ?? f.sdf).resolution, !i && h.inner ? h.inner.slot : f.towerAt ?? 0, f.kind === 5 ? (h.wall > 0 && i === 0 && h.faces.every((g, j) => !j || g.trim) && opens.length === 0 ? 3 : 2) : f.thin ? 1 : 0], at + 20 + i * 12));
+  });
+  return { sorted, runs, motes: scatterPoints(prepared, kit), scans: scans.length, plain: hulls.length - scans.length, flats: prepared.hulls.filter(isPrism).length, total: hulls.length, size32, outlines, towers, rough, finer, edges: new Float32Array(lines), traces, packed };
+}
+
 export async function mount(canvas, prepared, options, kit) {
   const adapter = await supported();
   if (!adapter) throw new Error("no WebGPU");
@@ -269,58 +314,40 @@ export async function mount(canvas, prepared, options, kit) {
   const faults = [];
   gpu.onError((e) => { faults.push(e); console.error("x-ray gpu:", e.code ?? "", e.where ?? "", e.message ?? e, e.cause?.message ?? "", JSON.stringify(e.detail ?? {})); });
   const linear = sampler(gpu, { minFilter: "linear", magFilter: "linear", addressModeU: "clamp-to-edge", addressModeV: "clamp-to-edge", addressModeW: "clamp-to-edge" });
-  const tune = Object.assign({}, kit.BEAM_TUNE, { samples: 256 }, options.tune ?? {});
+  const tune = Object.assign({}, kit.BEAM_TUNE, { samples: 96 }, options.tune ?? {});
 
-  const { sorted, runs } = lineUp(prepared, kit);
+  const { sorted, runs, motes, scans, plain, flats, total, size32, outlines, towers, rough, finer, edges, traces, packed } = prepared.ready ?? ready(prepared, kit);
   const solids = storage(gpu, sorted.byteLength, "read");
   solids.write(sorted);
-
-  const isPrism = (h) => h.faces.length === 1 && !(h.wall > 0) && !h.faces[0].kind && h.faces[0].plane < 3;
-  const scanned = (h) => h.faces.some((f) => f.kind && f.kind < 5), scans = prepared.hulls.filter(scanned), hulls = [...prepared.hulls.filter(isPrism), ...prepared.hulls.filter((h) => !isPrism(h) && !scanned(h)), ...scans], plain = hulls.length - scans.length;
-  const flats = prepared.hulls.filter(isPrism).length;
-  const span = Math.max(...[0, 1, 2].map((k) => prepared.bounds.max[k] - prepared.bounds.min[k]));
-  const FINE = 512;
-  const reliefs = [], outlines = [];
-  let size32 = 0;
-  for (const h of hulls) for (const f of h.inner ? [...h.faces, h.inner] : h.faces) if (f.kind) { f.fine = { box: f.sdf.box, resolution: FINE }; f.slot = size32; size32 += FINE ** 2; reliefs.push(f); }
-  for (const h of hulls) for (const f of h.faces) if (!f.kind) { if (!f.sdf.traced) f.sdf.resolution = f.thin ? 1024 : Math.max(f.sdf.box[2], f.sdf.box[3]) > span * 0.3 ? 512 : 256; f.slot = size32; size32 += f.sdf.resolution ** 2; outlines.push(f); }
-  for (const h of hulls) for (const f of h.faces) if (f.kind && f.kind < 5) { f.tower = tower(f, h.wall); f.towerAt = size32; size32 += f.tower.length; }
   const fields = storage(gpu, Math.max(16, size32 * 4), "read-write");
-  for (const f of reliefs) if (f.tower) { fields.write(f.tower, f.towerAt * 4); delete f.tower; }
-  if (reliefs.length) {
-    const jobs = [], rough = new Float32Array(reliefs.reduce((sum, f) => sum + f.sdf.resolution ** 2, 0));
-    let from_ = 0;
-    for (const f of reliefs) { rough.set(f.sdf.data, from_); jobs.push({ from_, n: f.sdf.resolution, at: f.slot, m: FINE }); from_ += f.sdf.resolution ** 2; }
+  for (const t of towers) fields.write(t.data, t.at * 4);
+  if (finer.length) {
     const coarse = storage(gpu, rough.byteLength, "read");
     coarse.write(rough);
     const refineField = compute(gpu, SHADERS.finer, { label: "finer", set: { rough: coarse, fields } });
-    frame(gpu, (f) => f.computePass((pass) => { for (const job of jobs) { refineField.set({ job }); pass.dispatch(refineField, FINE / 16, FINE / 16); } }));
+    frame(gpu, (f) => f.computePass((pass) => { for (const job of finer) { refineField.set({ job }); pass.dispatch(refineField, FINE / 16, FINE / 16); } }));
   }
-  if (outlines.length) {
-    const edges = [], jobs = [];
-    for (const f of outlines) {
-      const first = edges.length / 4;
-      for (const loop of f.sdf.loops) loop.forEach((p, i) => { const q = loop[(i + 1) % loop.length]; edges.push(p[0], p[1], q[0], q[1]); });
-      jobs.push({ box: f.sdf.box, first, count: edges.length / 4 - first, at: f.slot, n: f.sdf.resolution });
-    }
-    const lines = storage(gpu, edges.length * 4, "read");
-    lines.write(new Float32Array(edges));
+  let learning = null;
+  const unlearnt = outlines.filter((f) => !f.sdf.traced);
+  for (const f of unlearnt) f.sdf.waiting = true;
+  const learn = () => (learning ??= (async () => {
+    if (!unlearnt.length) return false;
+    const own = unlearnt.filter((f) => !f.twin), small = storage(gpu, own.length * HAND ** 2 * 4, "read-write"), shrink = compute(gpu, SHADERS.finer, { label: "hand", set: { rough: fields, fields: small } });
+    frame(gpu, (f) => f.computePass((pass) => own.forEach((o, i) => { shrink.set({ job: { from_: o.slot, n: o.sdf.resolution, at: i * HAND ** 2, m: HAND } }); pass.dispatch(shrink, HAND / 16, HAND / 16); })));
+    const all = new Float32Array(await small.read());
+    small.destroy?.(); shrink.dispose?.();
+    own.forEach((f, i) => Object.assign(f.sdf, { data: all.subarray(i * HAND ** 2, (i + 1) * HAND ** 2), resolution: HAND, waiting: false }));
+    for (const f of unlearnt) if (f.twin) Object.assign(f.sdf, { data: f.twin.sdf.data, resolution: f.twin.sdf.resolution, waiting: false });
+    return true;
+  })().catch(() => false));
+  if (traces.length) {
+    const lines = storage(gpu, edges.byteLength, "read");
+    lines.write(edges);
     const trace = compute(gpu, SHADERS.trace, { label: "trace", set: { edges: lines, fields } });
-    frame(gpu, (f) => f.computePass((pass) => { for (const job of jobs) { trace.set({ job }); pass.dispatch(trace, Math.ceil(job.n / 16), Math.ceil(job.n / 16)); } }));
-    fields.read().then((raw) => { const all = new Float32Array(raw); for (const f of outlines) if (!f.sdf.traced) f.sdf.data = all.slice(f.slot, f.slot + f.sdf.resolution ** 2); }).catch(() => {});
+    frame(gpu, (f) => f.computePass((pass) => { for (const job of traces) { trace.set({ job }); pass.dispatch(trace, Math.ceil(job.n / 16), Math.ceil(job.n / 16)); } }));
   }
-  const packed = new Float32Array(Math.max(1, hulls.length) * 56);
-  hulls.forEach((h, k) => {
-    const opens = kit.beamOpens(h), none = opens.length || h.faces.some((f) => f.cap) ? -1 : -2, at = k * 56;
-    const lo = h.min.map((v, i) => Math.max(v, h.tight.min[i] - 0.02 * (h.tight.max[i] - h.tight.min[i]) - 0.05)), hi = h.max.map((v, i) => Math.min(v, h.tight.max[i] + 0.02 * (h.tight.max[i] - h.tight.min[i]) + 0.05));
-    packed.set([...lo, h.inner?.wall ?? h.wall, ...hi, h.fillet, h.mu, kit.beamBlend(h.photo, h.base), h.part, h.faces.length, ...(opens[0] ?? [none, 0, 0, 0]), ...(opens[1] ?? [-1, 0, 0, 0])], at);
-    if (opens[0]?.[0] < 0) packed[at + 12] = -1;
-    h.faces.forEach((f, i) => packed.set([...f.sdf.box, f.centre, f.kind === 5 ? f.half * 1.0005 + 0.01 : f.half, f.plane, f.trim ? 6 : f.kind ?? 0, f.slot, (f.fine ?? f.sdf).resolution, !i && h.inner ? h.inner.slot : f.towerAt ?? 0, f.kind === 5 ? (h.wall > 0 && i === 0 && h.faces.every((g, j) => !j || g.trim) && opens.length === 0 ? 3 : 2) : f.thin ? 1 : 0], at + 20 + i * 12));
-  });
   const hullBuffer = storage(gpu, packed.byteLength, "read");
   hullBuffer.write(packed);
-
-  const motes = scatterPoints(prepared, kit);
   const moteBuffer = storage(gpu, motes.byteLength, "read");
   moteBuffer.write(motes);
   const cells = storage(gpu, GRID ** 3 * 8, "read-write");
@@ -329,7 +356,7 @@ export async function mount(canvas, prepared, options, kit) {
 
   const pass4 = (label, shader, extra = {}) => runs.map((r) => ({ d: draw(gpu, { label: `${label}-${r.type}`, shader, vertices: 6, instances: r.count, firstInstance: r.first, blend: ADD, depth: false, constants: { TYPE: r.type }, set: { solids, ...extra } }) }));
   const shellDraw = (label, shader, first, count, constants, extra = {}) => (count ? [{ d: draw(gpu, { label, shader, vertices: 6, instances: count, firstInstance: first, blend: ADD, depth: false, ...(constants ? { constants } : {}), set: { hulls: hullBuffer, fields, ...extra } }) }] : []);
-  const scanDraw = (label, shader, constants, extra) => [false, true].flatMap((fine) => shellDraw(fine ? `${label}-fine` : label, shader, plain, scans.length, { ...constants, RELIEF: fine }, extra).map((x) => ({ ...x, fine })));
+  const scanDraw = (label, shader, constants, extra) => [false, true].flatMap((fine) => shellDraw(fine ? `${label}-fine` : label, shader, plain, scans, { ...constants, RELIEF: fine }, extra).map((x) => ({ ...x, fine })));
   const film = [...pass4("part", SHADERS.partFilm), ...shellDraw("plates", SHADERS.shellFilm, 0, flats, { PRISM: true, LIST: false }), ...shellDraw("shells", SHADERS.shellFilm, flats, plain - flats, { PRISM: false, LIST: false }), ...scanDraw("scans", SHADERS.shellFilm, { PRISM: false, LIST: false })];
   const slabs = [...pass4("part-slabs", SHADERS.partSlabs), ...shellDraw("shell-slabs", SHADERS.shellSlabs, 0, plain), ...scanDraw("scan-slabs", SHADERS.shellSlabs, {})];
   const shade = [...pass4("part-shade", SHADERS.partShade, { lit, linear }), ...shellDraw("shell-shade", SHADERS.shellShade, 0, plain, null, { lit, linear }), ...scanDraw("scan-shade", SHADERS.shellShade, {}, { lit, linear })];
@@ -342,6 +369,8 @@ export async function mount(canvas, prepared, options, kit) {
 
   const expose = effect(gpu, SHADERS.expose, { label: "expose", blend: ADD });
   const stack = effect(gpu, SHADERS.stack, { label: "stack", blend: ADD });
+  const glow = effect(gpu, SHADERS.glow, { label: "glow", blend: ADD });
+  const dark = target(gpu, { size: [1, 1], format: "r16float" });
   const read = effect(gpu, SHADERS.read, { label: "read" });
   const mean = effect(gpu, SHADERS.mean, { label: "mean" });
   const spread = effect(gpu, SHADERS.spread, { label: "spread", set: { linear } });
@@ -357,7 +386,7 @@ export async function mount(canvas, prepared, options, kit) {
     const at = (k) => [Math.max(1, Math.round(w / k)), Math.max(1, Math.round(h / k))];
     const hazeSize = [Math.max(8, Math.round((w / Math.max(w, h)) * 112)), Math.max(8, Math.round((h / Math.max(w, h)) * 112))];
     return {
-      w, h, hazeSize,
+      w, h, vw: w, vh: h, hazeSize,
       dens: target(gpu, { size: [w, h], colors: [{ format: deep }, { format: deep }, { format: half }] }),
       sum: target(gpu, { size: [w, h], format: deep }),
       s: target(gpu, { size: [w, h], format: half }),
@@ -367,20 +396,26 @@ export async function mount(canvas, prepared, options, kit) {
       haze: texture(gpu, { kind: "2d", size: hazeSize, format: half, usage: ["storage_binding", "texture_binding"], label: "haze" }),
       scatter: compute(gpu, SHADERS.scatter, { label: "scatter", entry: "cs_main", set: { mass, lit, linear } }),
       show: compute(gpu, SHADERS.scatter, { label: "haze", entry: "cs_show" }),
-      slabs: null, shade: null, count: 0, puffs: 0,
+      slabs: null, shade: null, glow: null, count: 0, puffs: 0, glows: 0,
     };
   };
+  const into = (t, to, clear) => ({ target: to, ...(clear === undefined ? {} : { clear }), ...(t.vw === t.w && t.vh === t.h ? {} : { viewport: { width: (to.size[0] * t.vw) / t.w, height: (to.size[1] * t.vh) / t.h } }) });
   const relievo = (t) => { t.slabs ??= target(gpu, { size: [t.w, t.h], colors: [{ format: half }, { format: half }, { format: half }, { format: half }] }); t.shade ??= target(gpu, { size: [t.w, t.h], colors: [{ format: half }, { format: half }] }); };
-  const drain = (t) => { if (!t) return; for (const x of [t.dens, t.sum, t.s, t.n0, t.n1, t.f0, t.f1, t.slabs, t.shade]) x?.destroy?.(); t.tally.destroy?.(); t.haze.destroy?.(); t.scatter.dispose(); t.show.dispose(); };
+  const drain = (t) => { if (!t) return; for (const x of [t.dens, t.sum, t.s, t.n0, t.n1, t.f0, t.f1, t.slabs, t.shade, t.glow]) x?.destroy?.(); t.tally.destroy?.(); t.haze.destroy?.(); t.scatter.dispose(); t.show.dispose(); };
   let main = null, small = null, size = { w: 0, h: 0 }, held = null, cloud = "", piled = null;
 
   function resize(w, h) {
     if (size.w === w && size.h === h) return;
     size = { w, h };
-    canvas.width = w; canvas.height = h;
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
     screen.resize([w, h]);
     drain(main);
     main = tier(w, h);
+  }
+  function doze() {
+    drain(main); drain(small);
+    main = small = null; size = { w: 0, h: 0 };
   }
   const box = { lo: [0, 0, 0], cell: [1, 1, 1] };
   function gridOf(state) {
@@ -390,7 +425,7 @@ export async function mount(canvas, prepared, options, kit) {
     box.lo = lo.map((v, k) => v - (hi[k] - v) * 0.02);
   }
   function setScene(t, held, k, moving, uniforms) {
-    const { state, frame: fr } = held, scale = state.scale * (t.w / size.w), ox = state.offset[0] * (t.w / size.w), oy = state.offset[1] * (t.h / size.h);
+    const { state, frame: fr } = held, scale = state.scale * (t.vw / size.w), ox = state.offset[0] * (t.vw / size.w), oy = state.offset[1] * (t.vh / size.h);
     const spot = Math.min(0.03 * fr.half, (tune.focus * (state.dpr ?? 1) * fr.reach) / (state.scale * 2.1 * Math.max(1e-3, fr.deep)));
     const rays = [];
     for (let i = 0; i < RAYS; i++) {
@@ -401,8 +436,8 @@ export async function mount(canvas, prepared, options, kit) {
     const mid = (fr.zLo + fr.zHi) / 2, rows = fr.rows;
     const scene = {
       r0: [...rows[0], 0], r1: [...rows[1], 0], r2: [...rows[2], 0],
-      cone: [fr.zs, fr.zd, fr.reach, fr.mag], view: [scale, ox, oy, moving ? 1 : 2], axis: [fr.axis[0], fr.axis[1], spot, state.dpr ?? 1],
-      size: [t.w, t.h, mid - fr.deep, mid + fr.deep], cue: [state.cue ?? 0, mid, 2 / Math.max(1e-3, fr.zHi - fr.zLo), moving && state.thin ? 2 : RAYS],
+      cone: [fr.zs, fr.zd, fr.reach, fr.mag], view: [scale, ox, oy, moving ? 1 : 2], axis: [fr.axis[0], fr.axis[1], spot, ((state.dpr ?? 1) * t.vw) / t.w],
+      size: [t.vw, t.vh, mid - fr.deep, mid + fr.deep], cue: [state.cue ?? 0, mid, 2 / Math.max(1e-3, fr.zHi - fr.zLo), moving && state.thin ? 2 : RAYS],
       look: [ep, ec, 1 / Math.max(0.05, (state.exposure?.window ?? 2) * 2.3), moving ? 3 : 1.6], more: [2 * tune.thin, 0, 0, 0], rays,
     };
     const len = Math.hypot(...KEY);
@@ -413,6 +448,7 @@ export async function mount(canvas, prepared, options, kit) {
     return uniforms;
   }
   const give = (list, values) => { for (const x of list) x.d.set(values); };
+  const glowing = (t) => ({ sum: t.sum.color, count: [t.count, held?.glow ? t.glows : 0, held?.state.colours.mode === "riso" ? 1 : 0, 0], glow: (t.glow ?? dark).color });
   function haul(f, u) {
     const key = JSON.stringify(held.state.shifts ?? {}) + held.frame.rows.flat().map((v) => v.toFixed(4)).join() + held.state.kv;
     if (key === cloud) return;
@@ -423,7 +459,7 @@ export async function mount(canvas, prepared, options, kit) {
         const n = motes.length / 8;
         clear.set({ grid: u.grid }); pass.dispatch(clear, Math.ceil((GRID ** 3 * 2) / 256));
         drop.set({ parts: u.parts, grid: u.grid }); pass.dispatch(drop, Math.ceil(n / 256));
-        if (hulls.length) { dropShells.set({ parts: u.parts, grid: u.grid }); pass.dispatch(dropShells, SHELL_MOTES / 128, hulls.length); }
+        if (total) { dropShells.set({ parts: u.parts, grid: u.grid }); pass.dispatch(dropShells, SHELL_MOTES / 128, total); }
         settle.set({}); pass.dispatch(settle, GRID / 4, GRID / 4, GRID / 4);
       }
       march.set({ scene: u.scene, grid: u.grid }); pass.dispatch(march, GRID / 4, GRID / 4, GRID / 4);
@@ -447,76 +483,112 @@ export async function mount(canvas, prepared, options, kit) {
     for (let i = 0; i < passes; i++) {
       setScene(t, held, t.count, moving, u);
       give(film, { scene: u.scene, parts: u.parts });
-      f.pass({ target: t.dens, clear: [0, 0, 0, 0] }, (p) => { for (const x of film) if (x.fine === undefined || x.fine === fine) p.draw(x.d); });
+      f.pass(into(t, t.dens, [0, 0, 0, 0]), (p) => { for (const x of film) if (x.fine === undefined || x.fine === fine) p.draw(x.d); });
       expose.set({ beam: { bins: u.bins }, tp: t.dens.colors[0], tc: t.dens.colors[1], tk: t.dens.colors[2] });
-      f.pass({ target: t.sum, clear: t.count === 0 ? [0, 0, 0, 0] : false }, expose);
+      f.pass(into(t, t.sum, t.count === 0 ? [0, 0, 0, 0] : false), expose);
       t.count++;
     }
   }
   function reliefInto(f, t, passes, moving) {
     relievo(t);
-    const u = {}, fine = !moving && scans.length < 5 && aslant();
+    const u = {}, fine = !moving && scans < 5 && aslant();
     for (let i = 0; i < passes; i++) {
       setScene(t, held, t.count, moving, u);
       u.scene.rays = u.scene.rays.map(() => u.scene.rays[t.count % RAYS]);
       give(slabs, { scene: u.scene, parts: u.parts });
-      f.pass({ target: t.slabs, clear: [0, 0, 0, 0] }, (p) => { for (const x of slabs) if (x.fine === undefined || x.fine === fine) p.draw(x.d); });
+      f.pass(into(t, t.slabs, [0, 0, 0, 0]), (p) => { for (const x of slabs) if (x.fine === undefined || x.fine === fine) p.draw(x.d); });
       give(shade, { scene: u.scene, parts: u.parts, grid: u.grid, sa: t.slabs.colors[0], sb: t.slabs.colors[1], sc: t.slabs.colors[2], sd: t.slabs.colors[3] });
-      f.pass({ target: t.shade, clear: [0, 0, 0, 0] }, (p) => { for (const x of shade) if (x.fine === undefined || x.fine === fine) p.draw(x.d); });
-      stack.set({ sa: t.slabs.colors[0], sb: t.slabs.colors[1], sc: t.slabs.colors[2], sd: t.slabs.colors[3], ta: t.shade.colors[0], tb: t.shade.colors[1], turn: [t.count, 22 * (held.state.dpr ?? 1), held.state.colours.mode === "riso" ? 1 : 0, 12 * tune.edge] });
-      f.pass({ target: t.sum, clear: t.count === 0 ? [0, 0, 0, 0] : false }, stack);
+      f.pass(into(t, t.shade, [0, 0, 0, 0]), (p) => { for (const x of shade) if (x.fine === undefined || x.fine === fine) p.draw(x.d); });
+      stack.set({ sa: t.slabs.colors[0], sb: t.slabs.colors[1], sc: t.slabs.colors[2], sd: t.slabs.colors[3], ta: t.shade.colors[0], tb: t.shade.colors[1], turn: [t.count, (22 * (held.state.dpr ?? 1) * t.vw) / t.w, held.state.colours.mode === "riso" ? 1 : 0, 12 * tune.edge] });
+      f.pass(into(t, t.sum, t.count === 0 ? [0, 0, 0, 0] : false), stack);
       t.count++;
     }
   }
-  const smooth = (f, from, to, x, y) => { blur.set({ src: from.color, step: [x, y, to.size[0], to.size[1]] }); f.pass(to, blur); };
-  function soften(f, t) {
-    read.set({ sum: t.sum.color, count: t.count });
-    f.pass(t.s, read);
-    spread.set({ src: t.s.color, size: [t.w, t.h, t.n0.size[0], t.n0.size[1]] });
-    f.pass(t.n0, spread);
-    smooth(f, t.n0, t.n1, 1, 0); smooth(f, t.n1, t.n0, 0, 1);
-    smooth(f, t.n0, t.f0, 1, 0); smooth(f, t.f0, t.f1, 0, 1); smooth(f, t.f1, t.f0, 1.6, 0); smooth(f, t.f0, t.f1, 0, 1.6);
+  function glowInto(f, t, passes) {
+    t.glow ??= target(gpu, { size: [t.w, t.h], format: "r16float" });
+    const u = {}, relit = held.state.look === "depth", list = relit ? shade : film, on = relit ? t.shade : t.dens;
+    for (let i = 0; i < passes; i++) {
+      setScene(t, held, t.glows, false, u);
+      u.scene.more = [2 * tune.thin, 1, 0, 0];
+      if (relit) u.scene.rays = u.scene.rays.map(() => u.scene.rays[t.glows % RAYS]);
+      give(list, { scene: u.scene, parts: held.glow, ...(relit ? { grid: u.grid, sa: t.slabs.colors[0], sb: t.slabs.colors[1], sc: t.slabs.colors[2], sd: t.slabs.colors[3] } : {}) });
+      f.pass({ target: on, clear: [0, 0, 0, 0] }, (p) => { for (const x of list) if (!x.fine) p.draw(x.d); });
+      glow.set({ beam: { bins: u.bins.map((b) => [b[0], b[1], b[2], relit ? 1 : 0]) }, hot: on.colors[relit ? 0 : 2] });
+      f.pass({ target: t.glow, clear: t.glows === 0 ? [0, 0, 0, 0] : false }, glow);
+      t.glows++;
+    }
   }
-  function develop(f, t) {
+  const smooth = (f, t, from, to, x, y) => { blur.set({ src: from.color, step: [x, y, to.size[0], to.size[1]] }); f.pass(into(t, to), blur); };
+  function soften(f, t, again) {
+    read.set(glowing(t));
+    f.pass(into(t, t.s), read);
+    if (!again) return;
+    spread.set({ src: t.s.color, size: [t.w, t.h, t.n0.size[0], t.n0.size[1]] });
+    f.pass(into(t, t.n0), spread);
+    smooth(f, t, t.n0, t.n1, 1, 0); smooth(f, t, t.n1, t.n0, 0, 1);
+    smooth(f, t, t.n0, t.f0, 1, 0); smooth(f, t, t.f0, t.f1, 0, 1); smooth(f, t, t.f1, t.f0, 1.6, 0); smooth(f, t, t.f0, t.f1, 0, 1.6);
+  }
+  function develop(f, t, again = true) {
     const { state } = held, c = state.colours, four = (v) => [...v, 0];
     const look = {
       size: [t.w, t.h, state.dpr ?? 1, tune.seed], tone: [state.exposure?.window ?? 2, state.exposure?.toe ?? 2.6, tune.sharpen, state.exposure?.gain ?? 1], mix: [c.light ? 1 : 0, c.mode === "riso" ? 2 : c.mode === "material" ? 1 : 0, tune.grain, tune.even],
-      ramp: c.ramp.map(four), mat: c.mat.map(four), accent: four(c.accent), more: [tune.thin, 0, 0, 0],
+      ramp: c.ramp.map(four), mat: c.mat.map(four), accent: four(c.accent), more: [tune.thin, t.vw / t.w, t.vh / t.h, t.vw < t.w ? 1 : 0],
     };
     if (state.look === "depth") {
-      mean.set({ sum: t.sum.color, count: t.count });
-      f.pass(t.s, mean);
-      smooth(f, t.s, t.n1, 1, 0); smooth(f, t.n1, t.n0, 0, 1);
-      smooth(f, t.n0, t.f0, 1, 0); smooth(f, t.f0, t.f1, 0, 1); smooth(f, t.f1, t.f0, 1.6, 0); smooth(f, t.f0, t.f1, 0, 1.6);
+      mean.set(glowing(t));
+      f.pass(into(t, t.s), mean);
+      smooth(f, t, t.s, t.n1, 1, 0); smooth(f, t, t.n1, t.n0, 0, 1);
+      smooth(f, t, t.n0, t.f0, 1, 0); smooth(f, t, t.f0, t.f1, 0, 1); smooth(f, t, t.f1, t.f0, 1.6, 0); smooth(f, t, t.f0, t.f1, 0, 1.6);
       relief.set({ film: look, sharp: t.s.color, near: t.n0.color, far: t.f1.color });
       f.pass(screen, relief);
       return;
     }
-    soften(f, t);
+    soften(f, t, again);
     print.set({ film: look, sharp: t.s.color, near: t.n0.color, far: t.f1.color, haze: t.haze });
     f.pass(screen, print);
   }
   function shoot(passes, moving) {
+    const lights = unlit() ? 1 : 0;
     frame(gpu, (f) => {
-      const u = setScene(main, held, main.count, moving, {}), deepLook = held.state.look === "depth";
-      haul(f, u);
-      if (deepLook) reliefInto(f, main, passes, moving);
-      else { if (main.puffs < 160) puff(f, main, u, moving ? 1 : 2); exposeInto(f, main, passes, moving); }
-      develop(f, main);
+      if (passes > 0) {
+        const u = setScene(main, held, main.count, moving, {});
+        haul(f, u);
+        if (held.state.look === "depth") reliefInto(f, main, passes, moving);
+        else { if (main.puffs < 160) puff(f, main, u, moving ? 1 : 2); exposeInto(f, main, passes, moving); }
+      }
+      if (lights > 0) glowInto(f, main, lights);
+      develop(f, main, passes > 0);
     });
   }
-  const hold = (state) => { held = { state, frame: kit.beamFrame(prepared, state, size, tune) }; gridOf(state); };
+  const glowOf = ({ moving, tint }, { parts }) => (moving || !tint?.length ? null : Array.from({ length: 160 }, (_, i) => [parts[i * 4], parts[i * 4 + 1], parts[i * 4 + 2], tint.includes(prepared.parts[i]) ? 1 : 0]));
+  const hold = (state) => {
+    const fr = kit.beamFrame(prepared, state.moving ? state : { ...state, tint: null }, size, tune);
+    held = { state, frame: fr, glow: glowOf(state, fr) };
+    gridOf(state);
+  };
   const limit = () => Math.ceil(tune.samples / (held?.state.look === "depth" ? 2 : RAYS));
   function render(state, passes = 1) {
     if (!main) return;
     hold(state);
-    main.count = 0; main.puffs = 0;
+    const ease = state.moving ? Math.min(1, state.ease ?? 1) : 1;
+    main.vw = Math.max(1, Math.round(main.w * ease)); main.vh = Math.max(1, Math.round(main.h * ease));
+    main.count = main.puffs = main.glows = 0;
     shoot(passes, !!state.moving);
   }
+  function tint(parts) {
+    if (!main?.count || !held || held.state.moving) return false;
+    held.state = { ...held.state, tint: parts };
+    held.glow = glowOf(held.state, held.frame);
+    main.glows = 0;
+    shoot(0, false);
+    return true;
+  }
+  const unlit = () => !!held?.glow && main.glows < (held.state.look === "depth" ? GLOW.depth : GLOW.film);
+  const done = () => !main || (main.count >= limit() && !unlit());
   function refine(passes = 1) {
-    if (!held || main.count >= limit()) return false;
+    if (!held || done()) return false;
     shoot(Math.min(passes, limit() - main.count), false);
-    return main.count < limit();
+    return !done();
   }
   async function meter(state) {
     if (!main) return null;
@@ -530,7 +602,7 @@ export async function mount(canvas, prepared, options, kit) {
       haul(f, u);
       puff(f, t, u, 6);
       exposeInto(f, t, 4, false);
-      read.set({ sum: t.sum.color, count: t.count });
+      read.set(glowing(t));
       f.pass(t.s, read);
       gauge.set({ sharp: t.s.color, haze: t.haze, cells: out });
       f.computePass((pass) => pass.dispatch(gauge, Math.ceil(w / 8), Math.ceil(h / 8)));
@@ -547,7 +619,7 @@ export async function mount(canvas, prepared, options, kit) {
     frame(gpu, (f) => {
       haul(f, setScene(t, held, 0, false, {}));
       reliefInto(f, t, 4, false);
-      mean.set({ sum: t.sum.color, count: t.count });
+      mean.set(glowing(t));
       f.pass(t.s, mean);
       gaugeDepth.set({ sharp: t.s.color, cells: out });
       f.computePass((pass) => pass.dispatch(gaugeDepth, Math.ceil(w / 8), Math.ceil(h / 8)));
@@ -565,15 +637,16 @@ export async function mount(canvas, prepared, options, kit) {
   for (const x of film) everything.push(x.d.compile(main.dens));
   everything.push(expose.compile(main.sum), read.compile(main.s), spread.compile(main.n0), blur.compile(main.n0), print.compile(screen));
   await Promise.all(everything);
-  const warm = Promise.all([...slabs.map((x) => x.d.compile(main.slabs)), ...shade.map((x) => x.d.compile(main.shade)), stack.compile(main.sum), mean.compile(main.s), relief.compile(screen)]);
+  const warm = Promise.all([...slabs.map((x) => x.d.compile(main.slabs)), ...shade.map((x) => x.d.compile(main.shade)), stack.compile(main.sum), mean.compile(main.s), relief.compile(screen), glow.compile(dark)]);
   warm.catch(() => {});
   return {
-    kind: "webgpu", gpu, resize, render, refine, meter, warm, faults,
+    kind: "webgpu", gpu, resize, render, refine, tint, meter, learn, doze, warm, faults,
     rayAt: (px, py) => (held ? kit.beamRay(held, px, py) : null),
     settled: () => gpu.device.queue.gpu?.onSubmittedWorkDone?.() ?? gpu.settled(),
     destroy() { drain(main); drain(small); gpu.dispose(); },
     lost: gpu.lost,
-    get samples() { return main.count * (held?.state.look === "depth" ? 1 : RAYS); },
-    get done() { return main.count >= limit(); },
+    get samples() { return (main?.count ?? 0) * (held?.state.look === "depth" ? 1 : RAYS); },
+    get share() { return (main?.count ?? 0) / limit(); },
+    get done() { return done(); },
   };
 }

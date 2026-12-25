@@ -2,6 +2,23 @@
 
 What changed, newest first. There are no version numbers yet; each cut has a date.
 
+## 2026-12-25, twenty-fourth cut
+
+The figures and the site ask much less of the computer. The finished pictures are the same.
+
+### Changed
+
+- Pointing at a part draws only that part instead of the whole picture, and finding the part takes under half a millisecond instead of up to ten.
+- A figure stops working when it is finished. On the site the opening sway runs once and doesn't come back, and refinement needs 24 passes instead of 40 (48 instead of 80 in Depth) and leaves room for the rest of the page.
+- On 120 Hz screens moving pictures come at an even 60 a second instead of an uneven 60 to 120. The heaviest figures still turn at 35 to 45 in Depth.
+- Dragging no longer builds new buffers at every start and stop, and moving pictures are enlarged with a sharper filter.
+- On the site, figures and the home page's engine are prepared in a worker, so the page doesn't stop while they load: up to 0.36 s each before, nothing now. A figure starts when you stop near it, one at a time.
+- Outline maps no longer store the empty margin round a part, and figures out of sight give their memory back. The home page used 2.9 GB of graphics memory after its three figures and now uses 1.6.
+
+### Fixed
+
+- A picture could count as finished before its exposure had been measured, and was then a shade too dark or too light in a capture.
+
 ## 2026-12-25, twenty-third cut
 
 ### Added

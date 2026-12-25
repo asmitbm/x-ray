@@ -6,7 +6,9 @@ struct Shell {
 @vertex fn vs_main(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> Shell {
   let lo = hulls[ii].lo.xyz;
   let hi = hulls[ii].hi.xyz;
-  let st = partOf(hulls[ii].m.z).xyz;
+  let own = partOf(hulls[ii].m.z);
+  let st = own.xyz;
+  if (scene.more.y > 0.5 && own.w < 0.5) { var none: Shell; none.at = vec4f(2.0, 2.0, 0.0, 1.0); return none; }
   var a = vec2f(1e9);
   var b = vec2f(-1e9);
   for (var i = 0u; i < 8u; i++) {

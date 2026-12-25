@@ -1679,7 +1679,7 @@ export function beamHullChordJs(hull, o, d) {
 export function beamPartState(prepared, state = {}) {
   const out = new Float32Array(BEAM_MAX_PARTS * 4);
   const shifts = state.shifts ?? {};
-  const hot = state.hotParts ?? (state.hot > 0 ? [prepared.parts[state.hot - 1]] : []);
+  const hot = state.tint ?? state.hotParts ?? (state.hot > 0 ? [prepared.parts[state.hot - 1]] : []);
   prepared.parts.forEach((id, i) => {
     if (i >= BEAM_MAX_PARTS) return;
     const s = shifts[id];
@@ -1689,20 +1689,52 @@ export function beamPartState(prepared, state = {}) {
   return out;
 }
 
+export function beamMeasure(prepared) {
+  if (prepared.boxes) return prepared;
+  const boxes = new Map(), balls = new Float32Array(prepared.count * 4);
+  const grow = (part, min, max) => {
+    if (!boxes.has(part)) boxes.set(part, { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] });
+    const b = boxes.get(part);
+    for (let k = 0; k < 3; k++) { b.min[k] = Math.min(b.min[k], min[k]); b.max[k] = Math.max(b.max[k], max[k]); }
+  };
+  for (let n = 0; n < prepared.count; n++) {
+    const { min, max } = beamInstanceBounds(prepared.instances, n * 20);
+    grow(prepared.instances[n * 20 + 2], min, max);
+    for (let k = 0; k < 3; k++) balls[n * 4 + k] = (min[k] + max[k]) / 2;
+    balls[n * 4 + 3] = (Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2) ** 2 * 1.0001;
+  }
+  for (const h of prepared.hulls) grow(h.part, h.tight.min, h.tight.max);
+  prepared.boxes = [...boxes].map(([index, b]) => ({ part: index ? prepared.parts[index - 1] : "", ...b }));
+  prepared.balls = balls;
+  return prepared;
+}
+
+export function beamPack(prepared) {
+  const { ready } = prepared, arrays = [prepared.instances, prepared.balls, ready.sorted, ready.motes, ready.rough, ready.edges, ready.packed, ...ready.towers.map((t) => t.data)];
+  for (const h of prepared.hulls) for (const f of h.inner ? [...h.faces, h.inner] : h.faces) {
+    const { box, resolution, pad } = f.sdf, data = f.kind || f.sdf.traced ? f.sdf.data : null;
+    f.sdf = { box, resolution, pad, traced: !!data, data };
+    if (data) arrays.push(data);
+  }
+  return { prepared, buffers: [...new Set(arrays.map((a) => a.buffer))] };
+}
+
 export function beamPick(prepared, rows, worldPoint, shifts = {}, d = rows[2]) {
   const best = new Map();
-  const inst = prepared.instances;
+  const inst = prepared.instances, { balls } = beamMeasure(prepared);
   const shiftOf = prepared.parts.map((id) => shifts[id] ?? [0, 0, 0]);
-  const at = (part) => { const s = part ? shiftOf[part - 1] : [0, 0, 0]; return [worldPoint[0] - s[0], worldPoint[1] - s[1], worldPoint[2] - s[2]]; };
+  const starts = shiftOf.map((s) => [worldPoint[0] - s[0], worldPoint[1] - s[1], worldPoint[2] - s[2]]), at = (part) => starts[part - 1], whole = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
   for (let n = 0; n < prepared.count; n++) {
     const i = n * 20;
     const part = inst[i + 2];
     if (!part) continue;
-    const dens = inst[i + 1] * beamChordJs(inst, i, at(part), d);
+    const o = starts[part - 1], b = n * 4, x = balls[b] - o[0], y = balls[b + 1] - o[1], z = balls[b + 2] - o[2], along = x * d[0] + y * d[1] + z * d[2];
+    if (x * x + y * y + z * z - (along * along) / whole > balls[b + 3]) continue;
+    const dens = inst[i + 1] * beamChordJs(inst, i, o, d);
     if (dens > 0) best.set(part, (best.get(part) ?? 0) + dens);
   }
   for (const hull of prepared.hulls) {
-    if (!hull.part) continue;
+    if (!hull.part || hull.faces.some((f) => f.sdf.waiting)) continue;
     const dens = hull.mu * beamHullChordJs(hull, at(hull.part), d);
     if (dens > 0) best.set(hull.part, (best.get(hull.part) ?? 0) + dens);
   }

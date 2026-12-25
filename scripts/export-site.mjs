@@ -30,7 +30,7 @@ for (const slug of readdirSync(join(ROOT, "examples")).filter((d) => !d.startsWi
   console.log = () => {};
   await import(pathToFileURL(join(ROOT, "examples", slug, "build.mjs")).href);
   console.log = log;
-  const plate = globalThis.xrayPlates.at(-1);
+  const plate = globalThis.xrayPlates.at(-1), riso = plate.riso ? { ...plate.riso, paper: "cream" } : null;
   const html = readFileSync(join(ROOT, "examples", slug, `${slug}.html`), "utf8");
   const prims = read(cut(html, "PRIMS"));
   const mount = html.slice(html.lastIndexOf("\nmountXray({"));
@@ -40,12 +40,12 @@ for (const slug of readdirSync(join(ROOT, "examples")).filter((d) => !d.startsWi
   for (let n = 0; n < prepared.count; n++) { const b = beamInstanceBounds(prepared.instances, n * 20); for (let k = 0; k < 3; k++) { min[k] = Math.min(min[k], b.min[k]); max[k] = Math.max(max[k], b.max[k]); } }
   const [packed, table] = JSON.parse(kit.packPrims(prims).replace(/^unpackPrims\(/, "[").replace(/\)$/, "]"));
   const explode = cut(html, "EXPLODE");
-  writeFileSync(join(DATA, `${slug}.json`), JSON.stringify({ riso: plate.riso ?? null, packed, table, fits: read(cut(html, "FITS")), legend: read(cut(html, "LEGEND")), explode: explode ? read(explode) : null, views: field("views"), kv: field("kv"), energy: field("energy"), viewBox: field("viewBox"), tune: tuneOf(mount), pose: poseOf(mount) }));
+  writeFileSync(join(DATA, `${slug}.json`), JSON.stringify({ riso, packed, table, fits: read(cut(html, "FITS")), legend: read(cut(html, "LEGEND")), explode: explode ? read(explode) : null, views: field("views"), kv: field("kv"), energy: field("energy"), viewBox: field("viewBox"), tune: tuneOf(mount), pose: poseOf(mount) }));
   const parts = plate.legend.map((p) => { const i = p.label.indexOf(": "), named = i > 0 && i < 48; return { id: p.part, name: named ? p.label.slice(0, i) : p.label, detail: named ? p.label.slice(i + 2) : "", material: p.material, assembly: p.assembly ?? null }; });
-  writeFileSync(join(META, `${slug}.json`), JSON.stringify({ slug, riso: plate.riso ?? null, title: plate.title, caption: plate.caption, sources: plate.sources, assemblies: plate.assemblies.map(({ id, label }) => ({ id, label })), parts, views: field("views"), kv: field("kv"), energy: field("energy"), viewBox: field("viewBox"), pieces: pieces(prims), ledger: ledgerOf(slug), size: max.map((v, k) => Math.round((v - min[k]) * 10) / 10) }, null, 1));
+  writeFileSync(join(META, `${slug}.json`), JSON.stringify({ slug, riso, title: plate.title, caption: plate.caption, sources: plate.sources, assemblies: plate.assemblies.map(({ id, label }) => ({ id, label })), parts, views: field("views"), kv: field("kv"), energy: field("energy"), viewBox: field("viewBox"), pieces: pieces(prims), ledger: ledgerOf(slug), size: max.map((v, k) => Math.round((v - min[k]) * 10) / 10) }, null, 1));
   log(slug, pieces(prims), "pieces");
 }
-const script = `(()=>{${pageScript()}\nwindow.XrayKit={mountXray,unpackPrims,figureSvg,PALETTES};})();`;
+const script = `(()=>{${pageScript()}\nwindow.XrayKit={mountXray,prepareXray,unpackPrims,figureSvg,PALETTES};})();`;
 writeFileSync(join(SITE, "public", "xray-kit.js"), script);
 writeFileSync(join(META, "kit.json"), JSON.stringify({ version: createHash("sha1").update(script).digest("hex").slice(0, 8), palettes: kit.PALETTES.map((p) => ({ id: p.id, label: p.label, chip: p.mode === "material" ? p.film.mat : p.film.ramp })), papers: kit.PAPERS }));
 const essay = join(ROOT, "how-i-built-it.md");

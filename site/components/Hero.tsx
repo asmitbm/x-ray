@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { currentFilm, onFilm } from "@/lib/film";
-import { loadGallery, loadModel, type Gallery, type Thing } from "@/lib/viewer";
+import { loadGallery, loadModel, loadPrints, type Gallery, type Thing } from "@/lib/viewer";
 
 const SLUG = "rolls-royce-trent-970", FULL = Math.PI * 2, FIELD = [0.21, 0.155];
 const RINGS = [[-1630, 1640], [-1500, 1783], [-1200, 1878], [0, 1934], [1400, 1940], [2700, 1896], [3700, 1678], [4570, 1215], [4690, 1078], [5300, 838], [6000, 332], [6500, 150], [6760, 10]];
@@ -101,6 +101,7 @@ export function Hero({ version, pieces, objects }: { version: string; pieces: nu
       gallery.reveal({ field, open, face: Math.max(0, Math.min(1, (t - 0.45) * 10)), seed: now % 1000, noise: 0.05 + stir * 0.16, cross: [tip.x, tip.y, cross * (1 - 0.62 * t)], tick: metre / 4, line: lit, film, ink });
     };
     const tick = (now: number) => {
+      if (last && now - last < 11) { frame = requestAnimationFrame(tick); return; }
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60, want = asked(), quiet = calm.matches;
       if (last) pace += (Math.min(60, now - last) - pace) * 0.08;
       last = now;
@@ -128,13 +129,13 @@ export function Hero({ version, pieces, objects }: { version: string; pieces: nu
       gallery!.glow({ field: open > 0.5 ? field : [9, 9, 9, 9], dt });
       if (moving || leaning || t !== want) awake = now;
       if (moving || leaning || !sharp) dirty = true;
-      if (pace > 15 && quality > 0.6 && moving) { quality -= 0.08; pace = 9; }
+      if (pace > 20 && quality > 0.6 && moving) { quality -= 0.08; pace = 12; }
       paint(moving || leaning, now);
       root.dataset.film = t > 0.5 ? "ray" : "solid";
       frame = now - awake < 4200 || !sharp ? requestAnimationFrame(tick) : 0;
       if (!frame) last = 0;
     };
-    const wake = () => { awake = performance.now(); if (!gone && gallery && !frame) frame = requestAnimationFrame(tick); };
+    const wake = () => { awake = performance.now(); if (!gone && !dozing && gallery && !frame) frame = requestAnimationFrame(tick); };
     const again = () => { dirty = true; sharp = false; wake(); };
     const onScroll = () => { if (!gallery) root.dataset.film = asked() > 0.5 ? "ray" : "solid"; if (scrollY < root.offsetHeight || t !== asked()) wake(); };
     const point = (e: PointerEvent, on: boolean) => {
@@ -161,26 +162,31 @@ export function Hero({ version, pieces, objects }: { version: string; pieces: nu
     const leave = () => { hand.on = false; wake(); };
     const key = (e: KeyboardEvent) => { const by = { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, -0.08], ArrowDown: [0, 0.08] }[e.key]; if (!by) return; e.preventDefault(); home = false; turn.yaw += by[0]; turn.pitch += by[1]; again(); };
     const reset = () => { turn.yaw = lap(turn.yaw); turn.pitch = lap(turn.pitch); turn.vy = turn.vp = 0; home = true; again(); };
-    const size = new ResizeObserver(again), stop = onFilm(again);
+    let nap = 0, dozing = false;
+    const size = new ResizeObserver(again), stop = onFilm(again), sight = new IntersectionObserver(([e]) => {
+      clearTimeout(nap);
+      if (e.isIntersecting) { if (dozing) { dozing = false; again(); } }
+      else nap = window.setTimeout(() => { if (!gallery) return; cancelAnimationFrame(frame); frame = 0; last = 0; dozing = true; gallery.doze(); }, 2500);
+    }, { rootMargin: "400px 0px" });
     canvas.addEventListener("pointerdown", down); canvas.addEventListener("pointermove", move); canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up); canvas.addEventListener("pointerleave", leave); canvas.addEventListener("keydown", key); canvas.addEventListener("dblclick", reset);
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
     (async () => {
       try {
-        const [kit, file] = await Promise.all([loadGallery(version), loadModel(SLUG, version), document.fonts.ready]), made = await kit.mount(canvas, `/prints.webp?v=${version}`);
+        const [kit, file, prints] = await Promise.all([loadGallery(version), loadModel(SLUG, version), loadPrints(version), document.fonts.ready]), made = await kit.mount(canvas, prints);
         if (gone) { made.destroy(); return; }
         aim = kit.aim; engine = await made.add(file);
         if (gone) { made.destroy(); return; }
         gallery = made; t = asked();
-        size.observe(canvas); wake(); setState("ready");
+        size.observe(canvas); sight.observe(canvas); wake(); setState("ready");
       } catch (error) {
         if (gone) return;
         console.warn("hero: showing stills", error);
         setState("still");
       }
     })();
-    return () => { gone = true; cancelAnimationFrame(frame); removeEventListener("scroll", onScroll); size.disconnect(); stop(); canvas.removeEventListener("pointerdown", down); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerup", up); canvas.removeEventListener("pointercancel", up); canvas.removeEventListener("pointerleave", leave); canvas.removeEventListener("keydown", key); canvas.removeEventListener("dblclick", reset); gallery?.destroy(); };
+    return () => { gone = true; cancelAnimationFrame(frame); removeEventListener("scroll", onScroll); clearTimeout(nap); size.disconnect(); sight.disconnect(); stop(); canvas.removeEventListener("pointerdown", down); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerup", up); canvas.removeEventListener("pointercancel", up); canvas.removeEventListener("pointerleave", leave); canvas.removeEventListener("keydown", key); canvas.removeEventListener("dblclick", reset); gallery?.destroy(); };
   }, [version]);
 
   return (

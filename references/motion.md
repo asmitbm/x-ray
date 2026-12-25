@@ -8,7 +8,7 @@ An X-ray figure has two physical controls, the tube voltage and the object's ori
 - **Quantise before you paint.** Round the kV to the nearest 0.5 and re-render only when the rounded value changes, so an eased slide doesn't paint sixty identical frames.
 - **Time-based easing.** `kv += (target − kv) · (1 − e^(−dt/0.22))`, `dt` clamped to 1/30 s. Under reduced motion jump straight to the target.
 - **One scale across views.** `fitViews` gives every view the same scale, so flipping between top and side changes the picture without changing its size.
-- **Idle tour.** After load, and again once the reader has left it alone for 5.2 s, the kV breathes `kv0 + swing·sin(0.45·t)` around the figure's default (`swing` up to 22 kV, less near the slider's ends), a 14 s cycle that shows the plastic fading in and out, and the beam rocks the object about 8° on two axes. Resume from the phase that matches the current kV so it doesn't jump. No tour under reduced motion.
+- **Idle tour.** After load, and (unless `tours` counts them) again once the reader has left it alone for 5.2 s, the kV breathes `kv0 + swing·sin(0.45·t)` around the figure's default (`swing` up to 22 kV, less near the slider's ends), a 14 s cycle that shows the plastic fading in and out, and the beam rocks the object about 8° on two axes. Resume from the phase that matches the current kV so it doesn't jump. No tour under reduced motion.
 - **Sleep.** The loop runs only near the viewport (an `IntersectionObserver` with 120 px of margin; trust the newest entry) and ends by itself when the kV has arrived and no tour is on.
 
 ## Identification

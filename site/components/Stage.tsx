@@ -6,7 +6,7 @@ import { GhostButton } from "@/components/noora/Button";
 import { IconSwap } from "@/components/noora/Icon";
 import { currentFilm, onFilm } from "@/lib/film";
 import { useFullScreen } from "@/lib/fullscreen";
-import { loadFigure, loadKit, spread, whenStill, type Viewer } from "@/lib/viewer";
+import { inTurn, loadFigure, loadKit, prepareFigure, spread, whenStill, type Viewer } from "@/lib/viewer";
 
 type Props = {
   slug: string;
@@ -30,7 +30,7 @@ export function Stage({ slug, title, version, viewNames, look = "film", open = f
   useEffect(() => {
     const stage = stageRef.current, plate = frameRef.current, root = stage?.closest<HTMLElement>("[data-viewer]");
     if (!stage || !plate || !root) return;
-    let round = 0, viewer: Viewer | null = null, host: HTMLElement | null = null, opened = false, seen = false, asked = false, stopWaiting = () => {}, resume = 0;
+    let round = 0, viewer: Viewer | null = null, host: HTMLElement | null = null, opened = false, seen = false, asked = false, close = false, called = () => {}, stopWaiting = () => {}, resume = 0;
     const reveal = () => { if (open && seen && viewer && !opened) { opened = true; viewer.takeApart(true); } };
     const box: [number, number] = [1, 1];
     let own: [number, number] = [1, 1];
@@ -38,22 +38,23 @@ export function Stage({ slug, title, version, viewNames, look = "film", open = f
     const foot = () => { const text = fill() && panel!.querySelector(".readout"); return text ? Math.max(0, plate.getBoundingClientRect().bottom - text.getBoundingClientRect().top) : 0; };
     const density = () => Math.min(2, Math.sqrt((fill() ? 4.6e6 : 2.1e6) / Math.max(1, plate.clientWidth * plate.clientHeight)));
     const fit = () => { const r = plate.getBoundingClientRect(); [box[0], box[1]] = spread(own, r.width, r.height); };
+    const quiet = () => new Promise<void>((go) => { stopWaiting = whenStill(go, 120); }), within = () => new Promise<void>((go) => { called = go; if (close) go(); });
     const raise = async () => {
       const mine = ++round;
       try {
-        const [kit, data] = await Promise.all([loadKit(version), loadFigure(slug, version)]);
-        if (mine !== round) return;
-        await new Promise<void>((go) => { stopWaiting = whenStill(go, 120); });
-        if (mine !== round) return;
+        const [kit, made] = await Promise.all([loadKit(version), prepareFigure(slug, version)]), whole = made ? null : await loadFigure(slug, version), data = made?.figure ?? whole!;
+        const prims = async () => { const { packed, table } = whole ?? (await loadFigure(slug, version)); return kit.unpackPrims(packed, table); };
+        do { await within(); await quiet(); if (mine !== round) return; } while (!close);
         own = data.viewBox;
         fit();
         host = document.createElement("div");
         host.className = "stage-host";
         host.innerHTML = `<canvas class="xr-canvas"></canvas>${kit.figureSvg({ width: own[0], height: own[1], label: `X-ray of ${title}`, body: "", defs: "" })}`;
         stage.append(host);
-        const made = await kit.mountXray({ stage, root, prims: kit.unpackPrims(data.packed, data.table), views: data.views, kv: data.kv, energy: data.energy, fits: data.fits, pose: data.pose ?? null, riso: data.riso ?? null, viewBox: box, parts: data.legend, explode: data.explode, tune: { samples: 160, ...data.tune }, tours: open || look === "depth" ? 0 : tours, density, foot, fill, look, remember: false, viewNames });
-        if (mine !== round) { made.destroy(); return; }
-        viewer = made;
+        const up = await inTurn(async () => (mine !== round ? null : kit.mountXray({ stage, root, prims, prepared: made?.prepared ?? null, views: data.views, kv: data.kv, energy: data.energy, fits: data.fits, pose: data.pose ?? null, riso: data.riso ?? null, viewBox: box, parts: data.legend, explode: data.explode, tune: data.tune ?? {}, tours: open || look === "depth" ? 0 : tours, density, foot, fill, look, remember: false, viewNames })));
+        if (!up) return;
+        if (mine !== round) { up.destroy(); return; }
+        viewer = up;
         viewer.setPalette(currentFilm(), false);
         setState("ready");
         reveal();
@@ -62,7 +63,7 @@ export function Stage({ slug, title, version, viewNames, look = "film", open = f
         if (mine === round) setState("failed");
       }
     };
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting && !asked) { asked = true; near.disconnect(); raise(); } }, { rootMargin: "300px 0px" });
+    const near = new IntersectionObserver(([e]) => { close = e.isIntersecting; if (!close) return; called(); if (!asked) { asked = true; raise(); } }, { rootMargin: "300px 0px" });
     const inView = new IntersectionObserver(([e]) => { seen = e.isIntersecting; reveal(); }, { threshold: 0.6 });
     near.observe(plate); inView.observe(plate);
     const onScroll = () => { viewer?.pause(true); clearTimeout(resume); resume = window.setTimeout(() => viewer?.pause(false), 140); };

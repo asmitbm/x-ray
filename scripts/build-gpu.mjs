@@ -26,7 +26,7 @@ const RECIPES = {
   settle: ["grid", "settle"],
   march: ["scene", "grid", "march"],
   scatter: ["scene", "grid", "scatter"],
-  expose: ["expose"], stack: ["stack"], read: ["read"], mean: ["mean"], spread: ["spread"], blur: ["blur"], film: ["film"], gauge: ["gauge"],
+  expose: ["expose"], stack: ["stack"], glow: ["glow"], read: ["read"], mean: ["mean"], spread: ["spread"], blur: ["blur"], film: ["film"], gauge: ["gauge"],
 };
 const shaders = {};
 for (const [name, files] of Object.entries(RECIPES)) {

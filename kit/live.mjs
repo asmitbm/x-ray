@@ -1,4 +1,10 @@
-export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewBox, parts = [], tune = {}, preferSvg = false, explode = null, energy = null, root = document, look: firstLook = null, remember = true, viewNames = {}, pose = null, overlay = null, density = 2, foot = 0, fill = false, tours = Infinity, riso = null }) {
+const GPU_KIT = () => ({ BEAM_TUNE, SCATTER, beamHalton, beamBins, beamFrame, beamRay, beamOpens, beamExposure, beamArcDir, beamBlend, beamFold, beamTilt });
+export function prepareXray(prims) {
+  const prepared = beamMeasure(beamPrepare(prims, muOf, photoOf));
+  prepared.ready = xrayGpu.ready(prepared, GPU_KIT());
+  return beamPack(prepared);
+}
+export async function mountXray({ stage, prims, prepared: given = null, views, kv: kv0 = 60, fits, viewBox, parts = [], tune = {}, preferSvg = false, explode = null, energy = null, root = document, look: firstLook = null, remember = true, viewNames = {}, pose = null, overlay = null, density = 2, foot = 0, fill = false, tours = Infinity, riso = null }) {
   const host = root === document ? document.body : root;
   const svg = stage.querySelector("svg");
   let canvas = stage.querySelector("canvas");
@@ -22,11 +28,12 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
   const unit = energy ? energy.unit : "kV";
   let view = views[0], kv = kv0, target = kv0, hot = null;
   const swing = energy ? Math.min(kv0 - lo, hi - kv0) * 0.8 : Math.max(6, Math.min(22, kv0 - 35, 110 - kv0));
-  const HOLD = 5, SWAY = 14;
-  let cost = 8, flight = 0, raised = false, skip = 0, toured = 0, gone = false, paused = false, held = false, burst = 4, ease = 1, floor = 0.8, rate = 0, thin = false, moving = false, pace = 1 / 60, smooth = 0, frame = 0, last = 0, clock = 0, touring = !still.matches && tours > 0, visible = false, lull = 0, dirty = true;
+  const HOLD = tours < Infinity ? 1 : 5, SWAY = tours < Infinity ? 8 : 14;
+  const cost = [8, 8], gaps = [];
+  let every = 1, seen = 0, late = false, strain = 0, retry = 0, flight = 0, raised = false, skip = 0, gone = false, paused = false, held = false, burst = 4, ease = 1, floor = 0.8, roof = 1, rate = 0, rated = "film", thin = false, moving = false, pace = 1 / 60, smooth = 0, frame = 0, last = 0, clock = 0, touring = !still.matches && tours > 0, visible = false, lull = 0, dirty = true, fresh = false;
   const engine = new URLSearchParams(location.search).get("engine");
   const wants = preferSvg || !canvas || engine === "svg" ? [] : ["webgpu", "webgl"].filter((e) => !engine || e === engine);
-  let beam = null, prepared = null, quat = null, quatTarget = null, rock = 0, partBoxes = [];
+  let shapes = typeof prims === "function" ? null : prims, beam = null, prepared = null, quat = null, quatTarget = null, rock = 0, partBoxes = [];
   const scaleBase = Math.min(...views.map((v) => fits[v].scale));
   const centre = [0, 0, 0];
   const homeRows = (name) => beamLeanRows(name, beamLeanOf(pose, name));
@@ -36,20 +43,16 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
   const gpuReady = wants.includes("webgpu") && typeof xrayGpu !== "undefined" && (await xrayGpu.supported());
   const glReady = wants.includes("webgl") && typeof beamSupported === "function" && beamSupported();
   if (gpuReady || glReady) {
-    prepared = beamPrepare(prims, muOf, photoOf);
+    const own = async () => beamMeasure(beamPrepare((shapes ??= await prims()), muOf, photoOf));
+    prepared = gpuReady && given ? given : await own();
     quat = beamQuatFromRows(homeRows(view));
     quatTarget = quat.slice();
-    const boxes = new Map();
-    const growBox = (part, min, max) => { if (!boxes.has(part)) boxes.set(part, { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] }); const b = boxes.get(part); for (let k = 0; k < 3; k++) { b.min[k] = Math.min(b.min[k], min[k]); b.max[k] = Math.max(b.max[k], max[k]); } };
-    for (let n = 0; n < prepared.count; n++) { const b = beamInstanceBounds(prepared.instances, n * 20); growBox(prepared.instances[n * 20 + 2], b.min, b.max); }
-    for (const h of prepared.hulls) growBox(h.part, h.tight.min, h.tight.max);
-    const solid = [...boxes.values()];
-    for (let k = 0; k < 3; k++) centre[k] = (Math.min(...solid.map((b) => b.min[k])) + Math.max(...solid.map((b) => b.max[k]))) / 2;
-    partBoxes = [...boxes.entries()].map(([index, b]) => ({ part: index ? prepared.parts[index - 1] : "", ...b }));
+    partBoxes = prepared.boxes;
+    for (let k = 0; k < 3; k++) centre[k] = (Math.min(...partBoxes.map((b) => b.min[k])) + Math.max(...partBoxes.map((b) => b.max[k]))) / 2;
     hideStill();
     if (gpuReady) {
-      try { beam = await xrayGpu.mount(canvas, prepared, { tune, timing: !!stage.__timing }, { BEAM_TUNE, SCATTER, beamHalton, beamBins, beamFrame, beamRay, beamOpens, beamExposure, beamArcDir, beamBlend, beamFold, beamTilt }); }
-      catch (error) { console.warn("x-ray: vgpu beam unavailable, trying WebGL", error); const fresh = canvas.cloneNode(); canvas.replaceWith(fresh); canvas = fresh; }
+      try { beam = await xrayGpu.mount(canvas, prepared, { tune }, GPU_KIT()); }
+      catch (error) { console.warn("x-ray: vgpu beam unavailable, trying WebGL", error); if (glReady) prepared = await own(); const fresh = canvas.cloneNode(); canvas.replaceWith(fresh); canvas = fresh; }
     }
     if (!beam && glReady) {
       try { beam = beamMount(canvas, prepared, { theme, tune, preserve: true }); }
@@ -62,6 +65,7 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     } else showStill();
   }
   if (!beam) {
+    shapes ??= await prims();
     if (canvas) canvas.remove();
     stage.setAttribute("data-beam", "svg");
   }
@@ -78,6 +82,7 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     host.dataset.look = look;
     for (const b of lookButtons) b.setAttribute("aria-pressed", String(b.dataset.look === look));
     if (keep) { try { localStorage.setItem("xray-look", look); } catch {} }
+    if (rate) setPace({ w: canvas.width, h: canvas.height });
     dirty = true;
   }
   if (!hasDepth) for (const g of root.querySelectorAll(".xr-looks")) g.hidden = true;
@@ -117,10 +122,10 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
   function layout() {
     if (!beam) return null;
     const box = stage.getBoundingClientRect();
-    const most = Math.min(asked(density), devicePixelRatio || 1), dpr = most * (moving ? ease : 1);
+    const most = Math.min(asked(density), devicePixelRatio || 1), dpr = most * (moving && !hasDepth ? ease : 1);
     const cssW = Math.max(1, Math.round(box.width));
     const cssH = Math.max(1, Math.round((cssW * viewBox[1]) / viewBox[0]));
-    floor = Math.min(0.8, Math.max(0.5, Math.sqrt(1.9e6 / (cssW * cssH)) / most));
+    floor = Math.min(hasDepth ? 0.75 : 0.8, Math.max(0.5, Math.sqrt(1.9e6 / (cssW * cssH)) / most));
     canvas.style.width = cssW + "px";
     canvas.style.height = cssH + "px";
     const w = Math.round(cssW * dpr), h = Math.round(cssH * dpr);
@@ -135,7 +140,7 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     return l;
   }
   const metered = new Map();
-  let exposure = null;
+  let exposure = null, reading = 0;
   const aim = () => (stage.__camera ? { tube: stage.__camera.tube, plane: stage.__camera.plane } : { flat: !!stage.__parallel });
   function meterFor(l) {
     const open = !!(blast && blast.open), key = view + (open ? "+" : "") + (look === "depth" ? "*" : "") + (stage.__camera ? "@" : "");
@@ -147,7 +152,8 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     const found = beam.meter({ apart: open, look, rows, scale: f.scale, offset: f.offset, kv: kv0, shifts: moved, colours: palette, dpr: l.dpr, flatSpectrum: !!energy, ...aim() });
     if (found && typeof found.then === "function") {
       metered.set(key, last);
-      found.then((value) => { if (value) metered.set(key, value); dirty = true; run(); }).catch(() => {});
+      reading++;
+      found.then((value) => { reading--; if (value) metered.set(key, value); dirty = true; run(); }, () => { reading--; });
       return last;
     }
     metered.set(key, found);
@@ -171,7 +177,9 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     return { scale, offset: [l.w / 2 - cx * scale, l.tall / 2 - cy * scale] };
   }
   function setPace(l) {
-    const took = rate * l.w * l.h, most = look === "depth" ? 13 : 22;
+    const took = rate * l.w * l.h * (look === rated ? 1 : look === "depth" ? 2 : 0.5), most = look === "depth" ? 13 : 22;
+    roof = 1;
+    late = false;
     burst = took < 4.5 ? 3 : took < 7 ? 2 : 1;
     thin = took > 8;
     ease = took > most ? Math.max(floor, Math.sqrt(most / took)) : 1;
@@ -185,6 +193,7 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
       return performance.now() - from;
     };
     rate = Math.min(await time(), await time()) / (l.w * l.h);
+    rated = look;
     setPace(l);
   }
   function paintGl() {
@@ -196,24 +205,25 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     const goal = meterFor(l);
     exposure = exposure && !still.matches ? { window: exposure.window + (goal.window - exposure.window) * 0.12, toe: exposure.toe + (goal.toe - exposure.toe) * 0.12, gain: (exposure.gain ?? 1) + ((goal.gain ?? 1) - (exposure.gain ?? 1)) * 0.12 } : { ...goal };
     unmetered = Math.abs(exposure.window / goal.window - 1) + Math.abs(exposure.toe - goal.toe) + Math.abs((exposure.gain ?? 1) - (goal.gain ?? 1)) > 0.01;
-    const hotParts = hotAssembly ? hotAssembly.parts : hot ? [hot] : inked();
     const home = homeRows(view)[2];
     const off = 1 - (rows[2][0] * home[0] + rows[2][1] * home[1] + rows[2][2] * home[2]);
     const cue = 0.6 * Math.min(1, Math.max(0, (off - 0.03) / 0.25));
-    if (!covered()) beam.render({ rows, scale, offset, kv, hotParts, shifts, colours: palette, cue, exposure, moving, quick: moving && burst < 4, thin, look, dpr: l.dpr, flatSpectrum: !!energy, ...aim() }, burst);
+    if (!covered()) beam.render({ rows, scale, offset, kv, tint: tinted(), hotParts: inked(), shifts, colours: palette, cue, exposure, moving, ease, quick: moving && burst < 4, thin, look, dpr: l.dpr, flatSpectrum: !!energy, ...aim() }, burst);
     stage.__beamState = { rows, scale, offset, w: l.w, h: l.h, shifts, apart: blast ? blast.open : false, share };
     if (overlay) overlay.paint({ ...stage.__beamState, frame: beamFrame(prepared, { rows, scale, offset, shifts }, l, { ...BEAM_TUNE, ...tune }) });
   }
   function paintSvg() {
     if (drawn.kv === kv && drawn.view === view) return;
-    const out = render(prims, { view, kv, fit: fits[view] });
+    const out = render(shapes, { view, kv, fit: fits[view] });
     defs.innerHTML = fixedDefs + out.defs;
     beamGroup.innerHTML = out.body;
     drawn = { kv, view };
     if (hot) mark(hot);
   }
   let unmetered = false;
-  function paint() { if (beam) { paintGl(); dirty = unmetered || zooming; } else { paintSvg(); dirty = false; } }
+  const tinted = () => hotAssembly?.parts ?? (hot ? [hot] : null);
+  const recolour = () => { if (beam?.tint) fresh = true; else dirty = true; };
+  function paint() { fresh = false; if (beam) { paintGl(); dirty = unmetered || zooming; } else { paintSvg(); dirty = false; } }
   const OPPOSITE = { above: "below", below: "above", top: "bottom", bottom: "top", back: "the front", front: "the back", right: "the left", left: "the right", rear: "the front", side: "the far side", edge: "the far edge" };
   function facing() {
     if (!beam || (blast && blast.open)) return "rest";
@@ -237,12 +247,12 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     if (!id) return;
     for (const el of root.querySelectorAll('.xr-part[data-part="' + id + '"], .xr-key[data-for="' + id + '"]')) el.setAttribute("data-hot", "");
   }
-  function setHot(id) { if (hot === id && !hotAssembly) return; hot = id; hotAssembly = null; for (const k of assemblyKeys) k.removeAttribute("data-hot"); mark(id); dirty = true; say(); run(); }
+  function setHot(id) { if (hot === id && !hotAssembly) return; hot = id; hotAssembly = null; for (const k of assemblyKeys) k.removeAttribute("data-hot"); mark(id); recolour(); say(); run(); }
   function setAssembly(a) {
     hotAssembly = a; hot = null; mark(null);
     for (const k of assemblyKeys) { if (a && k.dataset.assembly === a.id) k.setAttribute("data-hot", ""); else k.removeAttribute("data-hot"); }
     if (a) for (const part of a.parts) for (const el of root.querySelectorAll('.xr-key[data-for="' + part + '"]')) el.setAttribute("data-hot", "");
-    dirty = true; say(); run();
+    recolour(); say(); run();
   }
   function apartView() {
     const base = beamQuatFromRows(pose?.[view] ? beamViewMatrix(view) : homeRows(view));
@@ -263,26 +273,35 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
   }
   const sent = () => {
     if (!hasDepth) return;
-    const from = performance.now(), alone = !flight;
+    const from = performance.now(), alone = !flight, kind = +moving;
     flight++;
-    beam.settled().then(() => { flight--; if (alone) cost += (performance.now() - from - cost) * 0.4; }, () => { flight--; });
+    beam.settled().then(() => { flight--; if (alone) cost[kind] += (performance.now() - from - cost[kind]) * 0.4; }, () => { flight--; });
+  };
+  const early = (now) => {
+    const gap = now - seen;
+    if (seen && gap > 2 && gap < 40) { gaps.push(gap); if (gaps.length > 9) gaps.shift(); }
+    seen = now;
+    const period = [...gaps].sort((a, b) => a - b)[gaps.length >> 1] ?? 16.7;
+    every = period > 12 ? 1 : moving && late ? 3 : cost[+moving] < (every > 1 ? 4.5 : 6) ? 1 : 2;
+    return last > 0 && now - last < (every - 0.5) * period;
   };
   function tick(now) {
-    if (flight > 1) { frame = visible && !paused ? requestAnimationFrame(tick) : 0; return; }
+    if (early(now) || flight > 1) { frame = visible && !paused ? requestAnimationFrame(tick) : 0; return; }
     const span = last ? (now - last) / 1000 : 0;
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 1 / 60;
     beat = dt;
     last = now;
     const calm = still.matches;
+    if (late && now > retry) { late = false; strain = 0; }
     if (beam && moving && span) {
       pace += (Math.min(span, 0.1) - pace) * 0.25;
-      if (pace > 0.0225) { if (burst > 1) burst--; else if (!thin && look !== "depth") thin = true; else if (ease > floor) ease = Math.max(floor, ease - 0.1); pace = 1 / 60; smooth = 0; }
-      else if (pace < 0.019) { smooth += span; if (smooth > 1.2 && ease < 1) { ease = Math.min(1, ease + 0.1); smooth = 0; } }
+      if (pace > 0.0225) { if (burst > 1) burst--; else if (!thin && look !== "depth") thin = true; else if (ease > floor) { roof = ease - 0.02; ease = Math.max(floor, ease - 0.1); } else if (!late && ++strain > 3) { late = true; retry = now + 6000; } pace = 1 / 60; smooth = 0; }
+      else if (pace < 0.019) { strain = 0; smooth += span; if (smooth > 1.2 && ease < roof) { ease = Math.min(roof, ease + 0.1); smooth = 0; } else if (smooth > 8) { roof = 1; smooth = 0; } }
     }
     if (touring) {
       held = false;
       clock += dt;
-      if (clock > (HOLD + SWAY) * tours) { touring = false; toured = tours; target = kv0; quatTarget = beamQuatFromRows(homeRows(view)); }
+      if (clock > (HOLD + SWAY) * tours) { touring = false; target = kv0; quatTarget = beamQuatFromRows(homeRows(view)); }
       const turn = Math.max(0, (clock % (HOLD + SWAY)) - HOLD) / SWAY;
       target = kv0 + swing * Math.sin(turn * Math.PI * 2);
       if (beam) rock = Math.sin(turn * Math.PI * 2) * 0.14;
@@ -311,19 +330,20 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     const was = moving;
     moving = dirty;
     if (was && !dirty && beam) dirty = true;
+    if (fresh && !dirty) { fresh = false; if (!covered()) { if (beam.tint(tinted())) sent(); else dirty = true; } }
     if (dirty) { paint(); sent(); }
     else if (beam && !beam.done && !covered() && !flight) {
       if (skip > 0) skip--;
-      else { beam.refine(hasDepth ? (cost > 12 ? 1 : 2) : burst); sent(); skip = cost > 22 ? 1 : 0; }
+      else { beam.refine(hasDepth ? (cost[0] > 6 ? 1 : 2) : burst); sent(); skip = !hasDepth ? (cost[0] > 22 ? 1 : 0) : beam.share < 0.34 ? 0 : Math.min(2, Math.floor(cost[0] / 10)); }
     }
     say();
-    const settled = !touring && kv === target && !turning && !flying && !dirty && (!beam || beam.done || covered());
+    const settled = !touring && kv === target && !turning && !flying && !dirty && !fresh && !reading && (!beam || beam.done || covered());
     if (settled) stage.setAttribute("data-settled", "");
     frame = visible && !paused && !settled ? requestAnimationFrame(tick) : 0;
   }
   const pause = (on) => { paused = on; if (!on) run(); };
-  const run = () => { if (raised && !gone && !paused && !frame && visible) { last = 0; stage.removeAttribute("data-settled"); frame = requestAnimationFrame(tick); } };
-  const wander = () => { clock = 0; touring = !still.matches; run(); }, rest = () => { clearTimeout(lull); if (tours && toured < tours) lull = setTimeout(wander, 5200); };
+  const run = () => { if (raised && !gone && !paused && !frame && visible) { last = 0; seen = 0; late = false; strain = 0; stage.removeAttribute("data-settled"); frame = requestAnimationFrame(tick); } };
+  const wander = () => { clock = 0; touring = !still.matches; run(); }, rest = () => { clearTimeout(lull); if (tours === Infinity) lull = setTimeout(wander, 5200); };
   const steer = (next) => { touring = false; target = Math.max(lo, Math.min(hi, next)); if (slider) slider.value = amount(target); describe(); rest(); run(); };
   const flip = (name) => {
     held = false;
@@ -332,11 +352,18 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     if (beam) quatTarget = beamQuatFromRows(homeRows(name));
     touring = false; dirty = true; describe(); rest(); run();
   };
-  const watcher = new IntersectionObserver((seen) => { visible = seen.at(-1).isIntersecting; if (visible) run(); }, { rootMargin: "120px 0px" });
+  let nap = 0, dozed = false;
+  const watcher = new IntersectionObserver((seen) => {
+    visible = seen.at(-1).isIntersecting;
+    clearTimeout(nap);
+    if (!visible) nap = beam?.doze ? setTimeout(() => { beam.doze(); dozed = true; }, 2500) : 0;
+    else { if (dozed) { dozed = false; dirty = true; } run(); }
+  }, { rootMargin: "120px 0px" });
   watcher.observe(stage);
   if (slider) slider.addEventListener("input", () => steer(toKv(Number(slider.value))));
   for (const b of buttons) b.addEventListener("click", () => flip(b.dataset.view));
   for (const b of palButtons) b.addEventListener("click", () => { setPalette(b.dataset.palette); touring = false; rest(); run(); });
+  let over = null, learnt = false;
   const pickAt = (event) => {
     if (!beam || !stage.__beamState || covered()) return;
     const s = stage.__beamState;
@@ -344,6 +371,8 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     const px = ((event.clientX - box.left) / box.width) * s.w, py = ((event.clientY - box.top) / box.height) * s.h;
     const ray = beam.rayAt(px, py);
     if (ray) setHot(beamPick(prepared, s.rows, ray.o, s.shifts, ray.d));
+    over = event;
+    if (!learnt) { learnt = true; beam.learn?.().then((more) => { if (more && over && !drag) pickAt(over); }); }
   };
   let drag = null;
   stage.addEventListener("pointerdown", (event) => {
@@ -375,7 +404,7 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     if (tapped && blast) takeApart(!blast.open);
   });
   stage.addEventListener("pointercancel", () => { drag = null; });
-  stage.addEventListener("pointerleave", () => { if (!drag) setHot(null); });
+  stage.addEventListener("pointerleave", () => { over = null; if (!drag) setHot(null); });
   for (const key of root.querySelectorAll(".xr-key")) {
     key.addEventListener("pointerenter", () => setHot(key.dataset.for));
     key.addEventListener("pointerleave", () => setHot(null));
@@ -413,6 +442,7 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
     if (next === shape) return;
     shape = next;
     dirty = true;
+    if (dozed) return;
     if (rate) { const l = layout(), now = l.w * l.h; if (Math.max(now, wide) > Math.min(now, wide) * 1.4) { wide = now; setPace(l); } }
     run();
   };
@@ -438,7 +468,7 @@ export async function mountXray({ stage, prims, views, kv: kv0 = 60, fits, viewB
   paint();
   run();
   stage.setAttribute("data-ready", "");
-  const destroy = () => { gone = true; visible = false; cancelAnimationFrame(frame); clearTimeout(lull); watcher.disconnect(); removeEventListener("resize", onResize); try { beam?.destroy(); } catch {} };
+  const destroy = () => { gone = true; visible = false; cancelAnimationFrame(frame); clearTimeout(lull); clearTimeout(nap); watcher.disconnect(); removeEventListener("resize", onResize); try { beam?.destroy(); } catch {} };
   const redraw = () => { dirty = true; run(); };
   return { pause, redraw, flip, steer, setHot, takeApart, setPalette, setLook, destroy, get beam() { return beam; } };
 }

@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -23,7 +23,7 @@ const run = (command, args) => new Promise((done, fail) => {
 
 const jobs = [];
 for (const slug of readdirSync(join(ROOT, "examples")).filter((d) => !d.startsWith("."))) {
-  for (const [look, lookKeys] of Object.entries(LOOKS)) for (const [film, filmKeys] of Object.entries(FILMS)) jobs.push({ name: `${slug}-${look}-${film}`, page: join(ROOT, "examples", slug, `${slug}.html`), keys: [...filmKeys, ...lookKeys] });
+  for (const [look, lookKeys] of Object.entries(LOOKS)) for (const [film, filmKeys] of Object.entries(FILMS)) jobs.push({ name: `${slug}-${look}-${film}`, page: join(ROOT, "examples", slug, `${slug}.html`), keys: [...filmKeys, ...lookKeys], cream: film === "riso" });
 }
 
 const queue = jobs.filter((j) => !only.length || only.some((o) => j.name.startsWith(o)));
@@ -32,6 +32,11 @@ async function work() {
   for (let job = queue.shift(); job; job = queue.shift()) {
     const png = join(RAW, `${job.name}.png`);
     try {
+      if (job.cream) {
+        const html = readFileSync(job.page, "utf8");
+        job.page = join(RAW, `${job.name}.html`);
+        writeFileSync(job.page, html.replace(/(data-riso="{&quot;paper&quot;:&quot;)(sky|rose)&quot;/, "$1cream&quot;"));
+      }
       const said = await run(process.execPath, [join(HERE, "shoot.mjs"), job.page, "--select", ".xr-canvas", "--reduced", "--wait", "300", "--after-keys", "200", "--settle", "30000", ...(job.keys.length ? ["--key", job.keys.join(",")] : []), "--out", png]);
       if (!said.includes("no page errors")) failed.push(`${job.name}: ${said}`);
       await run("python3", ["-c", "import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]).convert('RGB')\nw,h=im.size\nim=im.crop((14,14,w-14,h-14))\nim.thumbnail((1200,1200),Image.LANCZOS)\nim.save(sys.argv[2],quality=86,method=6)", png, join(OUT, `${job.name}.webp`)]);

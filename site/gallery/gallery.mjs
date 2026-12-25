@@ -9,6 +9,28 @@ const ADD = { color: { src: "one", dst: "one" }, alpha: { src: "one", dst: "one"
 const rgb = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255);
 
 export { aim };
+export async function letters(url) {
+  const image = await createImageBitmap(await (await fetch(url)).blob()), n = image.width, pen = new OffscreenCanvas(n, n).getContext("2d", { willReadFrequently: true });
+  pen.drawImage(image, 0, 0);
+  const shades = pen.getImageData(0, 0, n, n).data, levels = [new Uint8Array(n * n)];
+  for (let i = 0; i < n * n; i++) levels[0][i] = shades[i * 4];
+  for (let side = n; levels.length < Math.log2(n) - 2; side /= 2) {
+    const level = levels.at(-1), half = side / 2, next = new Uint8Array(half * half);
+    for (let y = 0, to = 0; y < half; y++) for (let x = 0, up = y * 2 * side, down = up + side; x < half; x++, up += 2, down += 2) next[to++] = (level[up] + level[up + 1] + level[down] + level[down + 1] + 2) >> 2;
+    levels.push(next);
+  }
+  return levels;
+}
+export async function decode(packed) {
+  const buffer = await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  const text = new Uint32Array(buffer, 0, 1)[0], head = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, text)));
+  let at = 4 + text;
+  const read = head.combed ? (part, stride) => uncomb(new Uint8Array(part), stride) : (part) => part;
+  let inst = read(buffer.slice(at, (at += head.count * 36)), 36), loops = read(buffer.slice(at, (at += (head.loops ?? 0) * 60)), 60);
+  if (head.folds) ({ inst, loops, at } = unfold(head, buffer, inst, loops, at, read));
+  const verts = read(buffer.slice(at, (at += head.verts * 24)), 24), index = head.small ? Uint32Array.from(new Uint16Array(read(buffer.slice(at), 2))) : new Uint32Array(buffer.slice(at));
+  return { head, inst, loops, verts, index };
+}
 export async function mount(canvas, prints) {
   if (!("gpu" in navigator)) throw new Error("no WebGPU");
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
@@ -21,23 +43,16 @@ export async function mount(canvas, prints) {
   const screen = surface(gpu, canvas, { autoResize: false, dpr: 1, size: [Math.max(1, canvas.width), Math.max(1, canvas.height)], alphaMode: "premultiplied" });
   const blend = effect(gpu, SHADERS.blend, { label: "blend" }), fade = effect(gpu, SHADERS.glow, { label: "glow" }), expose = effect(gpu, SHADERS.reveal, { label: "reveal" });
   const things = [], fine = sampler(gpu, { minFilter: "linear", magFilter: "linear", mipmapFilter: "linear", maxAnisotropy: 8 });
-  const sheet = await (async () => {
-    const image = await createImageBitmap(await (await fetch(prints)).blob()), n = image.width, pen = new OffscreenCanvas(n, n).getContext("2d", { willReadFrequently: true });
-    pen.drawImage(image, 0, 0);
-    let level = Uint8Array.from({ length: n * n }, ((d) => (_, i) => d[i * 4])(pen.getImageData(0, 0, n, n).data)), side = n;
-    const levels = Math.log2(n) - 2, made = texture(gpu, { kind: "2d", size: [n, n], format: "r8unorm", mipLevelCount: levels, usage: ["texture_binding", "copy_dst"] });
-    for (let k = 0; k < levels; k++) {
-      made.gpu ? gpu.device.queue.gpu.writeTexture({ texture: made.gpu, mipLevel: k }, level, { bytesPerRow: side }, [side, side]) : made.write(level, { mipLevel: k });
-      const half = side / 2, next = new Uint8Array(half * half);
-      for (let y = 0; y < half; y++) for (let x = 0; x < half; x++) next[y * half + x] = (level[y * 2 * side + x * 2] + level[y * 2 * side + x * 2 + 1] + level[(y * 2 + 1) * side + x * 2] + level[(y * 2 + 1) * side + x * 2 + 1] + 2) >> 2;
-      level = next; side = half;
-    }
-    return made;
-  })();
+  const levels = Array.isArray(prints) ? prints : await letters(prints), wide = Math.sqrt(levels[0].length);
+  const sheet = texture(gpu, { kind: "2d", size: [wide, wide], format: "r8unorm", mipLevelCount: levels.length, usage: ["texture_binding", "copy_dst"] });
+  levels.forEach((level, k) => { const side = wide >> k; gpu.device.queue.gpu.writeTexture({ texture: sheet.gpu, mipLevel: k }, level, { bytesPerRow: side }, [side, side]); });
   let size = [0, 0], body = null, sum = null, plate = null, words = null, stale = true, pools = [], pond = "";
   const fit = (w, h) => {
-    if (size[0] === w && size[1] === h) return;
-    size = [w, h]; canvas.width = w; canvas.height = h; screen.resize([w, h]);
+    if (body && size[0] === w && size[1] === h) return;
+    size = [w, h];
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    screen.resize([w, h]);
     for (const old of [body, sum, plate, words]) old?.destroy?.();
     body = target(gpu, { size: [w, h], colors: [{ format: "rgba8unorm" }, { format: "rgba8unorm" }], depth: true, msaa: true });
     sum = target(gpu, { size: [w, h], format: deep ? "rgba32float" : "rgba16float" });
@@ -45,15 +60,10 @@ export async function mount(canvas, prints) {
     words = texture(gpu, { kind: "2d", size: [w, h], format: "rgba8unorm", usage: ["texture_binding", "copy_dst", "render_attachment"] });
     stale = true;
   };
+  const doze = () => { for (const old of [body, sum, plate, words]) old?.destroy?.(); body = sum = plate = words = null; };
   fit(64, 64);
-  async function add(packed) {
-    const buffer = await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-    const text = new Uint32Array(buffer, 0, 1)[0], head = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, text)));
-    let at = 4 + text;
-    const read = head.combed ? (part, stride) => uncomb(new Uint8Array(part), stride) : (part) => part;
-    let inst = read(buffer.slice(at, (at += head.count * 36)), 36), loops = read(buffer.slice(at, (at += (head.loops ?? 0) * 60)), 60);
-    if (head.folds) ({ inst, loops, at } = unfold(head, buffer, inst, loops, at, read));
-    const verts = read(buffer.slice(at, (at += head.verts * 24)), 24), index = head.small ? Uint32Array.from(new Uint16Array(read(buffer.slice(at), 2))) : new Uint32Array(buffer.slice(at));
+  async function add(file) {
+    const { head, inst, loops, verts, index } = file.head ? file : await decode(file);
     const pieces = geometry(gpu, { buffers: [{ buffer: unitBuffer.buffers[0].gpu, stride: 32, attributes: { corner: "float32x4", face: "float32x4" } }, { data: inst, stride: 36, stepMode: "instance", attributes: PIECE }], indexBuffer: unitBuffer.indexBuffer, indexFormat: "uint32", indexCount: shapes.indices.length, vertexCount: shapes.vertices.length / 8, instanceCount: head.count });
     const rings = head.loops ? geometry(gpu, { buffers: [{ buffer: unitBuffer.buffers[0].gpu, stride: 32, attributes: { corner: "float32x4", face: "float32x4" } }, { data: loops, stride: 60, stepMode: "instance", attributes: RING }], indexBuffer: unitBuffer.indexBuffer, indexFormat: "uint32", indexCount: shapes.indices.length, vertexCount: shapes.vertices.length / 8, instanceCount: head.loops }) : null;
     const shell = head.verts ? geometry(gpu, { buffers: [{ data: verts, stride: 24, attributes: BARE }], indices: index }) : null;
@@ -108,5 +118,5 @@ export async function mount(canvas, prints) {
     frame(gpu, (f) => f.pass({ target: screen, clear: [0, 0, 0, 0] }, expose));
   }
   await Promise.all([blend.compile(screen), blend.compile(plate), expose.compile(screen)]);
-  return { fit, add, stage, print, glow, reveal, write, things, faults, settled: () => gpu.settled(), lost: gpu.lost, destroy() { gpu.dispose(); } };
+  return { fit, doze, add, stage, print, glow, reveal, write, things, faults, settled: () => gpu.settled(), lost: gpu.lost, destroy() { gpu.dispose(); } };
 }

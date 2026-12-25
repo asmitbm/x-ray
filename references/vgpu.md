@@ -11,7 +11,7 @@ Measured on an Apple M4 at 1,540 px wide:
 | | WebGL | vgpu |
 |---|---|---|
 | iPhone 17 Pro, time until interactive | 3.5 s | 0.3 s |
-| Rays per pixel in the finished still | 128 | 256 |
+| Rays per pixel in the finished still | 128 | 96 |
 
 ## 2. Building it
 
@@ -25,7 +25,7 @@ cd kit/gpu && npm install && npm run build
 
 ## 3. The X-ray look, stage by stage
 
-1. **Trace.** `trace.wgsl` measures the outline distance maps on the GPU. This was seconds of JavaScript on a phone model. Outlines wider than a third of the object get 512 cells a side and thin double skins 1,024, because a skin thinner than one cell shows as ripples. The maps are read back for picking.
+1. **Trace.** `trace.wgsl` measures the outline distance maps on the GPU. This was seconds of JavaScript on a phone model. Outlines wider than a third of the object get 512 cells a side and thin double skins 1,024, because a skin thinner than one cell shows as ripples. A map covers its outline and a thin rim, and equal outlines share one: with 6 mm of empty margin round every part, a keyboard switch filled 317 MB instead of 13. The first time a reader points at the figure, a copy of 96 cells a side is read back for picking.
 2. **Parts.** `part.wgsl` draws each primitive as one tight rectangle and measures its chord for four rays at once. One pipeline per primitive type, so no branching. **Bends are cut, not overlapped**: neighbouring pieces of a `wire`, `coil` or `strip` stop at the plane that halves the bend, so a cable is one smooth tube in Depth and a flat cable has no bright squares at its corners. `weld` and `splice` in `beam-gpu.mjs` do the same on the way to the graphics card for boxes of one part, material and cross-section that meet end to end (a bent sheet, a mainspring, a fan blade), and for wires that carry on from one another. The model, and so every gate, sees the pieces as you drew them. **By material** colours come from each part's own material, not from how much it absorbs: at the megavolts an engine needs, titanium and nickel absorb almost alike, and a density scale would otherwise turn metal into plastic.
 3. **Shells.** `shell.wgsl` walks a ray to each wall by distance and interpolates both faces of the wall between samples, so a wall thinner than a step is still measured exactly. The step length varies from ray to ray; a fixed one draws contour lines. The four pixels of each 2 × 2 block take four evenly spaced lengths, and the set shifts with every pass, so what one pixel measures too thick its neighbour measures too thin. Random lengths also average out at rest, but a moving picture is a single pass and showed them as grain. Flat plates (`prism`) are walked in their own plane, which keeps traces finer than the fillet that WebGL rounds away.
 4. **Expose.** The same five energies as WebGL, per ray, then summed.
@@ -75,6 +75,16 @@ What made animations stutter, in the order it mattered:
 2. **Starting too high.** An animation began with four passes a frame and took most of a second to notice. `gauge()` now times one pass at load and starts at what the machine can hold.
 3. **Slow motion.** Time steps were capped at 1/30 s, so slow frames also played slowly. Springs now take more substeps instead.
 
+Then come the ones that make a whole page feel slow, even where nothing stutters:
+
+- **Working while nobody asks.** With `tours: 1` the figure rocks once, for nine seconds, and never again after the first touch. A tour that came back 5 s after every touch kept the card half busy for as long as the page was open.
+- **Drawing everything again for a tint.** Pointing at a part adds light and nothing else, so `beam.tint(parts)` draws only the parts pointed at, into a small texture of its own (`glow.wgsl`), and lays it over the finished picture. The picture itself is drawn without a tint. With the pointer moving over the Macintosh, the page's own thread went from 40% busy to 15%.
+- **More passes than anyone can see.** After 24 passes an X-ray differs from the long-run picture by about 0.1 of 255 on average, and 48 are enough for Depth. A third of them run at once; the rest leave pauses, because nobody sees them arrive.
+- **Uneven gaps.** On a 120 Hz screen a figure that takes 10 ms alternates between one refresh and two, and that reads as stutter although it draws 90 pictures a second. The viewer draws every refresh only if a picture is cheap enough, otherwise every second one, and every third for a while if it keeps missing those: an even 60 looks smoother than an uneven 90.
+- **New buffers for every movement.** A lower resolution used to mean new textures at the start and the end of each drag. Moving pictures now use a part of the same textures (`into` sets the viewport), and `film.wgsl` enlarges them with a cubic filter, so the canvas never changes size.
+- **Preparing a figure on the page.** `prepareXray(prims)` does all of it that needs no graphics card, and its result can be posted from a worker: `const { prepared, buffers } = prepareXray(prims); postMessage({ prepared }, buffers)`. Pass it on as `mountXray({ prepared, prims })`, where `prims` may be a function that fetches them if the browser turns out to have no WebGPU. The page used to stop for 0.2 to 0.3 s per figure; now it doesn't stop. `site/public/figure-worker.js` shows it.
+- **Holding memory out of sight.** 2.5 s after a figure leaves the screen it gives its textures back (`beam.doze()`), and draws itself again when it returns. The canvas keeps its last picture meanwhile.
+
 Time a pass with the page's own loop stopped (replace `beam.render` and `beam.refine` with no-ops and call the originals), or its drawing is counted in yours. And count pictures drawn, not screen refreshes: a stalled figure still refreshes at 60. Hook `GPUQueue.prototype.submit` to count the real ones.
 
 A `radial` shell with one `wall` crosses a ray in smooth arcs, so `orbit()` in `shell.wgsl` reads the surface and its slope at about ten points and joins them with cubic curves; the walls are then found by arithmetic. It needs every other face of the shell to be a trim, or it falls back to walking.
@@ -87,7 +97,7 @@ A shell with a `hollow` skin has sharper corners than ten points can follow, so 
 - Negative shells count in the X-ray look only. Give a hollow body real walls (`wall` or `hollow`), and cut holes with loops in an outline.
 - Where the GPU cannot blend 32-bit floats, sums use 16-bit and very dense objects may band slightly.
 - A WebGPU canvas cannot be copied with `drawImage` after its frame ends, and is blank in a screenshot taken while it is off screen. `shoot.mjs` scrolls it into view.
-- While a heavy figure turns in Depth or in full screen, the resolution may drop by a fifth to a half to hold the frame rate, and comes back when it stops.
+- While a heavy figure turns in Depth or in full screen, the resolution may drop by up to a quarter (up to a half on a very large canvas) to hold the frame rate, and comes back when it stops.
 
 ## Thin plastic beside heavy metal
 

@@ -234,6 +234,7 @@ fn corner(i: u32) -> vec2f {
   let st = partOf(i0.z);
   let k = corner(vi);
   var out: Part;
+  if (scene.more.y > 0.5 && st.w < 0.5) { out.at = vec4f(2.0, 2.0, 0.0, 1.0); return out; }
   out.m = vec4f(i0.y, fract(i2.w), st.w, baseOf(i2.w));
   let c = toView(i1.xyz + st.xyz);
   var px: vec2f;

@@ -34,6 +34,25 @@ fn ramp(l: f32) -> vec3f {
   return mix(film.ramp[i].rgb, film.ramp[i + 1u].rgb, f);
 }
 fn lg(v: f32) -> f32 { return log(v) / log(10.0); }
+fn plain(t: texture_2d<f32>, uv: vec2f) -> vec4f { return textureSampleLevel(t, linear, uv * film.more.yz, 0.0); }
+fn crisp(uv: vec2f) -> vec4f {
+  if (film.more.w < 0.5) { return plain(sharp, uv); }
+  let n = vec2f(textureDimensions(sharp));
+  let p = uv * film.more.yz * n;
+  let c = floor(p - 0.5) + 0.5;
+  let f = p - c;
+  let w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+  let w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+  let w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+  let w3 = f * f * (-0.5 + 0.5 * f);
+  let mid = w1 + w2;
+  let a = (c - 1.0) / n;
+  let b = (c + w2 / mid) / n;
+  let d = (c + 2.0) / n;
+  let sum = textureSampleLevel(sharp, linear, vec2f(b.x, a.y), 0.0) * mid.x * w0.y + textureSampleLevel(sharp, linear, vec2f(a.x, b.y), 0.0) * w0.x * mid.y + textureSampleLevel(sharp, linear, b, 0.0) * mid.x * mid.y + textureSampleLevel(sharp, linear, vec2f(d.x, b.y), 0.0) * w3.x * mid.y + textureSampleLevel(sharp, linear, vec2f(b.x, d.y), 0.0) * mid.x * w3.y;
+  let all = mid.x * w0.y + w0.x * mid.y + mid.x * mid.y + w3.x * mid.y + mid.x * w3.y;
+  return max(sum / all, vec4f(0.0));
+}
 fn tint(l: f32, z: vec2f) -> vec3f {
   var w = vec3f(max(1.0 - z.x - z.y, 0.0), z.x, z.y);
   w = w * sqrt(w) * vec3f(1.0, 1.6, 2.6);
@@ -70,16 +89,16 @@ fn finish(l: f32, z: vec2f, hot: f32) -> vec4f {
 @fragment fn fs_film(@builtin(position) at: vec4f) -> @location(0) vec4f {
   let uv = at.xy / film.size.xy;
   let px = 1.5 / film.size.xy;
-  let c = textureSampleLevel(sharp, linear, uv, 0.0);
-  let around = (textureSampleLevel(sharp, linear, uv + vec2f(px.x, 0.0), 0.0).r + textureSampleLevel(sharp, linear, uv - vec2f(px.x, 0.0), 0.0).r + textureSampleLevel(sharp, linear, uv + vec2f(0.0, px.y), 0.0).r + textureSampleLevel(sharp, linear, uv - vec2f(0.0, px.y), 0.0).r) * 0.25;
+  let c = crisp(uv);
+  let around = (plain(sharp, uv + vec2f(px.x, 0.0)).r + plain(sharp, uv - vec2f(px.x, 0.0)).r + plain(sharp, uv + vec2f(0.0, px.y)).r + plain(sharp, uv - vec2f(0.0, px.y)).r) * 0.25;
   let veil = textureSampleLevel(haze, linear, uv, 0.0).r;
   let I = clamp(pow(10.0, -c.r) + veil, 1e-5, 1.0);
   var x = -lg(I);
   let dpr = max(film.size.z, 1.0);
   let q = 0.62 * gauss(floor(at.xy / max(1.0, floor(dpr * 0.75))) + film.size.w) + 0.78 * quanta(at.xy / dpr * 0.62 + film.size.w);
   x += q * film.mix.z * 0.0062 * min(1.0, film.tone.x * 0.6) / sqrt(I + 0.012);
-  let nearX = -lg(textureSampleLevel(near, linear, uv, 0.0).b + veil + 1e-5);
-  let farX = -lg(textureSampleLevel(far, linear, uv, 0.0).b + veil + 1e-5);
+  let nearX = -lg(plain(near, uv).b + veil + 1e-5);
+  let farX = -lg(plain(far, uv).b + veil + 1e-5);
   let held = min(1.0, x * 6.0);
   let bare = -lg(I);
   x = max(0.0, x + film.tone.z * held * (0.9 * soft(c.r - around, 0.12) + 0.35 * soft(x - nearX, 0.3) + 0.18 * soft(nearX - farX, 0.5)));
@@ -97,11 +116,11 @@ fn finish(l: f32, z: vec2f, hot: f32) -> vec4f {
 @fragment fn fs_depth(@builtin(position) at: vec4f) -> @location(0) vec4f {
   let uv = at.xy / film.size.xy;
   let px = 1.0 / film.size.xy;
-  let c = textureSampleLevel(sharp, linear, uv, 0.0);
-  let around = (textureSampleLevel(sharp, linear, uv + vec2f(px.x, 0.0), 0.0).r + textureSampleLevel(sharp, linear, uv - vec2f(px.x, 0.0), 0.0).r + textureSampleLevel(sharp, linear, uv + vec2f(0.0, px.y), 0.0).r + textureSampleLevel(sharp, linear, uv - vec2f(0.0, px.y), 0.0).r) * 0.25;
+  let c = crisp(uv);
+  let around = (plain(sharp, uv + vec2f(px.x, 0.0)).r + plain(sharp, uv - vec2f(px.x, 0.0)).r + plain(sharp, uv + vec2f(0.0, px.y)).r + plain(sharp, uv - vec2f(0.0, px.y)).r) * 0.25;
   var l = max(0.0, c.r + 0.5 * (c.r - around)) * film.tone.w;
-  let n = textureSampleLevel(near, linear, uv, 0.0).r * film.tone.w;
-  let w = textureSampleLevel(far, linear, uv, 0.0).r * film.tone.w;
+  let n = plain(near, uv).r * film.tone.w;
+  let w = plain(far, uv).r * film.tone.w;
   l = max(0.0, l + 0.55 * soft(c.r * film.tone.w - n, 0.5) + 0.4 * soft(n - w, 0.5));
   l = 1.0 - exp(-1.3 * l);
   let g = gauss(floor(at.xy) + film.size.w) * film.mix.z * 0.008;
