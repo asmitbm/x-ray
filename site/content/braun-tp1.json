@@ -1,0 +1,822 @@
+{
+ "slug": "braun-tp1",
+ "riso": {
+  "paper": "cream",
+  "parts": [
+   "platter"
+  ]
+ },
+ "title": "Braun TP 1",
+ "caption": "Braun's TP 1 of 1959, designed by Dieter Rams: the T 4 pocket radio above the P 1 record player in their aluminium carrier, seen from the face with the strap up. No X-ray of one could be found, so it was built from documents and photographs. The outside is fitted to photographs taken straight on. The radio's board follows Braun's own layout plan and circuit diagram and the photographs of opened sets. The record player follows the patent Braun filed for it: the turntable no bigger than a record's label with four sprung balls in its hub, the motor whose shaft drives the rubber rim from below, and the arm that plays the record from underneath through a window. Some things are estimated. The inside of the motor, the loudspeaker's magnet and the tuning capacitor were seen only from outside or on sister models. The record player's four cells are drawn as Mignon cells in the holder the patent shows, which the catalogue does not confirm. The radio comes out a fifth lighter than the museum's scale says, so something in it is heavier than drawn.",
+ "sources": [
+  {
+   "label": "US 3,027,164, Phonograph (Hasselbach, Bauer and Scherer for Max Braun, filed 1960 on a German application of 23 September 1959): the record player's turntable, friction drive, sprung motor, two-part tone arm, shutter and switch, read off its eight figures to scale",
+   "url": "https://patents.google.com/patent/US3027164A/en"
+  },
+  {
+   "label": "Braun, circuit diagram of the Taschenempfänger T 4 with its alignment plan, as reprinted in the Eurelec Schémathèque: every part of the radio, the waveband switch and the coils on the ferrite rod",
+   "url": "https://www.pascalchour.fr/ressources/eurelec/cours/schemateque/schemateque.htm"
+  },
+  {
+   "label": "Radiomuseum.org, Braun Taschenempfänger T 4: Braun's layout plans of both sides of the board and members' photographs of four opened sets, from which the radio's inside was laid out",
+   "url": "https://www.radiomuseum.org/r/braun_taschenempf_t4.html"
+  },
+  {
+   "label": "Privates Braun-Forum: photographs of opened T 4 and T 41 sets and their back shells with the cells in place; the P 1's pickup (Elac KST 11) and its governed motor, as owners and the service manual describe them",
+   "url": "https://www.braun-hifi-forum.de/viewtopic.php?t=5770"
+  },
+  {
+   "label": "designwissen.net, Braun's own photographs of the TP 1 from 1960 (Rat für Formgebung archive): the face from straight above and both long edges, for the carrier, the cord and the sockets",
+   "url": "https://designwissen.net/braun-phono-transistor-tp-1/"
+  },
+  {
+   "label": "das programm, TP 1: face, back and three-quarter photographs, used for the outside",
+   "url": "https://www.dasprogramm.co.uk/shop/braun/view/376"
+  },
+  {
+   "label": "Radio-Katalog 1960/61 and 1961/62 (Radiomuseum Bocket): transistors, loudspeaker, size and weight of the T 4, cells and playing time of the P 1",
+   "url": "https://www.radiomuseum-bocket.de/wiki/index.php/Braun_Phono-Transistor-Kombination_TP1"
+  },
+  {
+   "label": "The Metropolitan Museum of Art, 2002.244a-e: measured size and weight of the tuner, the turntable and the carrier",
+   "url": "https://www.metmuseum.org/art/collection/search/492324"
+  },
+  {
+   "label": "Los Angeles County Museum of Art, M.2018.75a-c, shown with a record on it and the stylus window open (photograph on Wikimedia Commons)",
+   "url": "https://collections.lacma.org/object/243561"
+  },
+  {
+   "label": "Radiomuseum.org, Braun T 3 and T 31: photographs of their loudspeakers out of the case, a pressed dish with a block magnet, used for the T 4's",
+   "url": "https://www.radiomuseum.org/r/braun_transistor_3_t3.html"
+  },
+  {
+   "label": "Philips data sheets for the OC 170, OC 45 and OA 70 (1957 to 1960): case sizes and lead spacing",
+   "url": "https://frank.pocnet.net/sheets/046/o/OC170.pdf"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "carrier",
+   "label": "Carrier"
+  },
+  {
+   "id": "cord",
+   "label": "Connecting cord"
+  },
+  {
+   "id": "lock",
+   "label": "Radio back screw"
+  },
+  {
+   "id": "radioBack",
+   "label": "Radio back"
+  },
+  {
+   "id": "radioCells",
+   "label": "Radio cells"
+  },
+  {
+   "id": "chassis",
+   "label": "Radio chassis"
+  },
+  {
+   "id": "radioFront",
+   "label": "Radio front and loudspeaker"
+  },
+  {
+   "id": "platter",
+   "label": "Turntable"
+  },
+  {
+   "id": "deck",
+   "label": "Record player deck"
+  },
+  {
+   "id": "motor",
+   "label": "Motor"
+  },
+  {
+   "id": "tub",
+   "label": "Record player base"
+  }
+ ],
+ "parts": [
+  {
+   "id": "tray",
+   "name": "Carrier",
+   "detail": "anodised aluminium sheet with two folded tabs",
+   "material": "aluminium",
+   "assembly": "carrier"
+  },
+  {
+   "id": "liner",
+   "name": "Lining",
+   "detail": "black leathercloth on the floor of the carrier",
+   "material": "PVC",
+   "assembly": "carrier"
+  },
+  {
+   "id": "strap",
+   "name": "Strap",
+   "detail": "unfinished leather",
+   "material": "leather",
+   "assembly": "carrier"
+  },
+  {
+   "id": "eyelets",
+   "name": "Eyelets",
+   "detail": "two, they fix the strap to the side walls",
+   "material": "brass",
+   "assembly": "carrier"
+  },
+  {
+   "id": "plugs",
+   "name": "Plugs",
+   "detail": "two angled plugs with brass pins",
+   "material": "PVC",
+   "assembly": "cord"
+  },
+  {
+   "id": "cable",
+   "name": "Cord",
+   "detail": "a screened lead, 5 cm long",
+   "material": "copper",
+   "assembly": "cord"
+  },
+  {
+   "id": "lock-screw",
+   "name": "Back screw",
+   "detail": "coin slot, into a brass bush on the board",
+   "material": "nickel-plated brass",
+   "assembly": "lock"
+  },
+  {
+   "id": "rear",
+   "name": "Radio back shell",
+   "detail": "polystyrene, with 33 holes and two cell pockets",
+   "material": "plastic",
+   "assembly": "radioBack"
+  },
+  {
+   "id": "cloth",
+   "name": "Cloth",
+   "detail": "a strip behind the holes",
+   "material": "polyester",
+   "assembly": "radioBack"
+  },
+  {
+   "id": "lugs",
+   "name": "Contact lugs",
+   "detail": "two brass leaves that press on the small board",
+   "material": "brass",
+   "assembly": "radioBack"
+  },
+  {
+   "id": "timer-jack",
+   "name": "Clock socket",
+   "detail": "lets a timer switch the radio on",
+   "material": "brass",
+   "assembly": "radioBack"
+  },
+  {
+   "id": "cell-contacts",
+   "name": "Cell contacts",
+   "detail": "springs, bridges and tags",
+   "material": "brass",
+   "assembly": "radioBack"
+  },
+  {
+   "id": "back-leads",
+   "name": "Battery leads",
+   "detail": "from the cells to the lugs and the clock socket",
+   "material": "copper",
+   "assembly": "radioBack"
+  },
+  {
+   "id": "cell-cans",
+   "name": "Mignon cells",
+   "detail": "four, zinc cans in paper jackets",
+   "material": "zinc",
+   "assembly": "radioCells"
+  },
+  {
+   "id": "cell-mix",
+   "name": "Cell filling",
+   "detail": "manganese dioxide and carbon",
+   "material": "manganese dioxide mix",
+   "assembly": "radioCells"
+  },
+  {
+   "id": "cell-rods",
+   "name": "Carbon rods",
+   "detail": "one in each cell, with a brass cap",
+   "material": "carbon",
+   "assembly": "radioCells"
+  },
+  {
+   "id": "main-board",
+   "name": "Main board",
+   "detail": "paper-phenolic, T-shaped",
+   "material": "paper-phenolic board",
+   "assembly": "chassis"
+  },
+  {
+   "id": "board-screws",
+   "name": "Board screws",
+   "detail": "four",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "solder",
+   "name": "Solder joints",
+   "detail": "one on every lead",
+   "material": "solder",
+   "assembly": "chassis"
+  },
+  {
+   "id": "sub-board",
+   "name": "Battery board",
+   "detail": "copper side out, over the speaker magnet",
+   "material": "paper-phenolic board",
+   "assembly": "chassis"
+  },
+  {
+   "id": "sub-screws",
+   "name": "Battery board screws",
+   "detail": "two, one into the magnet yoke",
+   "material": "brass",
+   "assembly": "chassis"
+  },
+  {
+   "id": "pads",
+   "name": "Contact pads",
+   "detail": "tinned lands for the two lugs",
+   "material": "solder",
+   "assembly": "chassis"
+  },
+  {
+   "id": "gang",
+   "name": "Tuning capacitor",
+   "detail": "two gangs in a moulded grey case",
+   "material": "plastic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "gang-vanes",
+   "name": "Capacitor vanes",
+   "detail": "fixed and moving plates",
+   "material": "aluminium",
+   "assembly": "chassis"
+  },
+  {
+   "id": "scale",
+   "name": "Scale disc",
+   "detail": "49 mm, numbered 1 to 7",
+   "material": "plastic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "drum",
+   "name": "Cord drum",
+   "detail": "behind the scale disc, with its spring",
+   "material": "plastic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "tune-wheel",
+   "name": "Tuning wheel",
+   "detail": "marked Sender, on the top edge",
+   "material": "plastic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "rod",
+   "name": "Ferrite rod",
+   "detail": "8 by 140 mm, the aerial",
+   "material": "ferrite",
+   "assembly": "chassis"
+  },
+  {
+   "id": "rod-coils",
+   "name": "Aerial coils",
+   "detail": "medium, short and long wave",
+   "material": "copper",
+   "assembly": "chassis"
+  },
+  {
+   "id": "rod-holders",
+   "name": "Rod holders",
+   "detail": "two nylon clips",
+   "material": "nylon",
+   "assembly": "chassis"
+  },
+  {
+   "id": "if-cans",
+   "name": "IF cans",
+   "detail": "three aluminium screens, the third double",
+   "material": "aluminium",
+   "assembly": "chassis"
+  },
+  {
+   "id": "if-cores",
+   "name": "IF cores",
+   "detail": "ferrite pots and screw cores",
+   "material": "ferrite",
+   "assembly": "chassis"
+  },
+  {
+   "id": "osc-coils",
+   "name": "Oscillator coils",
+   "detail": "one for medium and long, one for short wave",
+   "material": "plastic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "windings",
+   "name": "Windings",
+   "detail": "copper in the coils and transformers",
+   "material": "copper",
+   "assembly": "chassis"
+  },
+  {
+   "id": "trimmers",
+   "name": "Trimmers",
+   "detail": "ceramic discs with brass screws",
+   "material": "ceramic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "transformers",
+   "name": "Transformers",
+   "detail": "driver and output, iron cores",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "transistors",
+   "name": "Transistors",
+   "detail": "OC 170, two OC 45, two OC 602 and the output pair",
+   "material": "lead glass",
+   "assembly": "chassis"
+  },
+  {
+   "id": "diodes",
+   "name": "Diodes",
+   "detail": "two OA 70 in glass",
+   "material": "lead glass",
+   "assembly": "chassis"
+  },
+  {
+   "id": "resistors",
+   "name": "Resistors",
+   "detail": "carbon, most of them standing",
+   "material": "ceramic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "capacitors",
+   "name": "Ceramic capacitors",
+   "detail": "tubes",
+   "material": "ceramic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "electrolytics",
+   "name": "Electrolytic capacitors",
+   "detail": "aluminium cans",
+   "material": "aluminium",
+   "assembly": "chassis"
+  },
+  {
+   "id": "leads",
+   "name": "Component leads",
+   "detail": "tinned copper wire",
+   "material": "copper",
+   "assembly": "chassis"
+  },
+  {
+   "id": "volume",
+   "name": "Volume control",
+   "detail": "10 kΩ with the on-off switch",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "volume-wheel",
+   "name": "Volume wheel",
+   "detail": "on the top edge",
+   "material": "plastic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "band-switch",
+   "name": "Waveband switch",
+   "detail": "slide with 18 contacts",
+   "material": "paper-phenolic board",
+   "assembly": "chassis"
+  },
+  {
+   "id": "switch-tags",
+   "name": "Switch tags",
+   "detail": "brass",
+   "material": "brass",
+   "assembly": "chassis"
+  },
+  {
+   "id": "band-knob",
+   "name": "Waveband knob",
+   "detail": "MW, KW, LW",
+   "material": "plastic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "ear-socket",
+   "name": "Earphone socket",
+   "detail": "two pins",
+   "material": "paper-phenolic board",
+   "assembly": "chassis"
+  },
+  {
+   "id": "aerial-leads",
+   "name": "Aerial leads",
+   "detail": "fine wires from the rod coils to the switch",
+   "material": "copper",
+   "assembly": "chassis"
+  },
+  {
+   "id": "cord",
+   "name": "Dial cord",
+   "detail": "from the tuning wheel round the drum",
+   "material": "nylon",
+   "assembly": "chassis"
+  },
+  {
+   "id": "front",
+   "name": "Radio front shell",
+   "detail": "polystyrene, 131 holes for the speaker",
+   "material": "plastic",
+   "assembly": "radioFront"
+  },
+  {
+   "id": "lens",
+   "name": "Scale window",
+   "detail": "clear plastic with a red hairline",
+   "material": "clear acrylic",
+   "assembly": "radioFront"
+  },
+  {
+   "id": "basket",
+   "name": "Loudspeaker basket",
+   "detail": "7 cm, a pressed steel dish with four windows",
+   "material": "steel",
+   "assembly": "radioFront"
+  },
+  {
+   "id": "cone",
+   "name": "Loudspeaker cone",
+   "detail": "paper",
+   "material": "paper",
+   "assembly": "radioFront"
+  },
+  {
+   "id": "voice-coil",
+   "name": "Voice coil",
+   "detail": "10 Ω",
+   "material": "copper",
+   "assembly": "radioFront"
+  },
+  {
+   "id": "yoke",
+   "name": "Magnet yoke",
+   "detail": "steel, through a window in the board",
+   "material": "steel",
+   "assembly": "radioFront"
+  },
+  {
+   "id": "magnet",
+   "name": "Speaker magnet",
+   "detail": "an alloy slug",
+   "material": "steel",
+   "assembly": "radioFront"
+  },
+  {
+   "id": "pickup-jack",
+   "name": "Pickup socket",
+   "detail": "plugging in switches from radio to record",
+   "material": "brass",
+   "assembly": "radioFront"
+  },
+  {
+   "id": "radio-leads",
+   "name": "Hookup wires",
+   "detail": "loudspeaker, socket and battery board",
+   "material": "copper",
+   "assembly": "radioFront"
+  },
+  {
+   "id": "platter",
+   "name": "Turntable",
+   "detail": "cast aluminium, the size of a record label",
+   "material": "aluminium",
+   "assembly": "platter"
+  },
+  {
+   "id": "lining",
+   "name": "Friction lining",
+   "detail": "rubber ring on the lower rim",
+   "material": "rubber",
+   "assembly": "platter"
+  },
+  {
+   "id": "ring",
+   "name": "Record ring",
+   "detail": "elastic ring with a sharp edge",
+   "material": "rubber",
+   "assembly": "platter"
+  },
+  {
+   "id": "balls",
+   "name": "Catch balls",
+   "detail": "four, each on a spring",
+   "material": "steel",
+   "assembly": "platter"
+  },
+  {
+   "id": "bush",
+   "name": "Bearing sleeve",
+   "detail": "pressed into the hub",
+   "material": "brass",
+   "assembly": "platter"
+  },
+  {
+   "id": "keeper",
+   "name": "Keeper",
+   "detail": "bent plate that holds the turntable down",
+   "material": "steel",
+   "assembly": "platter"
+  },
+  {
+   "id": "deck",
+   "name": "Deck",
+   "detail": "the upper shell with the cup for the turntable",
+   "material": "plastic",
+   "assembly": "deck"
+  },
+  {
+   "id": "spindle",
+   "name": "Spindle",
+   "detail": "steel pin with a ball on top and two nuts",
+   "material": "steel",
+   "assembly": "deck"
+  },
+  {
+   "id": "keeper-screw",
+   "name": "Keeper screw",
+   "detail": "from below, through a slot in the cup",
+   "material": "steel",
+   "assembly": "deck"
+  },
+  {
+   "id": "slide",
+   "name": "Shutter",
+   "detail": "the sliding plate with its four cams",
+   "material": "plastic",
+   "assembly": "deck"
+  },
+  {
+   "id": "knob",
+   "name": "Shutter knob",
+   "detail": "the grey grip on the deck",
+   "material": "plastic",
+   "assembly": "deck"
+  },
+  {
+   "id": "cam-springs",
+   "name": "Cam springs",
+   "detail": "two leaves that steer the arm",
+   "material": "steel",
+   "assembly": "deck"
+  },
+  {
+   "id": "upper-lever",
+   "name": "Tone arm, upper lever",
+   "detail": "sheet steel, on its sleeve",
+   "material": "steel",
+   "assembly": "deck"
+  },
+  {
+   "id": "pivot",
+   "name": "Arm bolt",
+   "detail": "the arm turns on it",
+   "material": "steel",
+   "assembly": "deck"
+  },
+  {
+   "id": "lower-lever",
+   "name": "Tone arm, lower lever",
+   "detail": "carries the head and the spring well",
+   "material": "steel",
+   "assembly": "deck"
+  },
+  {
+   "id": "arm-spring",
+   "name": "Arm spring",
+   "detail": "sets the stylus pressure",
+   "material": "steel",
+   "assembly": "deck"
+  },
+  {
+   "id": "head-pin",
+   "name": "Head pin and hairpin spring",
+   "detail": "",
+   "material": "steel",
+   "assembly": "deck"
+  },
+  {
+   "id": "head",
+   "name": "Tone head",
+   "detail": "the tilting carrier with its feeler and stop",
+   "material": "plastic",
+   "assembly": "deck"
+  },
+  {
+   "id": "cartridge",
+   "name": "Pickup",
+   "detail": "Elac KST 11 crystal cartridge",
+   "material": "plastic",
+   "assembly": "deck"
+  },
+  {
+   "id": "stylus",
+   "name": "Stylus",
+   "detail": "sapphire on a steel arm",
+   "material": "steel",
+   "assembly": "deck"
+  },
+  {
+   "id": "switch-body",
+   "name": "Motor switch",
+   "detail": "the block that holds two leaves",
+   "material": "paper-phenolic board",
+   "assembly": "deck"
+  },
+  {
+   "id": "switch-leaves",
+   "name": "Switch leaves",
+   "detail": "two brass springs that latch",
+   "material": "brass",
+   "assembly": "deck"
+  },
+  {
+   "id": "outlet",
+   "name": "Output socket",
+   "detail": "for the cord to the radio",
+   "material": "brass",
+   "assembly": "deck"
+  },
+  {
+   "id": "clock",
+   "name": "Clock socket",
+   "detail": "lets a timer start the record",
+   "material": "brass",
+   "assembly": "deck"
+  },
+  {
+   "id": "pickup-lead",
+   "name": "Pickup lead",
+   "detail": "screened, along the arm to the output socket",
+   "material": "copper",
+   "assembly": "deck"
+  },
+  {
+   "id": "motor",
+   "name": "Motor",
+   "detail": "screening can and bearings",
+   "material": "steel",
+   "assembly": "motor"
+  },
+  {
+   "id": "magnets",
+   "name": "Motor magnets",
+   "detail": "two ferrite arcs",
+   "material": "ferrite",
+   "assembly": "motor"
+  },
+  {
+   "id": "armature",
+   "name": "Armature",
+   "detail": "iron core, windings, commutator and shaft",
+   "material": "copper",
+   "assembly": "motor"
+  },
+  {
+   "id": "governor",
+   "name": "Governor",
+   "detail": "brushes and the centrifugal contact",
+   "material": "brass",
+   "assembly": "motor"
+  },
+  {
+   "id": "cradle",
+   "name": "Motor brackets",
+   "detail": "two angles and the lifting arm",
+   "material": "steel",
+   "assembly": "motor"
+  },
+  {
+   "id": "feeler",
+   "name": "Lifting screw",
+   "detail": "set against the shutter's ramp",
+   "material": "steel",
+   "assembly": "motor"
+  },
+  {
+   "id": "plate",
+   "name": "Bearing plate",
+   "detail": "sheet steel with two ears",
+   "material": "steel",
+   "assembly": "motor"
+  },
+  {
+   "id": "mounts",
+   "name": "Spring bolts",
+   "detail": "four, with eight springs",
+   "material": "steel",
+   "assembly": "motor"
+  },
+  {
+   "id": "tub",
+   "name": "Base",
+   "detail": "the lower shell",
+   "material": "plastic",
+   "assembly": "tub"
+  },
+  {
+   "id": "player-screw",
+   "name": "Base screw",
+   "detail": "coin slot, into a brass insert",
+   "material": "nickel-plated brass",
+   "assembly": "tub"
+  },
+  {
+   "id": "cell-box",
+   "name": "Cell holder",
+   "detail": "a tray under the tone arm",
+   "material": "plastic",
+   "assembly": "tub"
+  },
+  {
+   "id": "player-cans",
+   "name": "Mignon cells",
+   "detail": "four, zinc cans in paper jackets",
+   "material": "zinc",
+   "assembly": "tub"
+  },
+  {
+   "id": "player-mix",
+   "name": "Cell filling",
+   "detail": "manganese dioxide and carbon",
+   "material": "manganese dioxide mix",
+   "assembly": "tub"
+  },
+  {
+   "id": "player-rods",
+   "name": "Carbon rods",
+   "detail": "one in each cell, with a brass cap",
+   "material": "carbon",
+   "assembly": "tub"
+  },
+  {
+   "id": "player-contacts",
+   "name": "Holder contacts",
+   "detail": "springs, plates and bridges",
+   "material": "brass",
+   "assembly": "tub"
+  },
+  {
+   "id": "player-leads",
+   "name": "Motor leads",
+   "detail": "cells, clock socket, switch and motor in one loop",
+   "material": "copper",
+   "assembly": "tub"
+  }
+ ],
+ "views": [
+  "side",
+  "right"
+ ],
+ "kv": 62,
+ "energy": null,
+ "viewBox": [
+  600,
+  760
+ ],
+ "pieces": 1348,
+ "ledger": 36,
+ "size": [
+  164.2,
+  52.1,
+  246.8
+ ]
+}

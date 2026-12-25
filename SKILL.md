@@ -26,6 +26,7 @@ There are finished figures of many kinds in `examples/`. Find the one nearest to
 | Thin shells one inside another, cloth, clear plastic | `apollo-11-helmet` |
 | A machine that wears its pipes and looms outside, or one that is metres long | `rolls-royce-trent-970` |
 | A cheap toy or gadget: motors, loose wires, AA cells, a small board | `toy-rc-car` |
+| Known only from documents: a maker's layout plan, a patent's figures, photographs of the outside. Units in a carrier that come apart in a fixed order | `braun-tp1` |
 | Something under 20 mm: a switch, a plug, a valve | `cherry-mx-brown` |
 
 `references/examples.md` has an entry for each: how it was measured, how closely it agrees with the real thing, and what its earlier builds got wrong. Read the one you start from.

@@ -18,6 +18,7 @@ jobs:
       matrix:
         figure:
           - apollo-11-helmet
+          - braun-tp1
           - cherry-mx-brown
           - dyson-supersonic
           - fujifilm-x-t5

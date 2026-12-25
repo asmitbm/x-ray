@@ -2,6 +2,14 @@
 
 What changed, newest first. There are no version numbers yet; each cut has a date.
 
+## 2026-12-25, twenty-fifth cut
+
+### Added
+
+- `examples/braun-tp1/`: Braun's TP 1 of 1959, the T 4 pocket radio and the P 1 record player in their aluminium carrier. 100 parts in 11 assemblies at 62 kV. No X-ray and no teardown of the set could be found. The outside is fitted to photographs taken straight on, the radio's board follows Braun's own layout plan and circuit diagram, and the record player follows the eight figures of its patent. It comes apart in the real order: the cord unplugs, the carrier slides off its whole length, and only then do the units open. Its ledger says what is estimated: the inside of the motor, the loudspeaker's magnet, the tuning capacitor and the record player's cells. The radio is 19% lighter than the museum's weight, and one resistor of Braun's plan found no room on the board.
+- `references/examples.md` has its entry: an object known only from documents, and a take-apart with a fixed order under springs that start a fixed time apart.
+- The site shows it as its fifteenth object.
+
 ## 2026-12-25, twenty-fourth cut
 
 The figures and the site ask much less of the computer. The finished pictures are the same.

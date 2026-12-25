@@ -1,0 +1,575 @@
+{
+ "frame": "Millimetres, seen from the face with the strap up. x to the right, away from the cord; y from the face to the back; z up. The origin is on the centre line of the face; the joint between radio and record player lies at z = 33.6.",
+ "model": "TP 1 of 1959: the T 4 pocket radio and the P 1 record player in their aluminium carrier, cord plugged in, shutter closed, pickup lowered into its window.",
+ "sources": {
+  "met": "The Metropolitan Museum of Art, 2002.244a-e: the museum's own sizes and weights",
+  "catalogue": "Radio-Katalog 1960/61 and 1961/62, the German trade catalogue",
+  "face": "das programm, TP 1 and T 4 photographed straight on from the face, scaled by the body's width (4.8 px per mm)",
+  "back": "das programm and Only/Once, the back photographed straight on",
+  "braun": "Braun's photographs of 1960 from both long edges (Rat für Formgebung archive)",
+  "plan": "Braun's T 4 layout plans of both sides of the board, enlarged to 10 px per mm",
+  "interior": "radiomuseum.org, photograph 1159489 of an opened T 4, scaled by the case's width",
+  "patent": "US 3,027,164, Figs. 1 to 8, scaled by the turntable; the patent prints no sizes",
+  "cells": "IEC size R6 (Mignon), from a maker's data sheet: 14.5 by 50.5 mm, 17.5 g",
+  "record": "RIAA dimensional standard for 45 rpm records: centre hole 38.2 mm"
+ },
+ "entries": [
+  {
+   "key": "radio.outside",
+   "value": [
+    149,
+    41,
+    83
+   ],
+   "source": "The Metropolitan Museum of Art, 2002.244a-e: the museum's own sizes and weights",
+   "tol": 1.0,
+   "check": {
+    "mark": "radio box",
+    "what": "size"
+   },
+   "parts": [
+    "front",
+    "rear"
+   ]
+  },
+  {
+   "key": "player.width",
+   "value": 149,
+   "source": "The Metropolitan Museum of Art, 2002.244a-e: the museum's own sizes and weights",
+   "tol": 1.0,
+   "check": {
+    "mark": "player box",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "deck",
+    "tub"
+   ]
+  },
+  {
+   "key": "player.length",
+   "value": 149,
+   "source": "The Metropolitan Museum of Art, 2002.244a-e: the museum's own sizes and weights",
+   "tol": 1.0,
+   "check": {
+    "mark": "player box",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "player.casing depth",
+   "value": 40,
+   "source": "design+design's photograph of the P 1 from the side, and Fig. 2 of the patent (39.8 at the turntable's scale)",
+   "tol": 1.0,
+   "check": {
+    "mark": "player box",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "player.depth at the Met",
+   "value": 44,
+   "source": "met: the museum gives 44 mm for the record player; the casing is 40 and the hub stands 10.5 above it, so the figure fits neither and is not used",
+   "unit": "mm"
+  },
+  {
+   "key": "carrier.width",
+   "value": 152,
+   "source": "face: 152 to 155 across; drawn as the 149.2 mm units between two 1 mm walls",
+   "tol": 1.5,
+   "check": {
+    "part": "tray",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "tray"
+   ]
+  },
+  {
+   "key": "carrier.depth",
+   "value": 44.5,
+   "source": "The Metropolitan Museum of Art, 2002.244a-e: the museum's own sizes and weights",
+   "tol": 1.5,
+   "check": {
+    "part": "tray",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "carrier.sheet length",
+   "value": 210,
+   "source": "back: the tray's top edge lies 25 mm below the radio's control edge",
+   "tol": 2.5,
+   "check": {
+    "part": "tray",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "carrier.tabs",
+   "value": [
+    49,
+    5
+   ],
+   "source": "braun: two folded tabs across the joint, each about 49 mm long and 5 mm onto the face",
+   "unit": "mm"
+  },
+  {
+   "key": "carrier.notch",
+   "value": [
+    11.5,
+    7.5
+   ],
+   "source": "back: U-notch in the sheet's top edge, 40 to 42 mm from the cord side",
+   "unit": "mm"
+  },
+  {
+   "key": "speaker.diameter",
+   "value": 70,
+   "source": "Radio-Katalog 1960/61 and 1961/62, the German trade catalogue",
+   "tol": 1.0,
+   "check": {
+    "part": "basket",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "basket"
+   ]
+  },
+  {
+   "key": "speaker.grille centre",
+   "value": [
+    -33.3,
+    null,
+    74.2
+   ],
+   "source": "face: 41.3 mm from the cord end, 42.8 mm below the control edge",
+   "tol": 0.6,
+   "check": {
+    "mark": "grille centre"
+   }
+  },
+  {
+   "key": "speaker.holes",
+   "value": 131,
+   "source": "face: counted, seven rings round one hole, 5.5 mm apart",
+   "unit": "holes"
+  },
+  {
+   "key": "scale.window",
+   "value": 21.9,
+   "source": "das programm, TP 1 and T 4 photographed straight on from the face, scaled by the body's width (4.8 px per mm)",
+   "tol": 0.8,
+   "check": {
+    "part": "lens",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "lens"
+   ]
+  },
+  {
+   "key": "scale.disc",
+   "value": 49,
+   "source": "plan: the large circle on the conductor side",
+   "tol": 1.0,
+   "check": {
+    "part": "scale",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "scale"
+   ]
+  },
+  {
+   "key": "rod.length",
+   "value": 140,
+   "source": "radiomuseum.org, photograph 1159489 of an opened T 4, scaled by the case's width",
+   "tol": 2.5,
+   "check": {
+    "part": "rod",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "rod"
+   ]
+  },
+  {
+   "key": "rod.diameter",
+   "value": 8.7,
+   "source": "interior: 8.5 to 8.9 mm across in the photograph; drawn as the standard 8 mm rod",
+   "tol": 1.0,
+   "check": {
+    "part": "rod",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "board.width",
+   "value": 141.25,
+   "source": "Braun's T 4 layout plans of both sides of the board, enlarged to 10 px per mm",
+   "tol": 0.8,
+   "check": {
+    "part": "main-board",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "main-board"
+   ]
+  },
+  {
+   "key": "board.height",
+   "value": 76,
+   "source": "Braun's T 4 layout plans of both sides of the board, enlarged to 10 px per mm",
+   "tol": 0.8,
+   "check": {
+    "part": "main-board",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "battery board.width",
+   "value": 42,
+   "source": "Braun's T 4 layout plans of both sides of the board, enlarged to 10 px per mm",
+   "tol": 1.0,
+   "check": {
+    "part": "sub-board",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "sub-board"
+   ]
+  },
+  {
+   "key": "battery board.height",
+   "value": 33.6,
+   "source": "Braun's T 4 layout plans of both sides of the board, enlarged to 10 px per mm",
+   "tol": 1.0,
+   "check": {
+    "part": "sub-board",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "if cans.row",
+   "value": 88.3,
+   "source": "plan: from the first can to the end of the double one",
+   "tol": 0.8,
+   "check": {
+    "part": "if-cans",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "if-cans"
+   ]
+  },
+  {
+   "key": "if cans.height",
+   "value": 18.6,
+   "source": "Braun's T 4 layout plans of both sides of the board, enlarged to 10 px per mm",
+   "tol": 0.8,
+   "check": {
+    "part": "if-cans",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "capacitor.block",
+   "value": 37.8,
+   "source": "Braun's T 4 layout plans of both sides of the board, enlarged to 10 px per mm",
+   "tol": 1.0,
+   "check": {
+    "part": "gang",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "gang"
+   ]
+  },
+  {
+   "key": "turntable.diameter",
+   "value": 75,
+   "source": "face: the outer rim",
+   "tol": 1.5,
+   "check": {
+    "part": "platter",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "platter"
+   ]
+  },
+  {
+   "key": "turntable.axis",
+   "value": [
+    28.4,
+    null,
+    -70.8
+   ],
+   "source": "face: 103.0 mm from the cord side, 45.2 mm above the bottom edge",
+   "tol": 1.0,
+   "check": {
+    "mark": "turntable axis"
+   }
+  },
+  {
+   "key": "turntable.hub",
+   "value": 37.6,
+   "source": "record: the hub has to pass the hole",
+   "unit": "mm"
+  },
+  {
+   "key": "cells.length",
+   "value": 50.5,
+   "source": "IEC size R6 (Mignon), from a maker's data sheet: 14.5 by 50.5 mm, 17.5 g",
+   "tol": 0.5,
+   "check": {
+    "part": "player-cans",
+    "what": "size",
+    "axis": "z"
+   },
+   "parts": [
+    "cell-cans",
+    "player-cans",
+    "cell-mix",
+    "cell-rods",
+    "player-mix",
+    "player-rods"
+   ]
+  },
+  {
+   "key": "cells.radio",
+   "value": 50.5,
+   "source": "IEC size R6 (Mignon), from a maker's data sheet: 14.5 by 50.5 mm, 17.5 g",
+   "tol": 0.5,
+   "check": {
+    "part": "cell-cans",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "back.holes",
+   "value": [
+    33,
+    6.0
+   ],
+   "source": "back: three rows of eleven, 6.0 mm apart",
+   "unit": "holes, mm"
+  },
+  {
+   "key": "back.screw",
+   "value": [
+    75,
+    59
+   ],
+   "source": "back: coin screw 75 mm along and 59 mm below the control edge in the photograph; the bush in the opened set and Braun's plan put it at 51 mm, which is what is drawn",
+   "unit": "mm"
+  },
+  {
+   "key": "weight.radio",
+   "value": 499,
+   "source": "met; the catalogue gives 0.5 kg",
+   "unit": "g"
+  },
+  {
+   "key": "weight.record player",
+   "value": 454,
+   "source": "met; the 1961/62 catalogue gives 0.82 kg with batteries, which does not agree and is not explained",
+   "unit": "g"
+  },
+  {
+   "key": "weight.carrier",
+   "value": 181,
+   "source": "The Metropolitan Museum of Art, 2002.244a-e: the museum's own sizes and weights",
+   "unit": "g"
+  },
+  {
+   "key": "player.window",
+   "value": [
+    51.7,
+    30.6
+   ],
+   "source": "face: the stylus window",
+   "unit": "mm"
+  },
+  {
+   "key": "player.slot",
+   "value": [
+    13,
+    22,
+    56
+   ],
+   "source": "face: 13 mm from the cord side, from 22 to 56 mm below the joint",
+   "unit": "mm"
+  }
+ ],
+ "unmeasured": {
+  "liner": "read off the photographs of the outside; not dimensioned",
+  "strap": "read off the photographs of the outside; not dimensioned",
+  "eyelets": "read off the photographs of the outside; not dimensioned",
+  "plugs": "read off the photographs of the outside; not dimensioned",
+  "cable": "read off the photographs of the outside; not dimensioned",
+  "cloth": "read off the photographs of the outside; not dimensioned",
+  "knob": "read off the photographs of the outside; not dimensioned",
+  "band-knob": "read off the photographs of the outside; not dimensioned",
+  "tune-wheel": "read off the photographs of the outside; not dimensioned",
+  "volume-wheel": "read off the photographs of the outside; not dimensioned",
+  "pickup-jack": "read off the photographs of the outside; not dimensioned",
+  "ear-socket": "read off the photographs of the outside; not dimensioned",
+  "outlet": "read off the photographs of the outside; not dimensioned",
+  "clock": "read off the photographs of the outside; not dimensioned",
+  "player-screw": "read off the photographs of the outside; not dimensioned",
+  "timer-jack": "read off the photographs of the outside; not dimensioned",
+  "lock-screw": "placed by the bush in the opened set and Braun's plan; head from the back photograph",
+  "transistors": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "diodes": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "resistors": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "capacitors": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "electrolytics": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "leads": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "solder": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "trimmers": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "osc-coils": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "windings": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "transformers": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "if-cores": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "switch-tags": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "band-switch": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "volume": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "pads": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "sub-screws": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "board-screws": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "rod-coils": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "rod-holders": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "lugs": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "cell-contacts": "placed from Braun's layout plan; its body and height come from the makers' data sheets and the photographs, good to about 1 mm",
+  "back-leads": "the route is drawn, not measured; its ends follow the circuit",
+  "radio-leads": "the route is drawn, not measured; its ends follow the circuit",
+  "aerial-leads": "the route is drawn, not measured; its ends follow the circuit",
+  "player-leads": "the route is drawn, not measured; its ends follow the circuit",
+  "pickup-lead": "the route is drawn, not measured; its ends follow the circuit",
+  "lining": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "ring": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "balls": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "bush": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "keeper": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "keeper-screw": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "spindle": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "slide": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "cam-springs": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "upper-lever": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "pivot": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "lower-lever": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "arm-spring": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "head-pin": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "head": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "stylus": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "switch-body": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "switch-leaves": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "cradle": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "feeler": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "plate": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "mounts": "drawn from the patent's figures at the turntable's scale; the patent prints no sizes",
+  "cartridge": "Elac KST 11: outline from owners' photographs of the cartridge, 3.0 g"
+ },
+ "inferred": {
+  "motor": {
+   "basis": "mechanism",
+   "from": "governed battery motors of record players of the period: a three-pole armature between two magnets, with a centrifugal contact on the shaft",
+   "source": "US 3,313,963 (Garrard) for the governor; the P 1's service notes name a governed motor",
+   "note": "no P 1 motor was seen opened; the can's size and place are the patent's, everything inside it is the type's"
+  },
+  "magnets": {
+   "basis": "mechanism",
+   "from": "governed battery motors of record players of the period: a three-pole armature between two magnets, with a centrifugal contact on the shaft",
+   "source": "US 3,313,963 (Garrard) for the governor; the P 1's service notes name a governed motor",
+   "note": "no P 1 motor was seen opened; the can's size and place are the patent's, everything inside it is the type's"
+  },
+  "armature": {
+   "basis": "mechanism",
+   "from": "governed battery motors of record players of the period: a three-pole armature between two magnets, with a centrifugal contact on the shaft",
+   "source": "US 3,313,963 (Garrard) for the governor; the P 1's service notes name a governed motor",
+   "note": "no P 1 motor was seen opened; the can's size and place are the patent's, everything inside it is the type's"
+  },
+  "governor": {
+   "basis": "mechanism",
+   "from": "governed battery motors of record players of the period: a three-pole armature between two magnets, with a centrifugal contact on the shaft",
+   "source": "US 3,313,963 (Garrard) for the governor; the P 1's service notes name a governed motor",
+   "note": "no P 1 motor was seen opened; the can's size and place are the patent's, everything inside it is the type's"
+  },
+  "cell-box": {
+   "basis": "mechanism",
+   "from": "the battery housing the patent draws in dash-dotted lines under the tone arm, 58 by 16 mm at the turntable's scale",
+   "source": "US 3,027,164, Fig. 5, and an owner's sheet giving 4 x 1.5 V",
+   "note": "four Mignon cells are what fits that housing; the 1961/62 catalogue lists other battery numbers, so the cell size is not certain"
+  },
+  "player-contacts": {
+   "basis": "mechanism",
+   "from": "the battery housing the patent draws in dash-dotted lines under the tone arm, 58 by 16 mm at the turntable's scale",
+   "source": "US 3,027,164, Fig. 5, and an owner's sheet giving 4 x 1.5 V",
+   "note": "four Mignon cells are what fits that housing; the 1961/62 catalogue lists other battery numbers, so the cell size is not certain"
+  },
+  "cord": {
+   "basis": "sibling",
+   "from": "the T 41, whose scale disc sits on the capacitor's shaft with the tuning wheel beside it",
+   "source": "radiomuseum.org, T 41 photograph 1206537",
+   "note": "how the wheel turns the capacitor in the T 4 was not seen; drawn as a cord round a drum"
+  },
+  "drum": {
+   "basis": "sibling",
+   "from": "the T 41, whose scale disc sits on the capacitor's shaft with the tuning wheel beside it",
+   "source": "radiomuseum.org, T 41 photograph 1206537",
+   "note": "how the wheel turns the capacitor in the T 4 was not seen; drawn as a cord round a drum"
+  },
+  "yoke": {
+   "basis": "sibling",
+   "from": "the loudspeakers of the T 3 and T 31, photographed out of their cases: a pressed dish with a block magnet behind it",
+   "source": "radiomuseum.org, photographs 1461203 and 1461205",
+   "note": "the T 4's own loudspeaker was not seen from behind; its magnet is sized by the window in Braun's board plan"
+  },
+  "magnet": {
+   "basis": "sibling",
+   "from": "the loudspeakers of the T 3 and T 31, photographed out of their cases: a pressed dish with a block magnet behind it",
+   "source": "radiomuseum.org, photographs 1461203 and 1461205",
+   "note": "the T 4's own loudspeaker was not seen from behind; its magnet is sized by the window in Braun's board plan"
+  },
+  "cone": {
+   "basis": "sibling",
+   "from": "the loudspeakers of the T 3 and T 31, photographed out of their cases: a pressed dish with a block magnet behind it",
+   "source": "radiomuseum.org, photographs 1461203 and 1461205",
+   "note": "the T 4's own loudspeaker was not seen from behind; its magnet is sized by the window in Braun's board plan"
+  },
+  "voice-coil": {
+   "basis": "sibling",
+   "from": "the loudspeakers of the T 3 and T 31, photographed out of their cases: a pressed dish with a block magnet behind it",
+   "source": "radiomuseum.org, photographs 1461203 and 1461205",
+   "note": "the T 4's own loudspeaker was not seen from behind; its magnet is sized by the window in Braun's board plan"
+  },
+  "gang-vanes": {
+   "basis": "mechanism",
+   "from": "an air-spaced two-gang tuning capacitor",
+   "source": "Braun's circuit diagram of the T 4 (two gangs) and the T 41 photograph that shows the plates",
+   "note": "the block's maker, material and plate count were not found; drawn as a moulded case with nine pairs of aluminium plates"
+  }
+ }
+}

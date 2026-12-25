@@ -54,6 +54,7 @@ If all you want is a still, ask for an SVG.
 | [Dyson Supersonic](examples/dyson-supersonic) | Side and front | The motor in the handle, and two heating wires in waves round mica fins |
 | [Logitech MX Master 3S](examples/mx-master-3s) | From above | A steel wheel round an electromagnet |
 | [Toy RC car](examples/toy-rc-car) | A 1:24 Corvette | Two motors, three AA cells and all the wires |
+| [Braun TP 1](examples/braun-tp1) | Dieter Rams’s radio and record player, 1959 | A turntable the size of a record’s label, driven on its rim from below, under a radio laid out from Braun’s own plan |
 | [Cherry MX Brown](examples/cherry-mx-brown) | One switch and its cap | The bump on the stem that you feel |
 
 Open any folder's `.html` file. To build one again:
