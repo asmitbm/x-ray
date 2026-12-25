@@ -1,0 +1,466 @@
+{
+ "slug": "galaxy-z-fold5",
+ "riso": {
+  "paper": "rose",
+  "parts": [
+   "hinge-bracket",
+   "hinge-rails",
+   "hinge-arms",
+   "hinge-cams",
+   "hinge-sides",
+   "hinge-wing-plates",
+   "hinge-spine"
+  ]
+ },
+ "title": "Galaxy Z Fold5",
+ "caption": "A Samsung Galaxy Z Fold5, unfolded and seen from the back. The rear cameras are on the left and the cover camera is on the right. Nearly everything was measured from a real scan: a turning CT picture of this phone, made by Creative Electron and shown in iFixit's teardown film. We worked out where the camera stood, rebuilt the phone from 93 frames in slices 0.1 mm apart, and drew the parts on those slices. Seen straight on, all 148 squares of the figure agree with the scan. The scan shows 949 small bright spots there: 862 have a part of the figure right under them and the others have one within a millimetre. In 15 single frames, seen from 28 to 70 degrees to the side, 93 of 100 squares agree on average. The boards, the plugs and the cables were checked against the photographs in Samsung's repair guide. The guide also gives the names and the order in which the figure comes apart. The hinge has three identical units. In each, two rails swing in curved tracks. Two arms carry cams, and four springs press on them so that the phone holds the angle you give it. A block between the arms slides along the hinge and keeps both halves moving together. The scanned phone is the American model, which has two extra 5G antennas. Places are good to about 0.2 mm across the phone and about 0.3 mm in height. The rails of the frame hold back more X-rays in the scan than plain aluminium would, so we drew them denser. Some things are estimates, because plastic, glue and thin sheets hardly show in the scan: the plastic frames, the layers of the screens and the batteries, the lenses inside the cameras, the copper inside the boards and the chips inside their cases.",
+ "sources": [
+  {
+   "label": "iFixit's Galaxy Z Fold5 teardown film, with a turning CT scan of the phone made by Creative Electron, from 0:11 to 0:21: the places, shapes and heights of nearly everything inside, and the frame",
+   "url": "https://www.youtube.com/watch?v=gGhEPgw60Rc"
+  },
+  {
+   "label": "Samsung, Galaxy Z Fold5 repair guide, revision 1.0: the names of the parts, their order, the screws, the exploded drawing on page 49, and square-on photographs of the boards, the plugs, the flex cables and the vapour chamber",
+   "url": "https://www.samsung.com/uk/support/model/SM-F946BZBNEUB/"
+  },
+  {
+   "label": "Samsung, Galaxy Z Fold5 specifications: 129.9 × 154.9 × 6.1 mm unfolded, 253 g, the cameras, the screens and the battery",
+   "url": "https://www.samsung.com/global/galaxy/galaxy-z-fold5/specs/"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "sim",
+   "label": "SIM card tray"
+  },
+  {
+   "id": "back-cover",
+   "label": "Back cover with the camera island"
+  },
+  {
+   "id": "cover-screen",
+   "label": "Cover screen and its connector cover"
+  },
+  {
+   "id": "antennas",
+   "label": "Wireless charging module and the top and bottom antennas"
+  },
+  {
+   "id": "speakers",
+   "label": "Top and bottom speakers"
+  },
+  {
+   "id": "mmwave",
+   "label": "5G mmWave antennas and their two flex cables"
+  },
+  {
+   "id": "charging-port",
+   "label": "Charging port board and the two main flex cables"
+  },
+  {
+   "id": "main-board",
+   "label": "Main board with the three rear cameras and the under-display camera"
+  },
+  {
+   "id": "sub-pba",
+   "label": "Sub PBA with the cover camera and its flex to the RF board"
+  },
+  {
+   "id": "vibration",
+   "label": "Vibration motor"
+  },
+  {
+   "id": "screen-module",
+   "label": "Screen module: frames, inner screen, hinge, both batteries and the keys, bonded together"
+  }
+ ],
+ "parts": [
+  {
+   "id": "sim-card-tray",
+   "name": "SIM card tray",
+   "detail": "a steel frame with two openings and an aluminium cap, in the right edge near the top, with one card in it",
+   "material": "steel",
+   "assembly": "sim"
+  },
+  {
+   "id": "back-cover",
+   "name": "Back cover",
+   "detail": "the glass over the camera half, with the pill-shaped camera island, three lens rings, the flash window and a microphone hole",
+   "material": "glass",
+   "assembly": "back-cover"
+  },
+  {
+   "id": "cover-screen",
+   "name": "Cover screen",
+   "detail": "the 6.2-inch screen under glass, with the hole for its camera and the wide flex that folds down to the sub board",
+   "material": "glass",
+   "assembly": "cover-screen"
+  },
+  {
+   "id": "cover-screen-cable-connector-cover",
+   "name": "Cover screen connector cover",
+   "detail": "the steel cap over the plug of the cover screen",
+   "material": "steel",
+   "assembly": "cover-screen"
+  },
+  {
+   "id": "wireless-charging-module",
+   "name": "Wireless charging module",
+   "detail": "the round charging coil, the loops for contactless payment, the square loop for power sharing and the ferrite sheet",
+   "material": "copper",
+   "assembly": "antennas"
+  },
+  {
+   "id": "antenna-top",
+   "name": "Antenna (top)",
+   "detail": "the moulded frame over the main board, with antenna strips on it and its screws",
+   "material": "plastic",
+   "assembly": "antennas"
+  },
+  {
+   "id": "antenna-bottom",
+   "name": "Antenna (bottom)",
+   "detail": "the moulded frame over the charging port board, with three screws",
+   "material": "plastic",
+   "assembly": "antennas"
+  },
+  {
+   "id": "speaker-top",
+   "name": "Speaker (top)",
+   "detail": "five magnets round the voice coil in a steel basket, the plastic box with its duct to the top edge, and seven screws",
+   "material": "neodymium-iron-boron",
+   "assembly": "speakers"
+  },
+  {
+   "id": "speaker-bottom",
+   "name": "Speaker (bottom)",
+   "detail": "the same driver in a plastic box that opens at the bottom edge, with two small chip boards and four screws",
+   "material": "neodymium-iron-boron",
+   "assembly": "speakers"
+  },
+  {
+   "id": "connector-clamp",
+   "name": "Connector clamp",
+   "detail": "the L-shaped steel plate that presses two plugs of the hinge flex down",
+   "material": "steel",
+   "assembly": "speakers"
+  },
+  {
+   "id": "5g-mmwave-antenna",
+   "name": "5G mmWave antenna",
+   "detail": "two modules, one standing in the left edge and one flat beside the hinge",
+   "material": "FR4 board",
+   "assembly": "mmwave"
+  },
+  {
+   "id": "5g-mmwave-antenna-flex-cable-h",
+   "name": "5G mmWave antenna flex cable (H)",
+   "detail": "from the upper board down to the module beside the hinge",
+   "material": "copper",
+   "assembly": "mmwave"
+  },
+  {
+   "id": "5g-mmwave-antenna-flex-cable-v",
+   "name": "5G mmWave antenna flex cable (V)",
+   "detail": "from the upper board to the module in the left edge",
+   "material": "copper",
+   "assembly": "mmwave"
+  },
+  {
+   "id": "mmwave-antenna-holder",
+   "name": "mmWave antenna holder",
+   "detail": "the steel bracket that holds the left module on edge",
+   "material": "steel",
+   "assembly": "mmwave"
+  },
+  {
+   "id": "charging-port",
+   "name": "Charging port",
+   "detail": "the bottom board with the USB-C socket on its steel bracket, two screws, the microphone and the antenna springs",
+   "material": "FR4 board",
+   "assembly": "charging-port"
+  },
+  {
+   "id": "main-flex-cable1-usb-pba-to-pba",
+   "name": "Main flex cable 1 (USB PBA to PBA)",
+   "detail": "the wide one over the smaller battery",
+   "material": "copper",
+   "assembly": "charging-port"
+  },
+  {
+   "id": "main-flex-cable2-usb-pba-to-pba",
+   "name": "Main flex cable 2 (USB PBA to PBA)",
+   "detail": "the narrow one along the left edge",
+   "material": "copper",
+   "assembly": "charging-port"
+  },
+  {
+   "id": "main-board",
+   "name": "Main board",
+   "detail": "the lower of two stacked boards, with the processor, the memory, the power chips, the sockets and the antenna springs",
+   "material": "FR4 board",
+   "assembly": "main-board"
+  },
+  {
+   "id": "board-joint",
+   "name": "Board joint",
+   "detail": "the frame between the two boards, with a row of solder balls on each side",
+   "material": "solder",
+   "assembly": "main-board"
+  },
+  {
+   "id": "upper-board",
+   "name": "Upper board",
+   "detail": "the smaller board on top of the main board, with the radio chips",
+   "material": "FR4 board",
+   "assembly": "main-board"
+  },
+  {
+   "id": "shield-cans",
+   "name": "Shield cans",
+   "detail": "the pressed steel covers on both sides of the board stack",
+   "material": "steel",
+   "assembly": "main-board"
+  },
+  {
+   "id": "rear-camera-ultra-wide",
+   "name": "Rear camera (ultra wide)",
+   "detail": "12 MP, fixed focus, the top one, held by two screws",
+   "material": "aluminium",
+   "assembly": "main-board"
+  },
+  {
+   "id": "rear-camera-wide",
+   "name": "Rear camera (wide)",
+   "detail": "50 MP, the middle one, with three magnets and steel balls that move the lens for focus and against shake",
+   "material": "steel",
+   "assembly": "main-board"
+  },
+  {
+   "id": "rear-camera-tele",
+   "name": "Rear camera (tele)",
+   "detail": "10 MP, 3× zoom, the bottom one, with its own magnets and steel balls and one screw",
+   "material": "steel",
+   "assembly": "main-board"
+  },
+  {
+   "id": "front-camera",
+   "name": "Front camera",
+   "detail": "4 MP, looking out through the inner screen",
+   "material": "steel",
+   "assembly": "main-board"
+  },
+  {
+   "id": "sub-pba",
+   "name": "Sub PBA",
+   "detail": "the board across the top of the right half, with the SIM socket, eight sockets for plugs, chips and shields",
+   "material": "FR4 board",
+   "assembly": "sub-pba"
+  },
+  {
+   "id": "cover-camera",
+   "name": "Cover camera",
+   "detail": "10 MP, looking out through the hole in the cover screen",
+   "material": "steel",
+   "assembly": "sub-pba"
+  },
+  {
+   "id": "main-flex-cable-sub-pba-to-rf",
+   "name": "Main flex cable (Sub PBA to RF)",
+   "detail": "the long narrow flex over the larger battery",
+   "material": "copper",
+   "assembly": "sub-pba"
+  },
+  {
+   "id": "vibration-motor",
+   "name": "Vibration motor",
+   "detail": "a tungsten weight on leaf springs, moved by a coil and a magnet, in a steel can",
+   "material": "tungsten",
+   "assembly": "vibration"
+  },
+  {
+   "id": "screen-module",
+   "name": "Screen module frame",
+   "detail": "the aluminium rails of both halves with their plastic antenna breaks, the two floor plates, the lips beside the hinge and the screw posts",
+   "material": "aluminium",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "inner-screen",
+   "name": "Inner screen",
+   "detail": "the 7.6-inch folding panel, thin glass on a carbon-fibre plate, with the pen layer in two halves",
+   "material": "glass",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "hinge-bracket",
+   "name": "Hinge centre brackets",
+   "detail": "three fixed blocks in the spine with curved tracks, three screws each",
+   "material": "steel",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "hinge-rails",
+   "name": "Hinge rails",
+   "detail": "two curved arms in each unit that swing in the tracks of the centre bracket",
+   "material": "steel",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "hinge-arms",
+   "name": "Hinge cam arms",
+   "detail": "two arms in each unit, one for each half of the phone, with cams on their hubs",
+   "material": "steel",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "hinge-cams",
+   "name": "Hinge cams and springs",
+   "detail": "four springs in each unit press two cam plates against the arms, and a sliding block keeps the halves together",
+   "material": "steel",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "hinge-sides",
+   "name": "Hinge side brackets",
+   "detail": "the flat plates of each unit, held to the two halves by eight screws",
+   "material": "steel",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "hinge-wing-plates",
+   "name": "Hinge wing plates",
+   "detail": "the two long plates under the fold, with four screws at each unit",
+   "material": "aluminium",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "hinge-spine",
+   "name": "Hinge spine",
+   "detail": "the curved aluminium cover you see when the phone is shut, with its end caps",
+   "material": "aluminium",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "hinge-flex-clamps",
+   "name": "Hinge flex clamps",
+   "detail": "the two steel bars that seal and hold the flex on both sides, two screws each",
+   "material": "steel",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "hinge-flex",
+   "name": "Hinge flex",
+   "detail": "two layers of flex that cross the hinge in a wave, so that they can bend",
+   "material": "copper",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "inner-screen-flexes",
+   "name": "Inner screen flexes",
+   "detail": "three that come through slots in the floor plates, fold round the edges of the boards and plug in from the back",
+   "material": "copper",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "digitizer-flex",
+   "name": "Pen layer flex",
+   "detail": "the thin circuit under the sub board and the larger battery, with the pen chip",
+   "material": "copper",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "battery-eb-bf946aby",
+   "name": "Battery EB-BF946ABY",
+   "detail": "2,020 mAh, in the camera half, with its protection board",
+   "material": "lithium cell",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "battery-eb-bf947aby",
+   "name": "Battery EB-BF947ABY",
+   "detail": "2,380 mAh, in the cover-screen half, with its protection board",
+   "material": "lithium cell",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "vapour-chamber",
+   "name": "Vapour chamber",
+   "detail": "two thin copper sheets with a dimpled gap, under the main board",
+   "material": "copper",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "closing-magnets",
+   "name": "Closing magnets",
+   "detail": "four bars in the outer edges and two small ones in the top corners",
+   "material": "neodymium-iron-boron",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "rf-boards",
+   "name": "RF boards",
+   "detail": "two small boards under the bottom speaker, joined by a flat cable, with antenna springs",
+   "material": "FR4 board",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "volume-button",
+   "name": "Volume button",
+   "detail": "the long key in the left edge",
+   "material": "aluminium",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "volume-button-holder",
+   "name": "Volume button holder",
+   "detail": "the steel plate behind the key with its two switches",
+   "material": "steel",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "volume-button-flex-cable",
+   "name": "Volume button flex cable",
+   "detail": "from the switches to the main board",
+   "material": "copper",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "side-button-fingerprint-recognition-sensor",
+   "name": "Side button (fingerprint recognition sensor)",
+   "detail": "the power key with the sensor in its face, and its flex",
+   "material": "aluminium",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "side-button-fingerprint-recognition-sensor-holder",
+   "name": "Side button holder",
+   "detail": "the plastic block behind the key",
+   "material": "plastic",
+   "assembly": "screen-module"
+  },
+  {
+   "id": "side-button-fingerprint-recognition-sensor-metal-holder",
+   "name": "Side button metal holder",
+   "detail": "the steel strip over the block, with two screws",
+   "material": "steel",
+   "assembly": "screen-module"
+  }
+ ],
+ "views": [
+  "above"
+ ],
+ "kv": 80,
+ "energy": null,
+ "viewBox": [
+  600,
+  640
+ ],
+ "pieces": 11399,
+ "ledger": 151,
+ "size": [
+  130.3,
+  154.8,
+  7.6
+ ]
+}

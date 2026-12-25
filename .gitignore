@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+shots/
+/capture.png
+tmp/
+/how-i-built-it.md
+/site/content/how-i-built-it.md
+/site/app/_how-i-built-it/

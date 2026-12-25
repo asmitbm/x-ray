@@ -1,0 +1,361 @@
+{
+ "of": "Omega's spare parts list for the calibre 1861 (Technical Guide, pages 10 to 14)",
+ "parts": [
+  "1106 Winding stem",
+  "1000 Mainplate",
+  "2372 Dial-foot screws",
+  "093ST Push pieces",
+  "1107 Sliding pinion",
+  "1108 Winding pinion",
+  "1200 Barrel",
+  "1204 Barrel arbor",
+  "1208 Mainspring",
+  "1791 and 1792 Hour-counter drive",
+  "1224 Centre wheel",
+  "1240 Third wheel",
+  "1243 Fourth wheel",
+  "1305 Escape wheel",
+  "1002 Barrel and train bridge",
+  "1100 Ratchet wheel",
+  "1101 and 1102 Crown wheel and its core",
+  "1104 and 1105 Click and its hairpin spring",
+  "1004 Escape-wheel bridge",
+  "1005 Pallet bridge",
+  "1316 Pallet fork",
+  "1030 Balance cock",
+  "1327 Balance",
+  "Hairspring",
+  "1331, 1332 and 1363 Regulator",
+  "1346 and 1347 Incabloc shock settings",
+  "Bridge screws",
+  "1710 Driving wheel",
+  "1712 Coupling wheel",
+  "1716 Coupling-wheel bridge",
+  "1724 Coupling yoke",
+  "1705 Chronograph runner",
+  "1714 Intermediate wheel",
+  "1708 Minute-counter runner",
+  "1766 and 1767 Minute jumper and its blade spring",
+  "1037 Chronograph bridge",
+  "1728 Hammer",
+  "1734 Hammer spring",
+  "1726 Blocking lever",
+  "1733 Blocking-lever spring",
+  "1843 and 1844 Cams",
+  "1845 Cam jumper",
+  "1720 Operating lever",
+  "1840 Connecting lever",
+  "1841 Operating-lever yoke",
+  "1842 Operating-lever yoke spring",
+  "1774 Hour-counter operating lever",
+  "1731 Coupling-yoke spring",
+  "1735 Friction spring",
+  "1759 and 1752 Stem bolt and its hairpin spring",
+  "1701 and 1702 Eccentrics",
+  "Chronograph screws",
+  "1776 Dial-support bridge",
+  "1775 Hour-counter bridge",
+  "1788 Hour-counter runner",
+  "1783 and 1784 Hour hammer and its lever",
+  "1794 Hour-hammer spring",
+  "1750 Stop lever",
+  "1793 Stop-lever spring",
+  "1779 Switch",
+  "1231 and 1298 Hour wheel and its foil washer",
+  "1218 Cannon pinion",
+  "1246 Minute wheel",
+  "1113 Setting wheels",
+  "1109 Setting lever",
+  "1111 and 1112 Yoke and its hairpin spring",
+  "1110 Setting-lever spring",
+  "Dial-side screws"
+ ],
+ "extras": [
+  "case-middle",
+  "bezel",
+  "tachymeter",
+  "case-tubes",
+  "push-buttons",
+  "seals",
+  "crystal",
+  "tension-ring",
+  "case-back",
+  "iron-cover",
+  "movement-ring",
+  "dial",
+  "hour-hand",
+  "minute-hand",
+  "chronograph-hand",
+  "register-hands",
+  "crown",
+  "end-links",
+  "outer-links",
+  "centre-links",
+  "bracelet-pins",
+  "spring-bars"
+ ],
+ "covers": {
+  "plate-1000": [
+   1000,
+   1339,
+   1341,
+   1342,
+   4067,
+   4068,
+   4069,
+   4070,
+   4140,
+   4146,
+   6177,
+   6180,
+   8026,
+   8027,
+   8028,
+   8338,
+   8339,
+   8349
+  ],
+  "bridge-1002": [
+   1002
+  ],
+  "bridge-1004": [
+   1004
+  ],
+  "bridge-1005": [
+   1005
+  ],
+  "balance-cock-1030": [
+   1030
+  ],
+  "chronograph-bridge-1037": [
+   1037
+  ],
+  "ratchet-1100": [
+   1100
+  ],
+  "crown-wheel-1101": [
+   1101,
+   1102
+  ],
+  "click-1104": [
+   1104,
+   1105
+  ],
+  "stem-1106": [
+   1106
+  ],
+  "sliding-pinion-1107": [
+   1107
+  ],
+  "winding-pinion-1108": [
+   1108
+  ],
+  "setting-lever-1109": [
+   1109
+  ],
+  "setting-spring-1110": [
+   1110
+  ],
+  "yoke-1111": [
+   1111,
+   1112
+  ],
+  "setting-wheels-1113": [
+   1113
+  ],
+  "barrel-1200": [
+   1200
+  ],
+  "barrel-arbor-1204": [
+   1204
+  ],
+  "mainspring-1208": [
+   1208
+  ],
+  "cannon-pinion-1218": [
+   1218
+  ],
+  "centre-wheel-1224": [
+   1224,
+   1216
+  ],
+  "hour-wheel-1231": [
+   1231,
+   1298
+  ],
+  "third-wheel-1240": [
+   1240
+  ],
+  "fourth-wheel-1243": [
+   1243
+  ],
+  "minute-wheel-1246": [
+   1246
+  ],
+  "escape-wheel-1305": [
+   1305
+  ],
+  "pallet-fork-1316": [
+   1316
+  ],
+  "balance-1327": [
+   1327,
+   1321,
+   1324
+  ],
+  "hairspring": [
+   "pinned to 1327"
+  ],
+  "index-1332": [
+   1331,
+   1332,
+   1363
+  ],
+  "shock-1347": [
+   1344,
+   1346,
+   1347,
+   1350
+  ],
+  "eccentrics-1701": [
+   1701,
+   1702
+  ],
+  "runner-1705": [
+   1705
+  ],
+  "minute-runner-1708": [
+   1708
+  ],
+  "driving-wheel-1710": [
+   1710
+  ],
+  "coupling-wheel-1712": [
+   1712
+  ],
+  "intermediate-1714": [
+   1714
+  ],
+  "coupling-bridge-1716": [
+   1716
+  ],
+  "operating-lever-1720": [
+   1720
+  ],
+  "push-pieces": [
+   "093ST0025",
+   "093ST0016"
+  ],
+  "coupling-yoke-1724": [
+   1724
+  ],
+  "blocking-lever-1726": [
+   1726
+  ],
+  "hammer-1728": [
+   1728
+  ],
+  "coupling-spring-1731": [
+   1731
+  ],
+  "blocking-spring-1733": [
+   1733
+  ],
+  "hammer-spring-1734": [
+   1734
+  ],
+  "friction-spring-1735": [
+   1735
+  ],
+  "stop-lever-1750": [
+   1750
+  ],
+  "stem-bolt-1759": [
+   1759,
+   1752
+  ],
+  "minute-jumper-1766": [
+   1766,
+   1767
+  ],
+  "hour-lever-1774": [
+   1774
+  ],
+  "bridge-1775": [
+   1775
+  ],
+  "bridge-1776": [
+   1776
+  ],
+  "switch-1779": [
+   1779
+  ],
+  "hour-hammer-1783": [
+   1783,
+   1784
+  ],
+  "hour-runner-1788": [
+   1788
+  ],
+  "hour-drive-1791": [
+   1791,
+   1792
+  ],
+  "stop-spring-1793": [
+   1793
+  ],
+  "hour-spring-1794": [
+   1794
+  ],
+  "connecting-lever-1840": [
+   1840
+  ],
+  "operating-yoke-1841": [
+   1841
+  ],
+  "yoke-spring-1842": [
+   1842
+  ],
+  "cams-1843": [
+   1843,
+   1844
+  ],
+  "cam-jumper-1845": [
+   1845
+  ],
+  "bridge-screws": [
+   2033,
+   2224,
+   2345,
+   2346,
+   2417,
+   2504,
+   2510,
+   2553,
+   2237
+  ],
+  "chronograph-screws": [
+   2243,
+   2354,
+   2355,
+   2544,
+   2545,
+   2548,
+   2549
+  ],
+  "dial-side-screws": [
+   2350,
+   2351,
+   2352,
+   2353,
+   2357
+  ],
+  "dial-screws-2372": [
+   2372
+  ]
+ },
+ "left_out": {
+  "1778": "clutch uncoupling eccentric: its slot shows on the dial side, its shape is not drawn",
+  "2358 and 2513 to 2552": "small screws hidden under levers, one or two of each"
+ }
+}

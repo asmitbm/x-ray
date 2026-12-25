@@ -1,0 +1,45 @@
+{
+  "skill_name": "xray",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Give me an x-ray view of a wireless mouse, in one HTML page. Dark.",
+      "expected_output": "One self-contained film-theme page with one framed radiograph of a wireless mouse seen from the top: the plastic shell as a faint ghost with a bright rim and ribs, and inside it a main board with traces, vias, chips with pins and passives, an optical sensor and LED, two microswitches, a scroll wheel with a steel axle and encoder, a battery (AA cell or a pouch cell with electrode layers and tabs), a power switch, screws with threads in their bosses, and a USB receiver or dongle slot if the model has one. Every part has its real material and thickness, rendered by the WebGL beam (kit/beam.mjs through mountXray) from a 3D model, with no outlines, drag to turn; a kV slider and an idle tour fade the plastic in and out; hovering names each part and lights it in the accent colour; a numbered legend lists at least 15 parts with their materials. `node build.mjs --audit` ends `exposure passed`. The response shows that desktop, phone, hover and 4x close-ups of the board and the wheel were captured and looked at. Before modelling, the response shows web research: teardowns, patents, manuals or specifications were searched and read, a parts ledger with a source per part was written, numbers come from those sources (or are marked as typical), and the card carries a sources block.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "what's inside a smartphone? show me an x-ray of it from the front: battery, cameras, the logic board. one html file, dark theme.",
+      "expected_output": "A film-theme standalone HTML page with a top view of a phone: a faint frame and glass, a large pouch cell with its electrode layers and tabs, a logic board dense with chips, shields and passives, two or three camera modules each with a stack of lenses (soft discs brightest at their centres) in a metal barrel, a vibration motor, a speaker with its bright magnet, a USB-C port with its pins, antenna lines, screws and the flex cables with their copper traces. Dense parts carry the picture; nothing is outlined; the housing is a ghost. A kV control, hover identification, a legend of 20 or more parts with materials, and `--audit` passing. Sized as a Hero and said so, with a working page within the first hour. Before modelling, the response shows web research: teardowns, patents, manuals or specifications were searched and read, a parts ledger with a source per part was written, numbers come from those sources (or are marked as typical), and the card carries a sources block.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "An x-ray of a DSLR camera with a 50 mm lens attached, seen from the side, for a blog post with a white background. I want to see the lens elements.",
+      "expected_output": "A print-theme page (dark on white) with a side view of a camera body and lens: the body's ghost shell, a pentaprism (glass, faint but thick), the mirror box, the shutter blades (thin steel), the sensor on its board, the main board with chips, the battery with layers, the flash capacitor (an aluminium can with its foil roll), the tripod socket (brass), the lens mount ring (steel) and, in the lens, six or seven glass elements of different thicknesses and curvatures as lenticular shapes in an aluminium barrel with the aperture blades and the focus motor. Every lens element reads as glass with its centre brighter than its edge; the barrel's walls show as rails. A legend, a kV control, `--audit` passing, and close-ups of the lens at 4x in both themes read. Before modelling, the response shows web research: teardowns, patents, manuals or specifications were searched and read, a parts ledger with a source per part was written, numbers come from those sources (or are marked as typical), and the card carries a sources block.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "make a radiograph of a hair dryer, side view, with the cord. I only need the SVG, plus a PNG to look at.",
+      "expected_output": "A standalone `.svg` (styles embedded, `figureSvg({ standalone })`) of a hair dryer on its side: the housing and handle as a ghost with bright bulkheads and rim, a domed wire intake grille, a fan on the motor shaft, a DC motor with its can rails and bright core, nichrome coils as zigzags on a cross of mica boards, thermostat and thermal fuse, slide switches with brass contacts, wires up the handle, a hinge pin, the cord with its two copper cores inside a faint jacket, a strain relief, and a plug with brass pins inside the frame. No interaction (it is a file), but the build still passes `--audit`, and a PNG preview plus 4x close-ups of the handle and the heater were captured and looked at. Before modelling, the response shows web research: teardowns, patents, manuals or specifications were searched and read, a parts ledger with a source per part was written, numbers come from those sources (or are marked as typical), and the card carries a sources block.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I'd like a see-through picture of a pair of wireless earbuds in their charging case, top view, light theme, and I'd also like to flip to the side view.",
+      "expected_output": "A print-theme page with two views from one model (`fitViews`, view buttons, `V` to flip, one scale): the case's ghost shell with its lid hinge pin and magnets (very bright), the case battery with layers, the case board with a USB-C port and charging pins (brass), and two earbuds each with a tiny pouch cell, a driver with its magnet and voice coil, a board with an antenna, a microphone and the charging contacts. Every part named in the legend with its material (at least 15 parts), a kV control, hover identification, `--audit` passing in both views, and close-ups of one earbud at 4x in both views read. Before modelling, the response shows web research: teardowns, patents, manuals or specifications were searched and read, a parts ledger with a source per part was written, numbers come from those sources (or are marked as typical), and the card carries a sources block.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "an x-ray of a mechanical wristwatch, film look, as realistic as you can. I want to see every gear.",
+      "expected_output": "A film-theme standalone page rendered by the WebGL beam at a hard kV (about 90-100) with a display window of about 3 decades: the steel case saturating at its rim, the crown with its stem and pinions, the dial and hands faint, and under them the full movement with nothing missing: the barrel with the mainspring as a spiral strip inside, ratchet and crown wheels and the click, the centre, third, fourth and escape wheels each with its real tooth count and its pinion, the pallet fork with ruby pallets, the balance with its hairspring, bridges with slotted screws and every jewel in a brass setting, spring bars with their springs and the buckle. Drag turns the object; hover names each part; the legend lists about 20 parts with materials; `--audit` passes; 4x close-ups of the train were captured and read. Before modelling, the response shows web research: teardowns, patents, manuals or specifications were searched and read, a parts ledger with a source per part was written, numbers come from those sources (or are marked as typical), and the card carries a sources block."
+    },
+    {
+      "id": 7,
+      "prompt": "radiograph of a small turbojet engine, side view, every blade row please",
+      "expected_output": "A Hero-sized figure (said so, with an estimate) rendered by the WebGL beam from the side: the casing as a shell with its flanges and bolt circles (screws), the inlet cone, the compressor's blade rows (bladeRow on turbineDisc, each row with its real blade count and stagger), stator vanes between them, the shaft through ball bearings, the combustor liner as a perforated tube with fuel injectors, the turbine stage with its disc and blades, the nozzle, the fuel pump and the starter with its windings. Dense parts carry the picture; the casing is a ghost rim; drag turns it and the blade rows read as discs seen edge-on and as fans when turned; `--audit` passes; close-ups of a blade row and the bearings at 4x were read. Before modelling, the response shows web research: teardowns, patents, manuals or specifications were searched and read, a parts ledger with a source per part was written, numbers come from those sources (or are marked as typical), and the card carries a sources block."
+    }
+  ]
+}

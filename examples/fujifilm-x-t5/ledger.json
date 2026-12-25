@@ -1,0 +1,1591 @@
+{
+ "frame": "Millimetres. Origin on the lens axis at the mount's flange face; x toward the subject, y toward the grip, z up. The model is built in this frame and mirrored in y at the end so that it is right-handed.",
+ "cameras": [
+  {
+   "picture": "front, top, port side and card side press renders",
+   "method": "one camera each, solved on the outline; 14 points on the bright front edge of the mount ring left out, where the metal vanishes into the white background",
+   "agreement": "outline 0.16, 0.15, 0.15 and 0.15 mm on average, worst 0.6"
+  },
+  {
+   "picture": "two three-quarter press renders",
+   "method": "solved on the outline; the lens axis lies above the picture, as in a shifted studio lens",
+   "agreement": "outline 0.15 and 0.16 mm on average, worst 0.6"
+  },
+  {
+   "picture": "rear photograph",
+   "method": "23 edges at depths from 5 to 50 mm behind the mount",
+   "agreement": "0.10 mm rms on the edges, outline 0.14 mm on average, worst 0.4; 20 points left out, 12 inside the slot of the hot shoe, where the check draws no openings, and 8 on the lock button of the ISO dial, which stands unlocked and 0.8 mm higher in the photograph"
+  },
+  {
+   "picture": "main board front and rear, card board",
+   "method": "flat photographs registered on the boards' own holes",
+   "agreement": "see match in the scratch notes: middle offset of the pieces 0.1 to 0.3 mm"
+  },
+  {
+   "picture": "opened body from behind, stabiliser from behind, stabiliser from the front",
+   "method": "screws, rivets and guide pins at known depth",
+   "agreement": "0.1 to 0.3 mm rms"
+  },
+  {
+   "picture": "X-ray from above, on film",
+   "method": "40 places on the outline, strap lugs and mount ring, five symmetric pairs, 166 points on the two battery cells",
+   "agreement": "0.08 mm on the middle place, 0.22 mm rms; cells 0.17 mm rms"
+  },
+  {
+   "picture": "top cover from below",
+   "method": "35 rim points, three dial shafts and two symmetric pairs",
+   "agreement": "0.10 mm rms on the rim; the shafts were met within 0.1 to 0.3 mm before they were used"
+  }
+ ],
+ "sources": {
+  "press": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+  "quarter": "Fujifilm press renders from two three-quarter directions, cameras solved on the outline with the lens axis above the picture, as in a shifted studio lens; 404 points, 0.10 and 0.12 mm on average",
+  "rear": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+  "board": "IRreCams photograph of the main board's front, registered on five holes of the board, 24 px per mm, and a mosaic of 4K film frames for its rear, 36 px per mm",
+  "body": "IRreCams photograph of the opened body from behind, camera solved from known screws and edges",
+  "ibis": "IRreCams photographs of the stabiliser from the front and from behind, tied to the body through its three pillars",
+  "below": "IRreCams photograph of the top cover from below, camera solved from 35 points of its rim and three dial shafts, 0.10 mm rms on the rim",
+  "film": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+  "cards": "IRreCams photograph of the card board, registered on its two screw lugs, 28 px per mm",
+  "specs": "Fujifilm, X-T5 specifications",
+  "lensspecs": "Fujifilm, XF35mmF2 R WR specifications",
+  "patent": "US 2017/0010441 A1, Example 1",
+  "lens": "Fujifilm lens render at 33 px per mm, ±0.15 mm radius, ±0.4 along the axis",
+  "battery": "NP-W235 label and end view, photographed",
+  "xh2": "IRreCams X-H2 teardown",
+  "xt3": "Kolari Vision X-T3 disassembly"
+ },
+ "entries": [
+  {
+   "key": "axis.above-base",
+   "value": -34.85,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "mark": "body.base",
+    "what": "centre",
+    "axis": "z"
+   },
+   "note": "the old figure had 35.3; the front view puts the base edge 34.85 mm under the axis, which also gives the published height of 91 mm"
+  },
+  {
+   "key": "shoulder",
+   "value": 37.7,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "mark": "shoulder",
+    "what": "centre",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "hump.top",
+   "value": 55.75,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "mark": "hump.top",
+    "what": "centre",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "mount.proud",
+   "value": -4.1,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "mark": "body.front",
+    "what": "centre",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "body.back",
+   "value": -41.8,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.25,
+   "check": {
+    "mark": "body.back",
+    "what": "centre",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "lcd.back",
+   "value": -43.1,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "lcd.back",
+    "what": "centre",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "eyecup.back",
+   "value": -54.7,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "eyecup.back",
+    "what": "centre",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "grip.nose",
+   "value": 9.2,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "grip.front",
+    "what": "centre",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "sensor.face",
+   "value": -18.6,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.4,
+   "check": {
+    "mark": "sensor.face",
+    "what": "centre",
+    "axis": "x"
+   },
+   "parts": [
+    "sensor"
+   ],
+   "note": "the mount's 17.7 mm is the distance in air; about 2.7 mm of glass in front of the silicon moves it back by some 0.9 mm, and the film shows a clear line 18.2 mm behind the mount where a chip at 17.7 mm would lie"
+  },
+  {
+   "key": "dial.iso.axis",
+   "value": [
+    -20.65,
+    -35.4,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "dial.iso"
+   },
+   "note": "circle through the tips of the teeth, unrolled from above"
+  },
+  {
+   "key": "dial.shutter.axis",
+   "value": [
+    -20.55,
+    33.4,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "dial.shutter"
+   }
+  },
+  {
+   "key": "dial.exposure.axis",
+   "value": [
+    -23.5,
+    63.7,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "dial.exposure"
+   }
+  },
+  {
+   "key": "dial-iso.edge",
+   "value": -47.75,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "part": "dial-iso",
+    "what": "min",
+    "axis": "y",
+    "within": [
+     -36,
+     -50,
+     42.6,
+     -6,
+     -20,
+     47
+    ]
+   },
+   "note": "tips of the teeth, 12.33 mm from the axis; the teeth are 0.22 mm deep"
+  },
+  {
+   "key": "dial-exposure.edge",
+   "value": 74.65,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "part": "dial-exposure",
+    "what": "max",
+    "axis": "y"
+   },
+   "note": "the front view reads 74.7, the back view 74.35"
+  },
+  {
+   "key": "release.axis",
+   "value": [
+    -5.42,
+    52.45,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "release"
+   }
+  },
+  {
+   "key": "dial.front.axis",
+   "value": [
+    -3.65,
+    51.95,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "dial.front"
+   },
+   "note": "circle through ten teeth seen from above; the front view gives 51.5"
+  },
+  {
+   "key": "dial.rear.axis",
+   "value": [
+    -32.95,
+    48.88,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.4,
+   "check": {
+    "mark": "dial.rear"
+   },
+   "note": "circle through eight teeth seen from above; the rear photograph gives 48.9, the view from below 48.7"
+  },
+  {
+   "key": "shutter-dial.rim",
+   "value": 46.9,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "mark": "shutter.dial.top",
+    "what": "centre",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "dial-exposure.top",
+   "value": 42.5,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "part": "dial-exposure",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "dial-iso.top",
+   "value": 47.7,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "part": "dial-iso",
+    "what": "max",
+    "axis": "z"
+   },
+   "note": "lock button pressed in, as in the press renders; it stands 0.55 mm higher in the rear photograph"
+  },
+  {
+   "key": "release.top",
+   "value": 42.9,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "part": "release",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "dial-front.nose",
+   "value": 5.3,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.4,
+   "check": {
+    "part": "dial-front",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "dial-iso.screw.height",
+   "value": 31.4,
+   "unit": "mm",
+   "source": "IRreCams photograph of the top cover from below, camera solved from 35 points of its rim and three dial shafts, 0.10 mm rms on the rim",
+   "tol": 0.6,
+   "check": {
+    "part": "dial-iso",
+    "what": "min",
+    "axis": "z"
+   },
+   "note": "height at which the ray through the rotor's screw meets the dial's axis"
+  },
+  {
+   "key": "shoe.top",
+   "value": 56.25,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "part": "shoe",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "shoe.rails",
+   "value": 20.8,
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.4,
+   "check": {
+    "part": "shoe",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "eyecup.width",
+   "value": 48.4,
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.4,
+   "check": {
+    "part": "eyecup",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "eyecup.height",
+   "value": 28.95,
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.4,
+   "check": {
+    "part": "eyecup",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "eyepiece.axis",
+   "value": 36.85,
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.4,
+   "check": {
+    "mark": "eyepiece.axis",
+    "what": "centre",
+    "axis": "z"
+   },
+   "parts": [
+    "viewfinder"
+   ]
+  },
+  {
+   "key": "viewfinder.screws",
+   "value": [
+    -22.66,
+    15.58,
+    37.6
+   ],
+   "unit": "mm",
+   "source": "IRreCams photograph of the top cover from below, camera solved from 35 points of its rim and three dial shafts, 0.10 mm rms on the rim",
+   "tol": 0.6,
+   "check": {
+    "mark": "viewfinder.screw"
+   }
+  },
+  {
+   "key": "button.delete",
+   "value": [
+    null,
+    -41.05,
+    32.7
+   ],
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.3,
+   "check": {
+    "mark": "button.delete"
+   }
+  },
+  {
+   "key": "button.play",
+   "value": [
+    null,
+    -30.67,
+    32.7
+   ],
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.3,
+   "check": {
+    "mark": "button.play"
+   }
+  },
+  {
+   "key": "button.af-on",
+   "value": [
+    null,
+    34.4,
+    32.9
+   ],
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.4,
+   "check": {
+    "mark": "button.af-on"
+   }
+  },
+  {
+   "key": "button.q",
+   "value": [
+    null,
+    62.85,
+    32.4
+   ],
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.3,
+   "check": {
+    "mark": "button.q"
+   }
+  },
+  {
+   "key": "key.ael",
+   "value": [
+    null,
+    43.4,
+    19.15
+   ],
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.3,
+   "check": {
+    "mark": "key.ael"
+   },
+   "parts": [
+    "rear-controls"
+   ],
+   "note": "middle of its ring, read on the surface of the cover"
+  },
+  {
+   "key": "focus.stick",
+   "value": [
+    null,
+    44.75,
+    7.7
+   ],
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.3,
+   "check": {
+    "mark": "focus.stick"
+   },
+   "note": "middle of its ring, read on the surface of the cover"
+  },
+  {
+   "key": "selector.pad",
+   "value": [
+    null,
+    49.9,
+    -10.55
+   ],
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.3,
+   "check": {
+    "mark": "selector.pad"
+   }
+  },
+  {
+   "key": "key.disp",
+   "value": [
+    null,
+    43.2,
+    -26
+   ],
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.3,
+   "check": {
+    "mark": "key.disp"
+   }
+  },
+  {
+   "key": "usb-c.centre",
+   "value": [
+    -28.5,
+    null,
+    -5.05
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.4,
+   "check": {
+    "mark": "usb-c"
+   },
+   "parts": [
+    "ports"
+   ]
+  },
+  {
+   "key": "hdmi.centre",
+   "value": [
+    -28.6,
+    null,
+    -19.25
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.4,
+   "check": {
+    "mark": "hdmi"
+   }
+  },
+  {
+   "key": "jack.microphone",
+   "value": [
+    -22.9,
+    null,
+    20.55
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.4,
+   "check": {
+    "mark": "jack.microphone"
+   }
+  },
+  {
+   "key": "jack.remote",
+   "value": [
+    -27.7,
+    null,
+    9.15
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.4,
+   "check": {
+    "mark": "jack.remote"
+   }
+  },
+  {
+   "key": "mount.outside",
+   "value": 54.5,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.4,
+   "check": {
+    "part": "mount",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "mount.surround.base",
+   "value": [
+    -4.1,
+    31.0,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "mark": "surround.base"
+   },
+   "parts": [
+    "front-casting"
+   ],
+   "note": "the raised rim round the mount: a steep wall, then a slope, both read from above on either side"
+  },
+  {
+   "key": "mount.surround.knee",
+   "value": [
+    -2.4,
+    30.58,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "mark": "surround.knee"
+   },
+   "parts": [
+    "front-casting"
+   ]
+  },
+  {
+   "key": "mount.surround.top",
+   "value": [
+    -1.22,
+    29.62,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "mark": "surround.top"
+   },
+   "parts": [
+    "front-casting"
+   ]
+  },
+  {
+   "key": "focus.selector",
+   "value": [
+    null,
+    -38.62,
+    -21.2
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "mark": "focus.selector"
+   },
+   "parts": [
+    "front-controls"
+   ]
+  },
+  {
+   "key": "mount.pin",
+   "value": 1.1,
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.2,
+   "check": {
+    "part": "mount",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "lens-release.front",
+   "value": [
+    26.5,
+    -22.9
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely"
+  },
+  {
+   "key": "lcd.width",
+   "value": 87.5,
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.6,
+   "check": {
+    "part": "lcd",
+    "what": "size",
+    "axis": "y"
+   },
+   "note": "the unit is 83.2 wide, the rest is the finger catch"
+  },
+  {
+   "key": "lcd.port-edge",
+   "value": [
+    null,
+    -48.15,
+    null
+   ],
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.3,
+   "check": {
+    "mark": "lcd.edge"
+   },
+   "parts": [
+    "lcd"
+   ]
+  },
+  {
+   "key": "lcd.height",
+   "value": 55.4,
+   "unit": "mm",
+   "source": "Tom's Guide rear photograph, camera solved from 23 edges between 5 and 50 mm behind the mount, 0.10 mm rms",
+   "tol": 0.5,
+   "check": {
+    "part": "lcd",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "battery.length",
+   "value": 52.3,
+   "unit": "mm",
+   "source": "NP-W235 label and end view, photographed",
+   "tol": 0.3,
+   "check": {
+    "part": "battery",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "battery.depth",
+   "value": 22.7,
+   "unit": "mm",
+   "source": "NP-W235 label and end view, photographed",
+   "tol": 0.6,
+   "check": {
+    "part": "battery",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "battery.width",
+   "value": 38.8,
+   "unit": "mm",
+   "source": "NP-W235 label and end view, photographed",
+   "tol": 0.9,
+   "check": {
+    "part": "battery",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "board.width",
+   "value": 80.5,
+   "unit": "mm",
+   "source": "IRreCams photograph of the main board's front, registered on five holes of the board, 24 px per mm, and a mosaic of 4K film frames for its rear, 36 px per mm",
+   "tol": 0.8,
+   "check": {
+    "part": "main-board",
+    "what": "size",
+    "axis": "y"
+   },
+   "note": "with the grounding tongues; the old figure had 74.2"
+  },
+  {
+   "key": "board.height",
+   "value": 56.3,
+   "unit": "mm",
+   "source": "IRreCams photograph of the main board's front, registered on five holes of the board, 24 px per mm, and a mosaic of 4K film frames for its rear, 36 px per mm",
+   "tol": 0.6,
+   "check": {
+    "part": "main-board",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "board.hole.a",
+   "value": [
+    null,
+    26.35,
+    11.33
+   ],
+   "unit": "mm",
+   "source": "IRreCams photograph of the main board's front, registered on five holes of the board, 24 px per mm, and a mosaic of 4K film frames for its rear, 36 px per mm",
+   "tol": 0.2,
+   "check": {
+    "mark": "board.hole.a"
+   }
+  },
+  {
+   "key": "board.hole.b",
+   "value": [
+    null,
+    -42.64,
+    18.45
+   ],
+   "unit": "mm",
+   "source": "IRreCams photograph of the main board's front, registered on five holes of the board, 24 px per mm, and a mosaic of 4K film frames for its rear, 36 px per mm",
+   "tol": 0.2,
+   "check": {
+    "mark": "board.hole.b"
+   }
+  },
+  {
+   "key": "board.hole.c",
+   "value": [
+    null,
+    -43.46,
+    -27.02
+   ],
+   "unit": "mm",
+   "source": "IRreCams photograph of the main board's front, registered on five holes of the board, 24 px per mm, and a mosaic of 4K film frames for its rear, 36 px per mm",
+   "tol": 0.2,
+   "check": {
+    "mark": "board.hole.c"
+   }
+  },
+  {
+   "key": "board.hole.d",
+   "value": [
+    null,
+    27.27,
+    -26.42
+   ],
+   "unit": "mm",
+   "source": "IRreCams photograph of the main board's front, registered on five holes of the board, 24 px per mm, and a mosaic of 4K film frames for its rear, 36 px per mm",
+   "tol": 0.2,
+   "check": {
+    "mark": "board.hole.d"
+   }
+  },
+  {
+   "key": "board.hole.e",
+   "value": [
+    null,
+    -10.23,
+    15.97
+   ],
+   "unit": "mm",
+   "source": "IRreCams photograph of the main board's front, registered on five holes of the board, 24 px per mm, and a mosaic of 4K film frames for its rear, 36 px per mm",
+   "tol": 0.2,
+   "check": {
+    "mark": "board.hole.e"
+   }
+  },
+  {
+   "key": "board.rear.face",
+   "value": -30.85,
+   "unit": "mm",
+   "source": "IRreCams photograph of the opened body from behind, camera solved from known screws and edges",
+   "tol": 0.6,
+   "check": {
+    "mark": "board.rear",
+    "what": "centre",
+    "axis": "x"
+   },
+   "note": "closed from the USB-C seat in the port wall and the photograph of the opened body; no photograph shows the board edge-on"
+  },
+  {
+   "key": "stabiliser.pillar.1",
+   "value": [
+    null,
+    22.28,
+    30.96
+   ],
+   "unit": "mm",
+   "source": "IRreCams photographs of the stabiliser from the front and from behind, tied to the body through its three pillars",
+   "tol": 0.2,
+   "check": {
+    "mark": "pillar.1"
+   }
+  },
+  {
+   "key": "stabiliser.pillar.2",
+   "value": [
+    null,
+    -27.43,
+    25.59
+   ],
+   "unit": "mm",
+   "source": "IRreCams photographs of the stabiliser from the front and from behind, tied to the body through its three pillars",
+   "tol": 0.2,
+   "check": {
+    "mark": "pillar.2"
+   }
+  },
+  {
+   "key": "stabiliser.pillar.3",
+   "value": [
+    null,
+    -2.15,
+    -30.38
+   ],
+   "unit": "mm",
+   "source": "IRreCams photographs of the stabiliser from the front and from behind, tied to the body through its three pillars",
+   "tol": 0.2,
+   "check": {
+    "mark": "pillar.3"
+   }
+  },
+  {
+   "key": "stabiliser.depth",
+   "value": 8.8,
+   "unit": "mm",
+   "source": "IRreCams photographs of the stabiliser from the front and from behind, tied to the body through its three pillars",
+   "tol": 0.6,
+   "check": {
+    "distance": [
+     "stabiliser.front",
+     "stabiliser.rear"
+    ]
+   },
+   "parts": [
+    "stabiliser"
+   ]
+  },
+  {
+   "key": "cards.height",
+   "value": 58.3,
+   "unit": "mm",
+   "source": "IRreCams photograph of the card board, registered on its two screw lugs, 28 px per mm",
+   "tol": 0.6,
+   "check": {
+    "part": "card-board",
+    "what": "size",
+    "axis": "z"
+   },
+   "note": "the board; the old figure had 53.8"
+  },
+  {
+   "key": "cards.screw.1",
+   "value": [
+    null,
+    31.04,
+    11.05
+   ],
+   "unit": "mm",
+   "source": "IRreCams photograph of the card board, registered on its two screw lugs, 28 px per mm",
+   "tol": 0.2,
+   "check": {
+    "mark": "cards.screw.1"
+   }
+  },
+  {
+   "key": "cards.screw.2",
+   "value": [
+    null,
+    28.4,
+    -21.8
+   ],
+   "unit": "mm",
+   "source": "IRreCams photograph of the card board, registered on its two screw lugs, 28 px per mm",
+   "tol": 0.2,
+   "check": {
+    "mark": "cards.screw.2"
+   }
+  },
+  {
+   "key": "jack-board.height",
+   "value": 35.4,
+   "unit": "mm",
+   "source": "IRreCams photograph of the opened body from behind, camera solved from known screws and edges",
+   "tol": 0.6,
+   "check": {
+    "part": "jack-board",
+    "what": "size",
+    "axis": "z",
+    "within": [
+     -27.5,
+     -46,
+     -12,
+     -24.5,
+     -29,
+     25
+    ]
+   },
+   "note": "without the speaker, which lies lower"
+  },
+  {
+   "key": "shutter.tower.height",
+   "value": 38,
+   "unit": "mm",
+   "source": "Kolari Vision X-T3 disassembly",
+   "tol": 1,
+   "check": {
+    "part": "shutter",
+    "what": "size",
+    "axis": "z",
+    "within": [
+     -26,
+     -31,
+     -20,
+     -20,
+     -19,
+     22
+    ]
+   }
+  },
+  {
+   "key": "shutter.gate",
+   "value": [
+    24,
+    18.4
+   ],
+   "unit": "mm",
+   "source": "IRreCams X-H2 teardown",
+   "tol": 0.5
+  },
+  {
+   "key": "charge-motor.length",
+   "value": 19,
+   "unit": "mm",
+   "source": "IRreCams photograph of the opened body from behind, camera solved from known screws and edges",
+   "tol": 0.8,
+   "check": {
+    "part": "shutter-charge",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     -22.5,
+     -23,
+     -27,
+     -20,
+     -20,
+     -25
+    ]
+   }
+  },
+  {
+   "key": "flange.distance",
+   "value": 17.7,
+   "unit": "mm",
+   "source": "Fujifilm, X-T5 specifications",
+   "note": "in air, see sensor.face"
+  },
+  {
+   "key": "lens.length",
+   "value": 45.9,
+   "unit": "mm",
+   "source": "Fujifilm, XF35mmF2 R WR specifications",
+   "tol": 0.2,
+   "check": {
+    "part": "lens-barrel",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "lens.widest",
+   "value": 60,
+   "unit": "mm",
+   "source": "Fujifilm, XF35mmF2 R WR specifications",
+   "tol": 0.3,
+   "check": {
+    "part": "iris",
+    "what": "size",
+    "axis": "z"
+   },
+   "note": "the aperture ring is the only place the lens is 60 mm wide"
+  },
+  {
+   "key": "lens.focus-ring",
+   "value": 53.74,
+   "unit": "mm",
+   "source": "Fujifilm lens render at 33 px per mm, ±0.15 mm radius, ±0.4 along the axis",
+   "tol": 0.3,
+   "check": {
+    "part": "focus",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "stop",
+   "value": 22.35,
+   "unit": "mm",
+   "source": "US 2017/0010441 A1, Example 1",
+   "tol": 0.05,
+   "check": {
+    "mark": "stop",
+    "what": "centre",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "glass.front",
+   "value": 41.74,
+   "unit": "mm",
+   "source": "US 2017/0010441 A1, Example 1",
+   "tol": 0.05,
+   "check": {
+    "part": "lens-elements",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "glass.rear",
+   "value": -4.26,
+   "unit": "mm",
+   "source": "US 2017/0010441 A1, Example 1",
+   "tol": 0.05,
+   "check": {
+    "part": "lens-elements",
+    "what": "min",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "glass.widest",
+   "value": 27.9,
+   "unit": "mm",
+   "source": "US 2017/0010441 A1, Example 1",
+   "tol": 0.3,
+   "check": {
+    "part": "lens-elements",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "tripod.offset",
+   "value": -25.2,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.8,
+   "check": {
+    "part": "tripod",
+    "what": "centre",
+    "axis": "x"
+   },
+   "note": "the plate's front edge must lie behind -20.2, where the film stays clear; the base view reads -23.7 and the teardown -26.8 for the middle of the plate"
+  },
+  {
+   "key": "battery.cells.axis",
+   "value": [
+    -20.9,
+    48.97,
+    null
+   ],
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.4,
+   "check": {
+    "mark": "battery.cells"
+   },
+   "note": "circles of both cells, 166 edge points, 0.17 mm rms; the first rebuild had -21.3 and 50.0"
+  },
+  {
+   "key": "battery.cells.pitch",
+   "value": 18.7,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.3,
+   "check": {
+    "distance": [
+     "battery.cell.pitch.a",
+     "battery.cell.pitch.b"
+    ]
+   },
+   "parts": [
+    "battery"
+   ]
+  },
+  {
+   "key": "viewfinder.flange.screw",
+   "value": [
+    -43.1,
+    18.25,
+    42
+   ],
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.8,
+   "check": {
+    "mark": "flange.screw"
+   },
+   "parts": [
+    "top-cover"
+   ],
+   "note": "height from the teardown photograph of the back"
+  },
+  {
+   "key": "eyecup.clips",
+   "value": [
+    -47.7,
+    17.75
+   ],
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "note": "depth and distance from the middle of the two steel clips; their height is estimated"
+  },
+  {
+   "key": "charge-motor.axis",
+   "value": -20.3,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.5,
+   "check": {
+    "mark": "motor.axis",
+    "what": "centre",
+    "axis": "x"
+   },
+   "parts": [
+    "shutter-charge"
+   ],
+   "note": "the first rebuild had -21.5"
+  },
+  {
+   "key": "shutter.front",
+   "value": -9.1,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.4,
+   "check": {
+    "mark": "shutter.front",
+    "what": "centre",
+    "axis": "x"
+   },
+   "parts": [
+    "shutter"
+   ],
+   "note": "front steel plate; the first rebuild had the whole shutter 1.9 mm further back"
+  },
+  {
+   "key": "stabiliser.front-plate",
+   "value": -17.5,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.3,
+   "check": {
+    "mark": "stabiliser.front",
+    "what": "centre",
+    "axis": "x"
+   },
+   "parts": [
+    "stabiliser"
+   ]
+  },
+  {
+   "key": "stabiliser.rear-plate",
+   "value": -26.1,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.5,
+   "check": {
+    "mark": "stabiliser.rear",
+    "what": "centre",
+    "axis": "x"
+   },
+   "parts": [
+    "stabiliser"
+   ]
+  },
+  {
+   "key": "card-bay.plate",
+   "value": 72.6,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.5,
+   "check": {
+    "mark": "card-bay.plate",
+    "what": "centre",
+    "axis": "y"
+   },
+   "parts": [
+    "side-walls"
+   ],
+   "note": "a steel plate 55 mm tall, seen edge-on"
+  },
+  {
+   "key": "key-plate",
+   "value": -36.9,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.6,
+   "check": {
+    "mark": "key.plate",
+    "what": "centre",
+    "axis": "x"
+   },
+   "parts": [
+    "rear-cover"
+   ]
+  },
+  {
+   "key": "rear.screw.1",
+   "value": [
+    -39.8,
+    57.05,
+    null
+   ],
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.4,
+   "check": {
+    "mark": "rear.screw.1"
+   },
+   "parts": [
+    "screws-rear"
+   ]
+  },
+  {
+   "key": "rear.screw.2",
+   "value": [
+    -40.5,
+    65.28,
+    null
+   ],
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.4,
+   "check": {
+    "mark": "rear.screw.2"
+   },
+   "parts": [
+    "screws-rear"
+   ]
+  },
+  {
+   "key": "grip.screw",
+   "value": [
+    7.6,
+    56.97,
+    null
+   ],
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.6,
+   "check": {
+    "mark": "grip.screw"
+   },
+   "parts": [
+    "screws-front"
+   ]
+  },
+  {
+   "key": "grip-board.face",
+   "value": -2.2,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.5,
+   "check": {
+    "mark": "grip-board.face",
+    "what": "centre",
+    "axis": "x"
+   },
+   "parts": [
+    "grip-board"
+   ],
+   "note": "its height in the grip is estimated"
+  },
+  {
+   "key": "port.wall",
+   "value": -51,
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "tol": 0.5,
+   "check": {
+    "mark": "port.wall",
+    "what": "centre",
+    "axis": "y"
+   },
+   "parts": [
+    "front-casting"
+   ]
+  },
+  {
+   "key": "grip.foot",
+   "value": [
+    null,
+    48.05,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "grip.foot"
+   },
+   "parts": [
+    "leatherette"
+   ],
+   "note": "where the grip meets the flat front, from 31 mm under the axis to 8 mm over it"
+  },
+  {
+   "key": "contacts.first",
+   "value": [
+    null,
+    -11.04,
+    -14.13
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "contact.first"
+   },
+   "parts": [
+    "mount"
+   ]
+  },
+  {
+   "key": "contacts.last",
+   "value": [
+    null,
+    11.09,
+    -14.09
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "contact.last"
+   },
+   "parts": [
+    "mount"
+   ]
+  },
+  {
+   "key": "mount.claws",
+   "value": [
+    90,
+    207.8,
+    332.2
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "note": "middle of each claw in degrees, each 28 degrees to either side"
+  },
+  {
+   "key": "microphone.hole",
+   "value": [
+    -9.45,
+    20.55,
+    null
+   ],
+   "unit": "mm",
+   "source": "Fujifilm press renders, straight on from the front, top, port side and card side, each solved as its own camera on the outline; 1,239 traced outline points, the model's outline lies about 0.15 mm from them on average as the audit draws it, in steps of 0.2 mm, and 0.06 to 0.08 mm when drawn finely",
+   "tol": 0.3,
+   "check": {
+    "mark": "microphone.hole"
+   },
+   "parts": [
+    "microphones"
+   ]
+  },
+  {
+   "key": "contacts.span",
+   "value": [
+    -6.7,
+    -3.7
+   ],
+   "unit": "mm",
+   "source": "X-ray of an X-T5 with a zoom lens on film, seen from above; it has no public address and its maker is not known. Its projection was solved from 40 places on the outline, the strap lugs and the mount ring, five symmetric pairs and both battery cells: the tube 907 mm above the lens axis, 0.08 mm on the middle place, 0.22 mm rms",
+   "note": "the ten lens contacts stand between these depths"
+  },
+  {
+   "key": "weight.body",
+   "value": 557,
+   "unit": "g",
+   "source": "Fujifilm, X-T5 specifications"
+  },
+  {
+   "key": "weight.lens",
+   "value": 170,
+   "unit": "g",
+   "source": "Fujifilm, XF35mmF2 R WR specifications"
+  }
+ ],
+ "unmeasured": {
+  "leatherette": "Outline measured on the press renders and the rear photograph; its thickness of about 1 mm is taken from the step at its edge.",
+  "wiring": "Routes and both ends are read off the teardown photographs, not dimensioned.",
+  "wiring-battery": "Route read off the teardown photographs and the film; its battery end is estimated.",
+  "flex-top": "Places and widths measured from below; the folds were photographed unplugged, so the folded path is estimated.",
+  "flex-boards": "Sockets and widths measured; the folds between them are estimated.",
+  "flex-front": "Path measured from behind up to the motor; where the lens-contact strip ends is hidden.",
+  "flex-rear": "Sockets measured; the path through the pocket is estimated.",
+  "screws-top": "Heads measured from below, lengths estimated.",
+  "screws-boards": "Five screws in their measured holes, lengths estimated.",
+  "screws-base": "Five screws in the base, two more under covers, lengths estimated.",
+  "bottom-cover": "Outline from the front, side and rear pictures and one photograph of the base.",
+  "battery-chamber": "Windows, ribs and bosses stand at their heights in the photograph of the opened body; its walls follow the clear gaps in the X-ray, the depth of the valley follows the shape of the battery.",
+  "front-controls": "Fronts measured on the press render; how far they reach back is read off the X-ray, their inner parts are estimated.",
+  "heat-plate": "Outline from the teardown film, depth closed from the stack.",
+  "dial-shutter": "Outside measured; most of its encoder lies under black tape and is taken as the sensitivity dial's.",
+  "dial-front": "Axis, radius, teeth and three-arm plate measured; bearing estimated.",
+  "dial-rear": "Axis, radius, teeth, bridge and plate measured; bearing estimated."
+ },
+ "inferred": {
+  "stabiliser": {
+   "basis": "mechanism",
+   "from": "the plates, pillars, rivets, guide pins, springs and coil leads are measured; the coils' windings, the magnets' exact size and the third ball are hidden; they are drawn from Fujifilm's exploded view and placed so that every clear gap in the X-ray stays clear",
+   "source": "https://www.fujifilm-x.com/global/products/cameras/x-t5/"
+  },
+  "shutter": {
+   "basis": "sibling",
+   "from": "its depth and its two steel plates are read off the X-ray; X-H2 base and pins, X-T3 drive tower; blades follow the type",
+   "source": "https://irrecams.de/en/blog/2023/insider-fujifilm-x-h2-teardown-and-disassembly/"
+  },
+  "lens-cells": {
+   "basis": "sibling",
+   "from": "XF27mmF2.8 and XF35mmF1.4 R: black plastic cells screwed to posts",
+   "source": "https://www.yukosteel.com/2016/05/disassembly-fujinon-xf-27mm-f28-lens.html"
+  },
+  "lens-board": {
+   "basis": "sibling",
+   "from": "XF27mmF2.8: C-shaped board behind the aperture",
+   "source": "https://www.yukosteel.com/2016/05/disassembly-fujinon-xf-27mm-f28-lens.html"
+  },
+  "seals": {
+   "basis": "mechanism",
+   "from": "Fujifilm states eight seals and shows them in a see-through render; stations are not dimensioned",
+   "source": "https://www.fujifilm-x.com/global/products/lenses/xf35mmf2-r-wr/"
+  },
+  "focus": {
+   "basis": "mechanism",
+   "from": "the patent names the one element that moves and how far; motor, rods and their azimuth are placed to serve it",
+   "source": "https://patents.google.com/patent/US20170010441A1/en"
+  },
+  "viewfinder": {
+   "basis": "mechanism",
+   "from": "block, window, brackets and front board are measured; the four eyepiece elements are the usual count",
+   "source": "https://irrecams.de/en/blog/2025/insider-fujifilm-x-t5-disassembly-and-teardown/"
+  },
+  "lcd": {
+   "basis": "mechanism",
+   "from": "outline, bevel and glass are measured; the layers of the panel and the two hinge plates are drawn from the hinge's outside and the usual stack",
+   "source": "https://fujifilm-dsc.com/en/manual/x-t5/about_this_camera/parts/index.html"
+  },
+  "microphones": {
+   "basis": "mechanism",
+   "from": "the two holes are measured; the capsules behind them are of the usual 4 mm kind",
+   "source": "https://fujifilm-dsc.com/en/manual/x-t5/about_this_camera/parts/index.html"
+  },
+  "main-board": {
+   "basis": "mechanism",
+   "from": "1,093 parts are traced from photographs one by one; what lies under the black film on the front, about a tenth of the board, is a guess of two chips and their capacitors",
+   "source": "https://irrecams.de/en/blog/2025/insider-fujifilm-x-t5-disassembly-and-teardown/"
+  }
+ }
+}

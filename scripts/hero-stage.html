@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>body{margin:0}canvas{display:block}</style></head><body><canvas></canvas><script src="/gallery.js"></script><script type="module">
+const ask = new URLSearchParams(location.search), num = (key, or) => Number(ask.get(key) ?? or), w = num("w", 1200), h = num("h", 793), k = 2, canvas = document.querySelector("canvas");
+document.body.style.background = `#${ask.get("bg") ?? "000000"}`;
+canvas.style.width = `${w}px`; canvas.style.height = `${h}px`;
+const gallery = await XrayGallery.mount(canvas, "/prints.webp");
+gallery.fit(w * k, h * k);
+const thing = await gallery.add(await (await fetch("/models/rolls-royce-trent-970.bin")).arrayBuffer()), { reach, pose, rows } = thing.head;
+const scale = Math.min(w / (reach.max[0] - reach.min[0]), h / (reach.max[1] - reach.min[1])) * num("fill", 1);
+gallery.stage([{ thing, rows: XrayGallery.aim(rows, pose.yaw, pose.pitch, pose.roll), scale: scale * k, x: (w / 2 - ((reach.min[0] + reach.max[0]) / 2) * scale) * k, y: (h / 2 - ((reach.min[1] + reach.max[1]) / 2) * scale) * k }], { day: num("day", 0) });
+gallery.reveal({ field: ask.get("field")?.split(",").map(Number) ?? (num("t", 0) ? [-9, -9, 9, 9] : [9, 9, 9, 9]), open: num("t", 0) ? 1 : 0, cross: [num("x", 0), num("y", 0), ask.has("x") ? 1 : 0], tick: 0.04, line: k, film: ask.get("film") ?? "film", ink: [0.93, 0.957, 0.984] });
+await gallery.settled();
+</script></body></html>

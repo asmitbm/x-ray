@@ -1,0 +1,1653 @@
+{
+ "frame": "Millimetres. x forward, 0 at the front-most line of the face; y to the right as seen from the front, 0 in the middle; z up from the desk.",
+ "model": "Apple Macintosh Plus, model M0001A, US version for 120 volts, 1986. Logic board 820-0174-A with four modules of 256 KB, power board 630-0102 (bare board 820-0082), disk drive Sony MP-F51W with a 3.5 inch disk in it.",
+ "sources": {
+  "apple": "Apple, Macintosh Plus specifications: 344 mm high, 246 mm wide, 276 mm deep",
+  "photos": "sixteen photographs of open and closed machines, solved together as cameras (Wikimedia Commons, iFixit, the owner's); the scale comes from the drill files of both boards",
+  "open": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+  "rear": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+  "handle": "an iFixit photograph of the handle from above and a photograph of a 512K from behind, solved as cameras and crossed",
+  "front": "photographs of the front: the owner's, a 512K and three of the Plus from the side, solved as cameras",
+  "drill": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+  "board86": "four photographs of an original 1986 logic board, 820-0174-A, solved together",
+  "powerfile": "layout of the power board (820-0107 files for the shared holes, straight photographs of the US board 820-0082 for the rest), placed with the open machines",
+  "power": "photographs of the US power board 630-0102: straight from both sides and at an angle, solved with the open machines",
+  "philips": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck",
+  "service": "Apple, Service Technical Procedures, Macintosh Family, Volume One: exploded views, parts lists and screw sizes",
+  "ecma": "ECMA-100, second edition: the 90 mm disk",
+  "sony": "photographs of an open Sony MP-F51W taken from a 1986 Plus, scaled with the disk and the mounting holes of the Sony papers",
+  "simm": "30 pin memory module, 3.5 inches long"
+ },
+ "entries": [
+  {
+   "key": "depth of the housing",
+   "value": 276,
+   "tol": 1.5,
+   "source": "Apple, Macintosh Plus specifications: 344 mm high, 246 mm wide, 276 mm deep",
+   "check": {
+    "distance": [
+     "front plane",
+     "rear plane"
+    ],
+    "dims": 1
+   },
+   "parts": [
+    "rear-shell",
+    "bezel-face"
+   ]
+  },
+  {
+   "key": "width of the housing",
+   "value": 246,
+   "tol": 0.6,
+   "source": "Apple, Macintosh Plus specifications: 344 mm high, 246 mm wide, 276 mm deep",
+   "check": {
+    "distance": [
+     "left side",
+     "right side"
+    ]
+   }
+  },
+  {
+   "key": "height from the desk",
+   "value": [
+    null,
+    null,
+    344
+   ],
+   "tol": 1.6,
+   "source": "Apple, Macintosh Plus specifications: 344 mm high, 246 mm wide, 276 mm deep",
+   "check": {
+    "mark": "top front edge"
+   }
+  },
+  {
+   "key": "top front edge",
+   "value": [
+    -33.67,
+    0,
+    342.72
+   ],
+   "tol": 0.3,
+   "source": "sixteen photographs of open and closed machines, solved together as cameras (Wikimedia Commons, iFixit, the owner's); the scale comes from the drill files of both boards",
+   "check": {
+    "mark": "top front edge"
+   }
+  },
+  {
+   "key": "face, top left corner",
+   "value": [
+    -25.68,
+    -116.51,
+    327.87
+   ],
+   "tol": 0.3,
+   "source": "sixteen photographs of open and closed machines, solved together as cameras (Wikimedia Commons, iFixit, the owner's); the scale comes from the drill files of both boards",
+   "check": {
+    "mark": "face top left"
+   }
+  },
+  {
+   "key": "seam between bezel and housing, top",
+   "value": [
+    -49.09,
+    null,
+    341.85
+   ],
+   "tol": 0.3,
+   "source": "sixteen photographs of open and closed machines, solved together as cameras (Wikimedia Commons, iFixit, the owner's); the scale comes from the drill files of both boards",
+   "check": {
+    "mark": "seam top"
+   }
+  },
+  {
+   "key": "seam between bezel and housing, foot",
+   "value": [
+    -59.16,
+    null,
+    null
+   ],
+   "tol": 0.4,
+   "source": "sixteen photographs of open and closed machines, solved together as cameras (Wikimedia Commons, iFixit, the owner's); the scale comes from the drill files of both boards",
+   "check": {
+    "mark": "seam foot"
+   }
+  },
+  {
+   "key": "rear plane",
+   "value": [
+    -277,
+    null,
+    null
+   ],
+   "tol": 0.3,
+   "source": "sixteen photographs of open and closed machines, solved together as cameras (Wikimedia Commons, iFixit, the owner's); the scale comes from the drill files of both boards",
+   "check": {
+    "mark": "rear plane"
+   }
+  },
+  {
+   "key": "middle of the screen opening",
+   "value": [
+    null,
+    -0.25,
+    235.72
+   ],
+   "tol": 0.4,
+   "source": "photographs of the front: the owner's, a 512K and three of the Plus from the side, solved as cameras",
+   "check": {
+    "mark": "screen centre"
+   }
+  },
+  {
+   "key": "hole for the paper clip",
+   "value": [
+    null,
+    96.9,
+    109.17
+   ],
+   "tol": 0.4,
+   "source": "photographs of the front: the owner's, a 512K and three of the Plus from the side, solved as cameras",
+   "check": {
+    "mark": "eject hole"
+   }
+  },
+  {
+   "key": "disk slot, left end",
+   "value": [
+    null,
+    0.05,
+    114.52
+   ],
+   "tol": 0.4,
+   "source": "photographs of the front: the owner's, a 512K and three of the Plus from the side, solved as cameras",
+   "check": {
+    "mark": "slot left"
+   }
+  },
+  {
+   "key": "post of the long housing screw, right",
+   "value": [
+    -56.39,
+    40.55,
+    324.33
+   ],
+   "tol": 0.5,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "housing screw post right"
+   },
+   "parts": [
+    "bezel-ribs"
+   ]
+  },
+  {
+   "key": "post of the long housing screw, left",
+   "value": [
+    -56.51,
+    -37.48,
+    325.28
+   ],
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "housing screw post left"
+   }
+  },
+  {
+   "key": "housing screw at the ports, right",
+   "value": [
+    null,
+    97.16,
+    45.11
+   ],
+   "tol": 0.5,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "mark": "port screw right"
+   },
+   "parts": [
+    "rear-screws",
+    "rear-ribs"
+   ]
+  },
+  {
+   "key": "housing screw at the ports, left",
+   "value": [
+    null,
+    -97.1,
+    45.44
+   ],
+   "tol": 0.5,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "mark": "port screw left"
+   }
+  },
+  {
+   "key": "handle, step in front of its sunken top",
+   "value": [
+    -140.6,
+    null,
+    331.2
+   ],
+   "tol": 0.6,
+   "source": "an iFixit photograph of the handle from above and a photograph of a 512K from behind, solved as cameras and crossed",
+   "check": {
+    "mark": "step of the sunken handle top"
+   },
+   "parts": [
+    "rear-handle"
+   ]
+  },
+  {
+   "key": "handle, rear face of the grip",
+   "value": [
+    -181,
+    null,
+    null
+   ],
+   "tol": 1,
+   "source": "an iFixit photograph of the handle from above and a photograph of a 512K from behind, solved as cameras and crossed",
+   "check": {
+    "mark": "rear face of the grip"
+   }
+  },
+  {
+   "key": "handle, lower edge of the grip",
+   "value": [
+    null,
+    null,
+    314
+   ],
+   "tol": 0.8,
+   "source": "an iFixit photograph of the handle from above and a photograph of a 512K from behind, solved as cameras and crossed",
+   "check": {
+    "mark": "lower edge of the grip"
+   }
+  },
+  {
+   "key": "battery door, width",
+   "value": 25.73,
+   "tol": 0.4,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "part": "rear-door",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "security slot, middle",
+   "value": 95.15,
+   "tol": 0.4,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "part": "rear-lock",
+    "what": "centre",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "front feet, along",
+   "value": [
+    -76.6,
+    101.36,
+    null
+   ],
+   "tol": 0.5,
+   "source": "sixteen photographs of open and closed machines, solved together as cameras (Wikimedia Commons, iFixit, the owner's); the scale comes from the drill files of both boards",
+   "check": {
+    "mark": "foot front right"
+   },
+   "parts": [
+    "rear-feet"
+   ]
+  },
+  {
+   "key": "logo recess, middle, up the panel",
+   "value": 114.6,
+   "tol": 0.4,
+   "source": "three photographs of the front of a Plus, straightened onto the panel: from the front, from the right and from the left",
+   "check": {
+    "part": "bezel-logo",
+    "what": "centre",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "logo recess, middle, across",
+   "value": -95.13,
+   "tol": 0.4,
+   "source": "three photographs of the front of a Plus, straightened onto the panel: from the front, from the right and from the left",
+   "check": {
+    "part": "bezel-logo",
+    "what": "centre",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "logo, width",
+   "value": 10.9,
+   "tol": 0.3,
+   "source": "three photographs of the front of a Plus, straightened onto the panel: from the front, from the right and from the left",
+   "check": {
+    "part": "bezel-logo",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "tube screw, top right",
+   "value": [
+    null,
+    103.37,
+    309.58
+   ],
+   "tol": 0.8,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "lug 1"
+   },
+   "parts": [
+    "tube-screws",
+    "tube-band"
+   ]
+  },
+  {
+   "key": "tube screw, bottom right",
+   "value": [
+    null,
+    103.79,
+    158.16
+   ],
+   "tol": 0.4,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "lug 4"
+   }
+  },
+  {
+   "key": "glass, width",
+   "value": 213.2,
+   "tol": 0.5,
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck",
+   "check": {
+    "part": "tube-face",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "glass, height",
+   "value": 164.2,
+   "tol": 2,
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck",
+   "check": {
+    "part": "tube-cone",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "end of the neck",
+   "value": [
+    -239.56,
+    null,
+    213.97
+   ],
+   "tol": 1.5,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "tube axis at the socket"
+   },
+   "parts": [
+    "socket-body"
+   ]
+  },
+  {
+   "key": "circle of the seven pins",
+   "value": 9.53,
+   "tol": 0.1,
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck",
+   "check": {
+    "distance": [
+     "tube pin 1",
+     "tube pin 5"
+    ]
+   },
+   "parts": [
+    "tube-pins",
+    "socket-contacts"
+   ]
+  },
+  {
+   "key": "high voltage button on the glass",
+   "value": [
+    -96.4,
+    80,
+    228
+   ],
+   "tol": 1.5,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "anode"
+   },
+   "parts": [
+    "tube-button"
+   ]
+  },
+  {
+   "key": "edge magnets, outer reach to the right",
+   "value": 41.58,
+   "tol": 1.2,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "part": "coil-magnets",
+    "what": "max",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "terminal box of the coil, outer face",
+   "value": -32,
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "part": "coil-box",
+    "what": "min",
+    "axis": "y",
+    "within": [
+     -200,
+     -31.9,
+     190,
+     -150,
+     -10,
+     240
+    ]
+   }
+  },
+  {
+   "key": "coil cable, first tie",
+   "value": [
+    -160,
+    -53.6,
+    256.9
+   ],
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "coil cable tie"
+   },
+   "parts": [
+    "wire-coil"
+   ]
+  },
+  {
+   "key": "logic board cable, tie at the drive",
+   "value": [
+    -156.6,
+    -18.8,
+    123.7
+   ],
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "logic cable tie"
+   },
+   "parts": [
+    "wire-logic"
+   ]
+  },
+  {
+   "key": "sleeve on the logic board cable",
+   "value": [
+    -193.1,
+    -1.5,
+    67.9
+   ],
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "part": "wire-logic-sleeve",
+    "what": "centre"
+   }
+  },
+  {
+   "key": "sleeve on the tube cable",
+   "value": [
+    -219.3,
+    -55.2,
+    204.5
+   ],
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "part": "wire-tube-sleeve",
+    "what": "centre"
+   }
+  },
+  {
+   "key": "hole in the right rail",
+   "value": [
+    -92.84,
+    115.79,
+    36.42
+   ],
+   "tol": 0.7,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "chassis right rail hole"
+   },
+   "parts": [
+    "chassis-rails"
+   ]
+  },
+  {
+   "key": "chassis, top right corner",
+   "value": [
+    -33.25,
+    null,
+    148.41
+   ],
+   "tol": 0.4,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "chassis top right"
+   },
+   "parts": [
+    "chassis-front"
+   ]
+  },
+  {
+   "key": "flange screw beside the drive",
+   "value": [
+    null,
+    95.85,
+    136.35
+   ],
+   "tol": 0.5,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "chassis flange screw right"
+   },
+   "parts": [
+    "chassis-screws"
+   ]
+  },
+  {
+   "key": "flange screw left of the drive",
+   "value": [
+    null,
+    -34.34,
+    136.47
+   ],
+   "tol": 0.5,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "chassis flange screw left"
+   }
+  },
+  {
+   "key": "large hole in the right web",
+   "value": [
+    -45.36,
+    115.43,
+    76.82
+   ],
+   "tol": 0.7,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "chassis web hole low"
+   },
+   "parts": [
+    "chassis-gussets"
+   ]
+  },
+  {
+   "key": "small hole in the right web",
+   "value": [
+    -40.99,
+    115.84,
+    103.48
+   ],
+   "tol": 0.5,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "chassis web hole high"
+   }
+  },
+  {
+   "key": "middle hole in the rear wall",
+   "value": [
+    -261.1,
+    0.4,
+    null
+   ],
+   "tol": 0.4,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "chassis rear hole"
+   },
+   "parts": [
+    "chassis-rear"
+   ]
+  },
+  {
+   "key": "earth screw",
+   "value": [
+    null,
+    -52.1,
+    67.17
+   ],
+   "tol": 0.4,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "chassis earth"
+   },
+   "parts": [
+    "wire-earth"
+   ]
+  },
+  {
+   "key": "logic board, size",
+   "value": [
+    225,
+    222.55,
+    1.6
+   ],
+   "tol": 0.3,
+   "source": "four photographs of an original 1986 logic board, 820-0174-A, solved together",
+   "check": {
+    "part": "logic-board",
+    "what": "size"
+   }
+  },
+  {
+   "key": "processor U7E",
+   "value": [
+    -125.48,
+    -0.14,
+    null
+   ],
+   "tol": 0.5,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-cpu",
+    "what": "centre",
+    "within": [
+     -141.483,
+     -45.14099999999999,
+     8,
+     -109.483,
+     44.85900000000001,
+     32
+    ]
+   }
+  },
+  {
+   "key": "ROM U6D",
+   "value": [
+    -170.02,
+    -14.2,
+    null
+   ],
+   "tol": 0.5,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-rom",
+    "what": "centre",
+    "within": [
+     -192.017,
+     -23.69999999999999,
+     8,
+     -148.017,
+     -4.699999999999989,
+     32
+    ]
+   }
+  },
+  {
+   "key": "SCSI chip U6A",
+   "value": [
+    -243.63,
+    -18.24,
+    null
+   ],
+   "tol": 0.5,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-io",
+    "what": "centre",
+    "within": [
+     -253.62800000000001,
+     -48.241,
+     8,
+     -233.62800000000001,
+     11.759,
+     32
+    ]
+   }
+  },
+  {
+   "key": "serial chip U9D",
+   "value": [
+    -177.7,
+    55.66,
+    null
+   ],
+   "tol": 0.5,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-io",
+    "what": "centre",
+    "within": [
+     -207.70000000000002,
+     45.659000000000006,
+     8,
+     -147.70000000000002,
+     65.659,
+     32
+    ]
+   }
+  },
+  {
+   "key": "disk controller U8D",
+   "value": [
+    -170.08,
+    31.59,
+    null
+   ],
+   "tol": 0.5,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-iwm",
+    "what": "centre",
+    "within": [
+     -192.081,
+     22.089000000000013,
+     8,
+     -148.081,
+     41.08900000000001,
+     32
+    ]
+   }
+  },
+  {
+   "key": "programmed logic U1D",
+   "value": [
+    -165,
+    -94.25,
+    null
+   ],
+   "tol": 0.5,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-pal",
+    "what": "centre",
+    "within": [
+     -181.001,
+     -101.24799999999999,
+     8,
+     -149.001,
+     -87.24799999999999,
+     32
+    ]
+   }
+  },
+  {
+   "key": "line driver U3C",
+   "value": [
+    -195.53,
+    -63.92,
+    null
+   ],
+   "tol": 0.5,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-ttl",
+    "what": "centre",
+    "within": [
+     -207.52800000000002,
+     -69.91799999999999,
+     8,
+     -183.52800000000002,
+     -57.91799999999999,
+     32
+    ]
+   }
+  },
+  {
+   "key": "sound chip U12D",
+   "value": [
+    -177.68,
+    95.1,
+    null
+   ],
+   "tol": 0.5,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-ttl",
+    "what": "centre",
+    "within": [
+     -189.684,
+     89.09600000000002,
+     8,
+     -165.684,
+     101.09600000000002,
+     32
+    ]
+   }
+  },
+  {
+   "key": "filter U2A",
+   "value": [
+    -224.62,
+    -74.09,
+    null
+   ],
+   "tol": 0.5,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-filters",
+    "what": "centre",
+    "within": [
+     -239.621,
+     -80.095,
+     8,
+     -209.621,
+     -68.095,
+     32
+    ]
+   }
+  },
+  {
+   "key": "choke L1, seen in the open machine",
+   "value": [
+    -238.21,
+    null,
+    null
+   ],
+   "tol": 0.8,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "part": "logic-coils",
+    "what": "centre",
+    "within": [
+     -249.2,
+     91,
+     10,
+     -227.2,
+     115,
+     34
+    ]
+   }
+  },
+  {
+   "key": "choke L2, seen in the open machine",
+   "value": [
+    -217.52,
+    null,
+    null
+   ],
+   "tol": 0.8,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "part": "logic-coils",
+    "what": "centre",
+    "within": [
+     -227.2,
+     91,
+     10,
+     -207.2,
+     115,
+     34
+    ]
+   }
+  },
+  {
+   "key": "memory module, length",
+   "value": 88.9,
+   "tol": 0.2,
+   "source": "30 pin memory module, 3.5 inches long",
+   "check": {
+    "part": "logic-ram",
+    "what": "size",
+    "axis": "y"
+   },
+   "parts": [
+    "logic-simm"
+   ]
+  },
+  {
+   "key": "socket for power and picture J8",
+   "value": [
+    -199.17,
+    0.5,
+    null
+   ],
+   "tol": 1.2,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-headers",
+    "what": "centre",
+    "within": [
+     -207.1655,
+     -25.503,
+     12,
+     -191.1655,
+     26.497,
+     36
+    ]
+   }
+  },
+  {
+   "key": "regulator Q1, across the pins",
+   "value": [
+    -222.03,
+    null,
+    null
+   ],
+   "tol": 1,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-regulator",
+    "what": "centre"
+   }
+  },
+  {
+   "key": "reset and interrupt contacts",
+   "value": [
+    -234.27,
+    null,
+    null
+   ],
+   "tol": 0.8,
+   "source": "drill file of the MacPlus-Reloaded logic board, placed with the photographs of the ports",
+   "check": {
+    "part": "logic-switches",
+    "what": "centre"
+   }
+  },
+  {
+   "key": "SCSI port, middle",
+   "value": [
+    null,
+    -31.69,
+    22.98
+   ],
+   "tol": 0.5,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "mark": "logic.scsi"
+   },
+   "parts": [
+    "logic-dports"
+   ]
+  },
+  {
+   "key": "disk drive port, middle",
+   "value": [
+    null,
+    31.11,
+    22.98
+   ],
+   "tol": 0.5,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "mark": "logic.disk"
+   }
+  },
+  {
+   "key": "mouse port, middle",
+   "value": [
+    null,
+    75.64,
+    22.91
+   ],
+   "tol": 0.5,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "mark": "logic.mouse"
+   }
+  },
+  {
+   "key": "sound jack",
+   "value": [
+    null,
+    101.23,
+    23.89
+   ],
+   "tol": 0.8,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "mark": "logic.sound"
+   },
+   "parts": [
+    "logic-sound"
+   ]
+  },
+  {
+   "key": "printer port",
+   "value": [
+    null,
+    -76.7,
+    23.7
+   ],
+   "tol": 0.5,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "mark": "logic.printer"
+   },
+   "parts": [
+    "logic-serial"
+   ]
+  },
+  {
+   "key": "keyboard socket, middle of its recess",
+   "value": [
+    null,
+    90.62,
+    27.93
+   ],
+   "tol": 1,
+   "source": "photographs of the front: the owner's, a 512K and three of the Plus from the side, solved as cameras",
+   "check": {
+    "mark": "logic.keyboard"
+   },
+   "parts": [
+    "logic-keyboard"
+   ]
+  },
+  {
+   "key": "port shield, height of its two tabs",
+   "value": 49.57,
+   "tol": 0.5,
+   "source": "four photographs of an original 1986 logic board, 820-0174-A, solved together",
+   "check": {
+    "part": "logic-bracket",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "power board, top front corner",
+   "value": [
+    -51.89,
+    null,
+    335.3
+   ],
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "power board corner top front"
+   },
+   "parts": [
+    "analog-board"
+   ]
+  },
+  {
+   "key": "power board, top rear corner",
+   "value": [
+    -242.16,
+    null,
+    314.61
+   ],
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "power board corner top rear"
+   },
+   "parts": [
+    "analog-board"
+   ]
+  },
+  {
+   "key": "power board, rear corner",
+   "value": [
+    -267.62,
+    null,
+    266.58
+   ],
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "power board corner rear"
+   },
+   "parts": [
+    "analog-board"
+   ]
+  },
+  {
+   "key": "power board, bottom rear corner",
+   "value": [
+    -267.84,
+    null,
+    26.99
+   ],
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "power board corner bottom rear"
+   },
+   "parts": [
+    "analog-board"
+   ]
+  },
+  {
+   "key": "power switch, middle",
+   "value": [
+    null,
+    -94.35,
+    152.02
+   ],
+   "tol": 0.8,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "mark": "analog.switch"
+   },
+   "parts": [
+    "analog-switch"
+   ]
+  },
+  {
+   "key": "mains socket, middle",
+   "value": [
+    null,
+    -94.47,
+    101.11
+   ],
+   "tol": 0.5,
+   "source": "photograph of the rear of a US Plus, model M0001A (Shelby Jueden, Wikimedia Commons), solved as a camera",
+   "check": {
+    "mark": "analog.inlet"
+   },
+   "parts": [
+    "analog-inlet"
+   ]
+  },
+  {
+   "key": "flyback transformer, height over the board",
+   "value": -56.36,
+   "tol": 1,
+   "source": "photographs of the US power board 630-0102: straight from both sides and at an angle, solved with the open machines",
+   "check": {
+    "part": "analog-flyback",
+    "what": "max",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "heat sinks, height",
+   "value": -61.76,
+   "tol": 0.6,
+   "source": "photographs of the US power board 630-0102: straight from both sides and at an angle, solved with the open machines",
+   "check": {
+    "part": "analog-heatsinks",
+    "what": "max",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "tallest capacitor C2",
+   "value": -74.96,
+   "tol": 0.8,
+   "source": "photographs of the US power board 630-0102: straight from both sides and at an angle, solved with the open machines",
+   "check": {
+    "part": "analog-electrolytics",
+    "what": "max",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "socket for the logic board cable, height",
+   "value": -97.66,
+   "tol": 0.6,
+   "source": "photographs of the US power board 630-0102: straight from both sides and at an angle, solved with the open machines",
+   "check": {
+    "part": "analog-headers",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     -175,
+     -115,
+     165,
+     -115,
+     -85,
+     215
+    ]
+   }
+  },
+  {
+   "key": "coil L2, height",
+   "value": -58.86,
+   "tol": 0.6,
+   "source": "photographs of the US power board 630-0102: straight from both sides and at an angle, solved with the open machines",
+   "check": {
+    "part": "analog-coils",
+    "what": "max",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "insulating sheet, distance behind the board",
+   "value": -120.11,
+   "tol": 0.6,
+   "source": "photographs of the US power board 630-0102: straight from both sides and at an angle, solved with the open machines",
+   "check": {
+    "part": "analog-sheet",
+    "what": "min",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "driver transformer T2",
+   "value": [
+    -139.03,
+    null,
+    239.51
+   ],
+   "tol": 1.6,
+   "source": "layout of the power board (820-0107 files for the shared holes, straight photographs of the US board 820-0082 for the rest), placed with the open machines",
+   "check": {
+    "part": "analog-driver",
+    "what": "centre",
+    "within": [
+     -155.03307343749998,
+     -111.96,
+     223.5055471625,
+     -123.03307343749998,
+     -79.96,
+     255.5055471625
+    ]
+   }
+  },
+  {
+   "key": "chip U1",
+   "value": [
+    -75.34,
+    null,
+    221.8
+   ],
+   "tol": 0.6,
+   "source": "layout of the power board (820-0107 files for the shared holes, straight photographs of the US board 820-0082 for the rest), placed with the open machines",
+   "check": {
+    "part": "analog-chips",
+    "what": "centre",
+    "within": [
+     -87.34363068,
+     -118.96,
+     209.79850034,
+     -63.343630680000004,
+     -94.96,
+     233.79850034
+    ]
+   }
+  },
+  {
+   "key": "chip U2",
+   "value": [
+    -112.46,
+    null,
+    208.6
+   ],
+   "tol": 0.6,
+   "source": "layout of the power board (820-0107 files for the shared holes, straight photographs of the US board 820-0082 for the rest), placed with the open machines",
+   "check": {
+    "part": "analog-chips",
+    "what": "centre",
+    "within": [
+     -124.45604698,
+     -118.96,
+     196.60012784,
+     -100.45604698,
+     -94.96,
+     220.60012784
+    ]
+   }
+  },
+  {
+   "key": "chip U3",
+   "value": [
+    -61.65,
+    null,
+    63.2
+   ],
+   "tol": 0.6,
+   "source": "layout of the power board (820-0107 files for the shared holes, straight photographs of the US board 820-0082 for the rest), placed with the open machines",
+   "check": {
+    "part": "analog-chips",
+    "what": "centre",
+    "within": [
+     -73.64591275000001,
+     -118.96,
+     51.19782001,
+     -49.64591275000001,
+     -94.96,
+     75.19782001
+    ]
+   }
+  },
+  {
+   "key": "power transformer T3, over its pins",
+   "value": [
+    -132.61,
+    null,
+    97.52
+   ],
+   "tol": 1,
+   "source": "layout of the power board (820-0107 files for the shared holes, straight photographs of the US board 820-0082 for the rest), placed with the open machines",
+   "check": {
+    "part": "analog-transformer",
+    "what": "centre"
+   }
+  },
+  {
+   "key": "speaker, over the middle hole of its grille",
+   "value": [
+    -75.26,
+    null,
+    120.74
+   ],
+   "tol": 0.6,
+   "source": "layout of the power board (820-0107 files for the shared holes, straight photographs of the US board 820-0082 for the rest), placed with the open machines",
+   "check": {
+    "part": "analog-speaker",
+    "what": "centre"
+   }
+  },
+  {
+   "key": "carrier, window in its right wall, front",
+   "value": [
+    -65.97,
+    98.14,
+    88.26
+   ],
+   "tol": 0.5,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "drive.carrier window front low"
+   },
+   "parts": [
+    "drive-carrier"
+   ]
+  },
+  {
+   "key": "carrier, window in its right wall, rear",
+   "value": [
+    -94.13,
+    null,
+    96.39
+   ],
+   "tol": 0.8,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "drive.carrier window rear high"
+   }
+  },
+  {
+   "key": "carrier, front right rivet",
+   "value": [
+    -32.1,
+    82.89,
+    127.25
+   ],
+   "tol": 1,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "drive.carrier rivet front right"
+   }
+  },
+  {
+   "key": "carrier, middle rivet",
+   "value": [
+    -73.21,
+    45.41,
+    122.87
+   ],
+   "tol": 1.6,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "drive.carrier rivet middle"
+   }
+  },
+  {
+   "key": "screw between drive and carrier, rear right",
+   "value": [
+    -125.79,
+    null,
+    87.79
+   ],
+   "tol": 0.5,
+   "source": "three photographs of open US and international Plus machines on Wikimedia Commons, solved as cameras",
+   "check": {
+    "mark": "drive.mount right rear"
+   },
+   "parts": [
+    "drive-screws"
+   ]
+  },
+  {
+   "key": "chassis floor under the carrier's flange",
+   "value": [
+    null,
+    null,
+    55.2
+   ],
+   "tol": 0.6,
+   "source": "photographs of an open Sony MP-F51W taken from a 1986 Plus, scaled with the disk and the mounting holes of the Sony papers",
+   "check": {
+    "mark": "chassis floor under the drive"
+   },
+   "parts": [
+    "chassis-floor",
+    "chassis-bolts"
+   ]
+  },
+  {
+   "key": "mounting holes in the side of the drive, front to rear",
+   "value": 90,
+   "tol": 0.3,
+   "source": "photographs of an open Sony MP-F51W taken from a 1986 Plus, scaled with the disk and the mounting holes of the Sony papers",
+   "check": {
+    "distance": [
+     "drive.mount left front",
+     "drive.mount left rear"
+    ]
+   },
+   "parts": [
+    "drive-sides"
+   ]
+  },
+  {
+   "key": "mounting holes under the drive, front to rear",
+   "value": 70,
+   "tol": 0.3,
+   "source": "photographs of an open Sony MP-F51W taken from a 1986 Plus, scaled with the disk and the mounting holes of the Sony papers",
+   "check": {
+    "distance": [
+     "drive.foot left front",
+     "drive.foot left rear"
+    ]
+   }
+  },
+  {
+   "key": "width of the drive",
+   "value": 100,
+   "tol": 0.3,
+   "source": "photographs of an open Sony MP-F51W taken from a 1986 Plus, scaled with the disk and the mounting holes of the Sony papers",
+   "check": {
+    "part": "drive-sides",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "disk case, width",
+   "value": 90,
+   "tol": 0.2,
+   "source": "ECMA-100, second edition: the 90 mm disk",
+   "check": {
+    "part": "drive-disk",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "magnetic disk, across",
+   "value": 85.8,
+   "tol": 0.3,
+   "source": "ECMA-100, second edition: the 90 mm disk",
+   "check": {
+    "part": "drive-film",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "disk hub, across",
+   "value": 31,
+   "tol": 0.4,
+   "source": "ECMA-100, second edition: the 90 mm disk",
+   "check": {
+    "part": "drive-hub",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "first track of the lower head, from the axis",
+   "value": 39.5,
+   "tol": 0.4,
+   "source": "ECMA-100, second edition: the 90 mm disk",
+   "check": {
+    "distance": [
+     "drive.disk hub",
+     "drive.lower head gap"
+    ]
+   },
+   "parts": [
+    "drive-heads",
+    "drive-spindle"
+   ]
+  }
+ ],
+ "inferred": {
+  "tube-cone": {
+   "basis": "sibling",
+   "from": "the glass of a 24 cm monitor tube with a 20 mm neck, its table of sections made 1.7 mm smaller all round to fit the photographs",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck",
+   "note": "wall thickness 4.15 to 1.4 mm, and 8.7 mm in front, chosen so that the tube weighs the 1.8 kg the same book gives"
+  },
+  "tube-gun": {
+   "basis": "sibling",
+   "from": "the gun of a 24 cm monitor tube: lengths of its electrodes from the drawing of the neck",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck",
+   "note": "no photograph shows the gun of this tube"
+  },
+  "tube-rods": {
+   "basis": "mechanism",
+   "from": "two glass rods that carry the electrodes of such a gun",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck"
+  },
+  "tube-heater": {
+   "basis": "mechanism",
+   "from": "heater and cathode of a 12 volt monitor tube",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck"
+  },
+  "tube-getter": {
+   "basis": "mechanism",
+   "from": "the getter ring of a small tube, on a strip at the end of the gun",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck"
+  },
+  "coil-line": {
+   "basis": "sibling",
+   "from": "the saddle coils of the deflection units made for the 20 mm neck",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck",
+   "note": "only their front and rear turns show in the photographs"
+  },
+  "coil-field": {
+   "basis": "sibling",
+   "from": "field coils wound round the ferrite ring of such a unit",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck"
+  },
+  "coil-core": {
+   "basis": "sibling",
+   "from": "the ferrite ring of such a unit, in two halves",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck"
+  },
+  "coil-frame": {
+   "basis": "sibling",
+   "from": "the frame of such a unit",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck",
+   "note": "front ring, magnets, tabs and collar are measured in the open Plus to about 1 mm, the liner under the coils is not"
+  },
+  "coil-clamps": {
+   "basis": "sibling",
+   "from": "the spring clips and the neck clamp of such a unit",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck"
+  },
+  "coil-centring": {
+   "basis": "sibling",
+   "from": "the two centring rings of such a unit",
+   "source": "Philips, Data Handbook T16 (1987): 24 cm monitor tube with a 20 mm neck",
+   "note": "their tabs show in the open Plus"
+  }
+ },
+ "unmeasured": {
+  "rear-slots": "counted and spaced in the photographs: 43 in each half of the top at 4.17 mm, seven on each side of the slope, five rows on each side at 4.55 mm",
+  "shroud": "outline and holes follow the ports and the photograph of the open Plus; its depth under the board comes from Apple's exploded view, to about 5 mm",
+  "wire-anode": "the cap is measured, 60 mm across; the lead's path was followed through two photographs of the same open machine, to about 1 mm; near the flyback both look from the same side, so there it may lie 5 mm nearer or further",
+  "wire-tube": "its path was followed through two photographs of the same open machine, to about 1 mm where it shows; the order of the wires inside the sleeve is assumed",
+  "wire-coating": "its path was followed through two photographs of the same open machine, to about 1 mm",
+  "wire-ribbon": "its path was followed through two photographs of the same open machine and through Apple's drawing, to about 2 mm; twenty wires at 1.27 mm",
+  "analog-copper": "tracks from the layout file of the international board and from the straight photograph of the US one",
+  "analog-filter": "two chokes, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-power": "six power parts on their heat sinks, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-transistors": "eight small transistors, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-capacitors": "24 capacitors, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-resistors": "54 resistors and 12 links, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-diodes": "26 diodes and two neon lamps, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-pots": "four service controls, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-brightness": "the wheel and its shaft, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-battery": "the battery holder, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-fuse": "the fuse and its clips, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-ground": "the plates behind the board, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-wires": "the pair to the speaker, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "analog-solder": "one joint for each hole of the layout",
+  "logic-copper": "planes, tracks and holes from the layout file, which draws revision D of the board; the photographed one is revision A",
+  "logic-clock": "the oscillator can and the crystal, traced on the photographs of the board to about half a millimetre; heights to about 1 mm",
+  "logic-resistors": "places from the drill file, sizes from the photographs of the 1986 board",
+  "logic-capacitors": "places from the drill file, sizes from the photographs of the 1986 board",
+  "logic-solder": "one joint for each hole of the drill file",
+  "drive-chassis": "the die casting, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-slide": "the slide plate, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-holder": "the disk holder, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-levers": "six levers, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-springs": "five springs, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-stepper": "the motor's can, 20.8 mm across, and its lead screw, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-lifter": "the head lifter, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-carriage": "the head carriage, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-bracket": "the bracket and the guide rod, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-motor": "magnet ring, coils and plates; their thickness is estimated, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-eject": "the eject motor's can, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-gears": "four wheels, their teeth counted; one pinion is hidden and assumed, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-housing": "the eject housing, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-board": "the board's outline; its copper is not drawn, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-chips": "four chips, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-small": "small parts under and on the board, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-plugs": "six sockets, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-sensors": "the switches and the light barrier, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-wires": "the visible wires, traced on the photographs of the open drive to about 0.3 mm in plan and 0.5 mm in height",
+  "drive-shutter": "size from ECMA-100, its spring estimated"
+ },
+ "notes": [
+  "The front, the tube and the drive lean back 5.71 degrees, the power board 6.07; only the logic board is level. The slanted rear edge of the power board (6.1 degrees on its drawing) then stands upright, as the rear of the housing does.",
+  "The power board of the US machine is 630-0102 on the bare board 820-0082. The layout files that exist are of the international board 820-0107.",
+  "The drive hangs 0.73 mm lower in its carrier than the carrier's own pictures suggest. Drawn otherwise, either the disk would miss the middle of the slot by 1.1 mm or the carrier would not lie on the chassis.",
+  "There is no small board on the neck of the tube. A cable with a moulded socket (Apple 590-0160) goes to the power board.",
+  "The housing is held by five screws: two deep under the handle, one behind the battery door, two beside the ports.",
+  "Three of the five screws between chassis and bezel are not visible in any photograph; they are placed on the bezel's posts by Apple's exploded view.",
+  "The rear feet are placed to about 5 mm."
+ ]
+}

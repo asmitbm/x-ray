@@ -1,0 +1,1034 @@
+{
+ "slug": "macintosh-plus",
+ "riso": {
+  "paper": "cream",
+  "parts": [
+   "coil-line",
+   "coil-field",
+   "tube-gun"
+  ]
+ },
+ "title": "Macintosh Plus",
+ "caption": "A US Macintosh Plus of 1986, model M0001A, with a disk in its drive. No X-ray of one turned up, so it was measured. Sixteen photographs of open and closed machines were solved together as cameras, with the drawings of the two circuit boards as rulers. The outside agrees with seven of them to 0.4 millimetres on average. The disk drive was traced on photographs of the same Sony model taken apart. The shape of the glass comes from a Philips data book and fits the tube in the photographs; it is as thick as it must be for the tube to weigh Philips’ 1.8 kg. Estimated are the inside of the electron gun, the windings hidden in the coil, the rear feet, and the inside of chips, transformers and motors.",
+ "sources": [
+  {
+   "label": "Apple, Service Technical Procedures, Macintosh Family, Volume One: the order of taking the machine apart, the exploded views, the parts lists and every screw size",
+   "url": "https://bitsavers.trailing-edge.com/pdf/apple/service/PN_072-0228_Apple_Service_Technical_Procedures_Macintosh_Family_Volume_One-Mar_1992.pdf"
+  },
+  {
+   "label": "Wikimedia Commons, three photographs of an open US Macintosh Plus: solved as cameras, used for the tube, the coil, the chassis, the cables and the power board (CC BY-SA 4.0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Macintosh_Plus_interior_2.jpg"
+  },
+  {
+   "label": "Wikimedia Commons, Inside Apple Macintosh Plus, and the same machine closed (CC BY-SA 2.0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Inside_Apple_Macintosh_Plus_(24347493963).jpg"
+  },
+  {
+   "label": "Shelby Jueden, two Macintosh Plus from the front, the side and behind, 6000 × 4000 pixels: outline, ports and labels (CC BY-SA 4.0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Macplus-snF712549M0001A.jpg"
+  },
+  {
+   "label": "Wikimedia Commons, a Macintosh 512K from the front, the side and the rear, for the outside that it shares with the Plus (CC BY-SA 4.0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Mac512k-front.jpg"
+  },
+  {
+   "label": "Apple, brochure of 1984 with a see-through drawing of the first Macintosh: what shows through the case, and where there is only air",
+   "url": "https://archive.org/details/original-mac-brochure-1984"
+  },
+  {
+   "label": "Tinker Different, owners on taking the apple badge off a compact Macintosh: it is glued into its recess, with a pin hole behind it",
+   "url": "https://tinkerdifferent.com/goto/post?id=5241"
+  },
+  {
+   "label": "iFixit, Macintosh 128K Teardown: the inside of the housing, the bare chassis and the loose tube, which the Plus kept",
+   "url": "https://www.ifixit.com/Teardown/Macintosh+128K+Teardown/21422"
+  },
+  {
+   "label": "US design patents 285,687 and 285,688 (Manock, Oyama, Jobs): the housing from six sides",
+   "url": "https://patents.google.com/patent/USD285687S/en"
+  },
+  {
+   "label": "Philips, Data Handbook T16, 1987: shape, weight and base of the 24 cm monitor tubes with a 20 mm neck, and the deflection coils made for them",
+   "url": "https://bitsavers.trailing-edge.com/components/philips/_dataBooks/1987_T16_Philips_Monochrome_Tubes_and_Deflection_Units.pdf"
+  },
+  {
+   "label": "US patent 6,820,443 (Nippon Electric Glass): how much lead the glass of black-and-white tubes holds, in front and in the cone",
+   "url": "https://patents.google.com/patent/US6820443B2/en"
+  },
+  {
+   "label": "MacPlus-Reloaded: drill and copper files of the Plus logic board, traced from an original board",
+   "url": "https://github.com/max234252/MacPlus-Reloaded"
+  },
+  {
+   "label": "Macintosh-Analogboard: drill and copper files of the international power board, which has the same outline and the same picture half",
+   "url": "https://github.com/daanvdl/Macintosh-Analogboard"
+  },
+  {
+   "label": "Retro Repairs and Refurbs, repair of a 1986 Macintosh Plus: photographs of its open disk drive, the carrier and the logic board",
+   "url": "https://retrorepairsandrefurbs.com/2023/02/11/1986-apple-macintosh-plus-1mb-repair-restoration/"
+  },
+  {
+   "label": "Larry Pina, Macintosh Repair & Upgrade Secrets, 1990: parts list of the US power board, the tube's 13,000 volts, and which way round the tube sits",
+   "url": "https://www.vintageapple.org/macbooks/pdf/Macintosh_Repair_&_Upgrade_Secrets_1990.pdf"
+  },
+  {
+   "label": "Sony, papers on the MP-F51 disk drive, with Apple's requirements for the 800K drive",
+   "url": "https://bitsavers.trailing-edge.com/pdf/apple/disk/sony/"
+  },
+  {
+   "label": "ECMA-100, the standard for the 90 mm disk: every size of the disk in the drive",
+   "url": "https://ecma-international.org/publications-and-standards/standards/ecma-100/"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "rear",
+   "label": "Rear housing"
+  },
+  {
+   "id": "shroud",
+   "label": "Port shroud"
+  },
+  {
+   "id": "analog",
+   "label": "Power and video board"
+  },
+  {
+   "id": "neck",
+   "label": "Tube socket and its cable"
+  },
+  {
+   "id": "tube",
+   "label": "Picture tube with its coil"
+  },
+  {
+   "id": "logic",
+   "label": "Logic board"
+  },
+  {
+   "id": "bolts",
+   "label": "Drive screws"
+  },
+  {
+   "id": "drive",
+   "label": "Disk drive"
+  },
+  {
+   "id": "chassis",
+   "label": "Chassis"
+  },
+  {
+   "id": "bezel",
+   "label": "Front bezel"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rear-shell",
+   "name": "Rear housing",
+   "detail": "ABS plastic, 2.6 mm thick, one piece, open at the front",
+   "material": "plastic",
+   "assembly": "rear"
+  },
+  {
+   "id": "rear-slots",
+   "name": "Air slots",
+   "detail": "86 in the top, 14 in the slope, 10 in the sides",
+   "material": "plastic",
+   "assembly": "rear"
+  },
+  {
+   "id": "rear-handle",
+   "name": "Handle",
+   "detail": "a hollow bar with a sunken top and a grooved grip, and the recess behind it",
+   "material": "plastic",
+   "assembly": "rear"
+  },
+  {
+   "id": "rear-ribs",
+   "name": "Housing, inner side",
+   "detail": "two long screw tubes, guides for the power board, posts and ribs",
+   "material": "plastic",
+   "assembly": "rear"
+  },
+  {
+   "id": "rear-door",
+   "name": "Battery door",
+   "detail": "a loose plate with a latch",
+   "material": "plastic",
+   "assembly": "rear"
+  },
+  {
+   "id": "rear-lock",
+   "name": "Security slot",
+   "detail": "black insert that holds a cable lock",
+   "material": "nylon",
+   "assembly": "rear"
+  },
+  {
+   "id": "rear-screws",
+   "name": "Housing screws",
+   "detail": "five with Torx heads, two of them deep under the handle, one behind the battery door",
+   "material": "steel",
+   "assembly": "rear"
+  },
+  {
+   "id": "rear-feet",
+   "name": "Feet",
+   "detail": "four of rubber, in collars under the housing",
+   "material": "rubber",
+   "assembly": "rear"
+  },
+  {
+   "id": "shroud",
+   "name": "Port shroud",
+   "detail": "tinned steel round the ports and under the rear of the logic board",
+   "material": "steel",
+   "assembly": "shroud"
+  },
+  {
+   "id": "analog-board",
+   "name": "Power and video board",
+   "detail": "Apple 630-0102 for 120 volts, 2 mm thick, copper on one side",
+   "material": "FR4 board",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-copper",
+   "name": "Tracks",
+   "detail": "copper on the back of the power board",
+   "material": "copper",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-flyback",
+   "name": "Flyback transformer",
+   "detail": "ferrite frame, two windings in resin, rectifier block with the 13,000 volt lead, 157-0042",
+   "material": "ferrite",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-transformer",
+   "name": "Power transformer",
+   "detail": "ferrite core, windings and copper band, 157-0025",
+   "material": "ferrite",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-driver",
+   "name": "Driver transformer",
+   "detail": "small core in a steel strap, 157-0039",
+   "material": "ferrite",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-filter",
+   "name": "Mains filters",
+   "detail": "a two part choke, and a ring wound with both mains wires, half in resin",
+   "material": "ferrite",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-coils",
+   "name": "Coils",
+   "detail": "width, straightness and three ring chokes, with three small ones",
+   "material": "copper",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-heatsinks",
+   "name": "Heat sinks",
+   "detail": "five folded plates, 50 mm high",
+   "material": "steel",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-power",
+   "name": "Power transistors and rectifiers",
+   "detail": "screwed or soldered to the heat sinks",
+   "material": "copper",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-transistors",
+   "name": "Small transistors",
+   "detail": "eight that sweep the picture and steer the supply",
+   "material": "copper",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-chips",
+   "name": "Chips",
+   "detail": "LM324 amplifier, 74LS38 gates and the light coupler that watches the 12 volts",
+   "material": "copper",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-electrolytics",
+   "name": "Electrolytic capacitors",
+   "detail": "19 cans of wound foil, the two big ones for 200 volts",
+   "material": "aluminium",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-capacitors",
+   "name": "Film and ceramic capacitors",
+   "detail": "24",
+   "material": "aluminium",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-resistors",
+   "name": "Resistors",
+   "detail": "54 and a thermistor, from a quarter watt to five watts, with 12 wire links",
+   "material": "ceramic",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-diodes",
+   "name": "Diodes",
+   "detail": "26 small ones and two neon lamps that catch sparks",
+   "material": "copper",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-pots",
+   "name": "Service controls",
+   "detail": "cut-off, focus, height and voltage",
+   "material": "plastic",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-brightness",
+   "name": "Brightness",
+   "detail": "potentiometer with its ribbed wheel under the screen",
+   "material": "plastic",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-speaker",
+   "name": "Speaker",
+   "detail": "57 mm, 63 ohms, it faces the holes in the board",
+   "material": "steel",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-battery",
+   "name": "Battery",
+   "detail": "4.5 volts in its holder, keeps the clock going",
+   "material": "steel",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-switch",
+   "name": "Power switch",
+   "detail": "rocker with one pair of contacts",
+   "material": "plastic",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-inlet",
+   "name": "Mains socket",
+   "detail": "three blades for the cord",
+   "material": "brass",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-fuse",
+   "name": "Fuse",
+   "detail": "2.5 A in two clips",
+   "material": "glass",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-headers",
+   "name": "Sockets for the cables",
+   "detail": "deflection coil, picture tube and logic board",
+   "material": "brass",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-sheet",
+   "name": "Insulating sheet",
+   "detail": "white vinyl behind the board, with three foam pads",
+   "material": "polyester",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-ground",
+   "name": "Ground plates",
+   "detail": "where the board screws to the chassis",
+   "material": "steel",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-wires",
+   "name": "Wires on the board",
+   "detail": "twisted pair to the speaker",
+   "material": "copper",
+   "assembly": "analog"
+  },
+  {
+   "id": "analog-solder",
+   "name": "Solder",
+   "detail": "about 440 joints on the back",
+   "material": "solder",
+   "assembly": "analog"
+  },
+  {
+   "id": "wire-anode",
+   "name": "High voltage lead",
+   "detail": "red silicone cable with a soft cap on the tube, 13,000 volts",
+   "material": "copper",
+   "assembly": "analog"
+  },
+  {
+   "id": "wire-logic",
+   "name": "Logic board cable",
+   "detail": "ten wires in a clear sleeve, for power, picture and sound",
+   "material": "copper",
+   "assembly": "analog"
+  },
+  {
+   "id": "wire-logic-sleeve",
+   "name": "Ferrite sleeve on the logic board cable",
+   "detail": "28 mm long",
+   "material": "ferrite",
+   "assembly": "analog"
+  },
+  {
+   "id": "wire-earth",
+   "name": "Earth wire",
+   "detail": "green and yellow, from the mains socket to the chassis",
+   "material": "copper",
+   "assembly": "analog"
+  },
+  {
+   "id": "socket-body",
+   "name": "Tube socket",
+   "detail": "white nylon, with a spark gap inside",
+   "material": "nylon",
+   "assembly": "neck"
+  },
+  {
+   "id": "socket-contacts",
+   "name": "Socket contacts",
+   "detail": "seven",
+   "material": "brass",
+   "assembly": "neck"
+  },
+  {
+   "id": "wire-tube",
+   "name": "Tube cable",
+   "detail": "seven wires from the socket to the power board",
+   "material": "copper",
+   "assembly": "neck"
+  },
+  {
+   "id": "wire-coating",
+   "name": "Tube earth",
+   "detail": "black wire from a tube screw over the glass to the tube cable",
+   "material": "copper",
+   "assembly": "neck"
+  },
+  {
+   "id": "wire-tube-sleeve",
+   "name": "Ferrite sleeve on the tube cable",
+   "detail": "29 mm long, it stops radio noise",
+   "material": "ferrite",
+   "assembly": "neck"
+  },
+  {
+   "id": "tube-face",
+   "name": "Picture tube, front glass",
+   "detail": "24 cm across the corners, about 8.7 mm thick, with a little lead in it",
+   "material": "optical glass",
+   "assembly": "tube"
+  },
+  {
+   "id": "tube-cone",
+   "name": "Picture tube, cone and neck",
+   "detail": "lead glass 4 mm thick, thinning to 1.4 mm",
+   "material": "glass",
+   "assembly": "tube"
+  },
+  {
+   "id": "tube-band",
+   "name": "Tension band",
+   "detail": "steel round the tube's edge, with four ears and a welded joint on top",
+   "material": "steel",
+   "assembly": "tube"
+  },
+  {
+   "id": "tube-screws",
+   "name": "Tube screws",
+   "detail": "four, through the ears into the front bezel",
+   "material": "steel",
+   "assembly": "tube"
+  },
+  {
+   "id": "tube-button",
+   "name": "Anode contact",
+   "detail": "a metal cup sealed into the glass, for 13,000 volts",
+   "material": "steel",
+   "assembly": "tube"
+  },
+  {
+   "id": "tube-gun",
+   "name": "Electron gun",
+   "detail": "five cylinders and discs in a row",
+   "material": "steel",
+   "assembly": "tube"
+  },
+  {
+   "id": "tube-rods",
+   "name": "Glass rods",
+   "detail": "two, holding the parts of the gun in line",
+   "material": "glass",
+   "assembly": "tube"
+  },
+  {
+   "id": "tube-heater",
+   "name": "Heater and cathode",
+   "detail": "a tungsten coil inside a nickel sleeve",
+   "material": "tungsten",
+   "assembly": "tube"
+  },
+  {
+   "id": "tube-getter",
+   "name": "Getter ring",
+   "detail": "on a strap, it cleans up the last of the air",
+   "material": "steel",
+   "assembly": "tube"
+  },
+  {
+   "id": "tube-pins",
+   "name": "Tube pins",
+   "detail": "seven, with their wires through the glass foot",
+   "material": "nickel silver",
+   "assembly": "tube"
+  },
+  {
+   "id": "coil-line",
+   "name": "Deflection coil, line windings",
+   "detail": "two saddles that sweep the beam sideways",
+   "material": "copper",
+   "assembly": "tube"
+  },
+  {
+   "id": "coil-field",
+   "name": "Deflection coil, field windings",
+   "detail": "wound round the ring, they move the beam up and down",
+   "material": "copper",
+   "assembly": "tube"
+  },
+  {
+   "id": "coil-core",
+   "name": "Deflection coil, ferrite ring",
+   "detail": "two halves clamped at the sides",
+   "material": "ferrite",
+   "assembly": "tube"
+  },
+  {
+   "id": "coil-frame",
+   "name": "Deflection coil, plastic frame",
+   "detail": "front ring, liner, rear flanges and slotted collar",
+   "material": "plastic",
+   "assembly": "tube"
+  },
+  {
+   "id": "coil-clamps",
+   "name": "Coil clamps",
+   "detail": "two screws that hold the ring's halves, and the band round the neck",
+   "material": "steel",
+   "assembly": "tube"
+  },
+  {
+   "id": "coil-magnets",
+   "name": "Correction magnets",
+   "detail": "eight on plastic pins, they straighten the picture's edges",
+   "material": "ferrite",
+   "assembly": "tube"
+  },
+  {
+   "id": "coil-centring",
+   "name": "Centring rings",
+   "detail": "two magnetic rings with tabs, they shift the picture",
+   "material": "steel",
+   "assembly": "tube"
+  },
+  {
+   "id": "coil-box",
+   "name": "Coil terminal box",
+   "detail": "where the four coil wires are joined",
+   "material": "plastic",
+   "assembly": "tube"
+  },
+  {
+   "id": "wire-coil",
+   "name": "Coil cable",
+   "detail": "four wires to the power board, with their white plug",
+   "material": "copper",
+   "assembly": "tube"
+  },
+  {
+   "id": "logic-board",
+   "name": "Logic board",
+   "detail": "225 by 222.5 mm, four layers of copper in fibreglass",
+   "material": "FR4 board",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-copper",
+   "name": "Copper",
+   "detail": "two planes with the gap round the ports, tracks and plated holes",
+   "material": "copper",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-cpu",
+   "name": "Processor",
+   "detail": "Motorola 68000 at 7.83 MHz in its 64 pin package",
+   "material": "copper",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-rom",
+   "name": "ROM",
+   "detail": "two chips in sockets, 128 KB with the Toolbox",
+   "material": "copper",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-io",
+   "name": "Port chips",
+   "detail": "NCR 5380 for SCSI, Zilog 8530 for serial, VTI 6522 for keyboard, mouse and timers",
+   "material": "copper",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-iwm",
+   "name": "Disk controller",
+   "detail": "Apple's Integrated Woz Machine",
+   "material": "copper",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-pal",
+   "name": "Programmed logic",
+   "detail": "TSM, TSG, LAG, ASG, CAS and two BMU chips that time memory and screen",
+   "material": "copper",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-ttl",
+   "name": "Small chips",
+   "detail": "16 of the 74 series, line drivers and receivers, sound chip and clock chip",
+   "material": "copper",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-ram",
+   "name": "Memory",
+   "detail": "four modules of 256 KB, eight chips on each",
+   "material": "copper",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-simm",
+   "name": "Memory sockets",
+   "detail": "two double ones that hold the modules at a slant",
+   "material": "plastic",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-clock",
+   "name": "Clock",
+   "detail": "15.6672 MHz oscillator in its can and the 32.768 kHz watch crystal",
+   "material": "steel",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-filters",
+   "name": "Filters",
+   "detail": "four networks that quiet the port lines",
+   "material": "ceramic",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-resistors",
+   "name": "Resistors",
+   "detail": "42 single ones, three packs and two diodes",
+   "material": "ceramic",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-capacitors",
+   "name": "Capacitors",
+   "detail": "41 small ones and six electrolytics",
+   "material": "barium titanate",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-coils",
+   "name": "Chokes",
+   "detail": "two rings that feed the ports, a small coil and a bead",
+   "material": "ferrite",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-regulator",
+   "name": "Regulator",
+   "detail": "7905 that makes minus 5 volts",
+   "material": "copper",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-dports",
+   "name": "D sockets",
+   "detail": "SCSI with 25 contacts, disk drive with 19, mouse with 9",
+   "material": "steel",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-serial",
+   "name": "Serial ports",
+   "detail": "two round sockets with 8 contacts, for printer and modem",
+   "material": "steel",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-sound",
+   "name": "Sound jack",
+   "detail": "3.5 mm, switches the speaker off",
+   "material": "steel",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-keyboard",
+   "name": "Keyboard socket",
+   "detail": "telephone type with four spring wires",
+   "material": "plastic",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-headers",
+   "name": "Headers",
+   "detail": "ten pins for power and picture, twenty for the disk drive",
+   "material": "brass",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-switches",
+   "name": "Reset and interrupt contacts",
+   "detail": "for the programmer's switch at the side",
+   "material": "brass",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-bracket",
+   "name": "Port shield",
+   "detail": "steel strip that screws to the chassis",
+   "material": "steel",
+   "assembly": "logic"
+  },
+  {
+   "id": "logic-solder",
+   "name": "Solder",
+   "detail": "about 1,300 joints and 448 filled through holes",
+   "material": "solder",
+   "assembly": "logic"
+  },
+  {
+   "id": "chassis-bolts",
+   "name": "Drive screws",
+   "detail": "four, from below through the chassis into the drive's carrier",
+   "material": "steel",
+   "assembly": "bolts"
+  },
+  {
+   "id": "drive-carrier",
+   "name": "Drive carrier",
+   "detail": "one folded steel sheet with a pressed cone, two spring fingers, four recessed pads with M3 screws and two flanges, lined with a black plastic sheet on five rivets",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-chassis",
+   "name": "Drive chassis",
+   "detail": "aluminium die casting that holds the spindle, the posts and the guide rod",
+   "material": "aluminium",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-sides",
+   "name": "Side plates",
+   "detail": "two bent steel plates with feet, guide slots and screw holes",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-slide",
+   "name": "Slide plate",
+   "detail": "steel, runs 11 mm to and fro on four posts; its slanted edges lift the disk holder",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-holder",
+   "name": "Disk holder",
+   "detail": "steel cradle on four rollers, lowered onto the disk",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-levers",
+   "name": "Loading levers",
+   "detail": "six steel levers on brass-plated rivets that pull the disk in, open its shutter and hold it",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-springs",
+   "name": "Springs",
+   "detail": "the long loading spring, two lever springs and two that pull the holder down",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-lifter",
+   "name": "Head lifter",
+   "detail": "black plastic frame that raises the upper head when the disk leaves",
+   "material": "plastic",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-carriage",
+   "name": "Head carriage",
+   "detail": "glass-filled plastic frame and upper arm on a copper alloy leaf hinge",
+   "material": "fibreglass",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-heads",
+   "name": "Heads",
+   "detail": "two ferrite read and write heads, one on each side of the disk, with their coils and steel shields",
+   "material": "ferrite",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-stepper",
+   "name": "Stepping motor",
+   "detail": "Sony LA20, moves the heads ten tracks a turn with its 3 mm lead screw",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-bracket",
+   "name": "Stepper bracket",
+   "detail": "aluminium casting with the lead screw's front bearing, and the 3 mm steel guide rod",
+   "material": "aluminium",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-spindle",
+   "name": "Spindle",
+   "detail": "steel hub plate with a magnet sheet, the sprung drive pin and the shaft in two bearings",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-motor",
+   "name": "Disk motor",
+   "detail": "ring magnet above the board, six flat coils under it and two steel plates",
+   "material": "ferrite",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-eject",
+   "name": "Eject motor",
+   "detail": "Omron R2DG-31, standing on its housing beside its small board",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-gears",
+   "name": "Eject gears",
+   "detail": "a brass pinion and four plastic wheels, about 155 to 1, and the steel crank that pushes the slide plate",
+   "material": "nylon",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-housing",
+   "name": "Eject housing",
+   "detail": "black plastic with a steel cover, screwed to the right side plate",
+   "material": "plastic",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-board",
+   "name": "Drive board",
+   "detail": "Sony FC-20, one board under the whole drive",
+   "material": "FR4 board",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-chips",
+   "name": "Drive chips",
+   "detail": "Sony CX23077, CX20185 and CX20174 below, the spindle driver HA13421 above",
+   "material": "plastic",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-small",
+   "name": "Small parts",
+   "detail": "74 resistors and jumpers, 27 ceramic capacitors and 11 transistors and diodes underneath, five electrolytic capacitors and five other parts on top",
+   "material": "ceramic",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-plugs",
+   "name": "Drive sockets",
+   "detail": "the 20-pin header for the ribbon cable and five small sockets",
+   "material": "brass",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-sensors",
+   "name": "Sensors",
+   "detail": "the track zero light barrier and two microswitches that feel the disk and its write protection",
+   "material": "plastic",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-wires",
+   "name": "Drive wires",
+   "detail": "two head flexes, the motor and sensor leads",
+   "material": "copper",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-screws",
+   "name": "Drive screws",
+   "detail": "2.6 mm screws with their washers",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-disk",
+   "name": "Disk case",
+   "detail": "90 by 94 by 3.3 mm, two plastic halves with liners and the write protect slide",
+   "material": "plastic",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-film",
+   "name": "Magnetic disk",
+   "detail": "86 mm across and 0.08 mm thick",
+   "material": "polyester",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-hub",
+   "name": "Disk hub",
+   "detail": "steel, with the square centre hole and the oblong drive hole",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "drive-shutter",
+   "name": "Disk shutter",
+   "detail": "thin folded steel, held open by the drive, with its wire spring",
+   "material": "steel",
+   "assembly": "drive"
+  },
+  {
+   "id": "wire-ribbon",
+   "name": "Drive cable",
+   "detail": "flat ribbon of 20 wires, from the drive down to the logic board",
+   "material": "copper",
+   "assembly": "drive"
+  },
+  {
+   "id": "chassis-floor",
+   "name": "Chassis floor",
+   "detail": "steel sheet 1 mm thick that slopes with the drive, with four openings over the logic board",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "chassis-front",
+   "name": "Chassis front",
+   "detail": "the flange that screws to the bezel, open for the drive",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "chassis-rear",
+   "name": "Chassis rear wall",
+   "detail": "five round openings and a folded top edge",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "chassis-rails",
+   "name": "Chassis rails",
+   "detail": "two side plates with folded ledges, the logic board slides on them",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "chassis-gussets",
+   "name": "Chassis corners",
+   "detail": "five triangular webs with holes",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "chassis-screws",
+   "name": "Chassis screws",
+   "detail": "five to the bezel, one for the earth wire",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "bezel-face",
+   "name": "Front bezel",
+   "detail": "ABS plastic, 2.6 mm thick, with openings for the screen, the disk and the keyboard plug, a recess for the logo, and two moulded symbols",
+   "material": "plastic",
+   "assembly": "bezel"
+  },
+  {
+   "id": "bezel-ribs",
+   "name": "Bezel, inner side",
+   "detail": "four ringed posts for the tube, five for the chassis, two for the housing, ribs and tabs",
+   "material": "plastic",
+   "assembly": "bezel"
+  },
+  {
+   "id": "bezel-logo",
+   "name": "Apple logo",
+   "detail": "an inlay 1.6 mm deep in its own recess, 11 by 13 mm with the leaf, and a pin hole behind it to push it out; the name beside it is only printed",
+   "material": "polycarbonate",
+   "assembly": "bezel"
+  }
+ ],
+ "views": [
+  "front",
+  "side",
+  "rear"
+ ],
+ "kv": 90,
+ "energy": null,
+ "viewBox": [
+  600,
+  720
+ ],
+ "pieces": 29598,
+ "ledger": 99,
+ "size": [
+  279.1,
+  245.8,
+  341.8
+ ]
+}

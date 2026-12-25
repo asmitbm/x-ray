@@ -1,0 +1,164 @@
+:root {
+  --noora-accent: var(--ink);
+  --noora-accent-edge: color-mix(in srgb, var(--ink) 78%, var(--film));
+  --noora-surface-background-primary: var(--film);
+  --noora-surface-background-secondary: color-mix(in srgb, var(--ink) 8%, var(--film));
+  --noora-surface-background-tertiary: var(--raise);
+  --noora-surface-label-primary: var(--ink);
+  --noora-surface-label-secondary: var(--soft);
+  --noora-surface-label-disabled: color-mix(in oklch, var(--dim) 60%, transparent);
+  --noora-surface-border-primary: var(--line-strong);
+  --noora-content-divider-line: var(--line);
+  --noora-focus-ring-color: var(--ink);
+  --noora-focus-ring: 0 0 0 1.5px var(--film), 0 0 0 3px var(--noora-focus-ring-color);
+  --noora-button-primary-label: var(--film);
+  --noora-button-secondary-background: light-dark(#fdfcfa, color-mix(in srgb, var(--ink) 6%, var(--film)));
+  --noora-button-background-primary: linear-gradient(180deg, oklch(100% 0 0 / 0.06), oklch(100% 0 0 / 0)), var(--noora-accent);
+  --noora-button-background-primary-hover: linear-gradient(180deg, light-dark(oklch(100% 0 0 / 0.22), oklch(0% 0 0 / 0.04)), light-dark(oklch(100% 0 0 / 0.06), oklch(0% 0 0 / 0.14))), var(--noora-accent);
+  --noora-button-border-primary: 0 -0.5px 0 0 oklch(100% 0 0 / 0.3), 0 1px 1px 0 light-dark(oklch(32% 0.005 248 / 0.05), oklch(16% 0 0 / 0.2)), 0 0 0 1px var(--noora-accent-edge), 0 1px 3px 0 light-dark(oklch(32% 0.005 248 / 0.16), oklch(0% 0 0 / 0.4));
+  --noora-button-border-primary-active: 0 0 0 1px var(--noora-accent-edge), 0 1px 4px 0 light-dark(oklch(0% 0 0 / 0.3), oklch(0% 0 0 / 0.4)) inset;
+  --noora-button-background-secondary: linear-gradient(180deg, light-dark(oklch(78% 0.005 248 / 0), oklch(100% 0 0 / 0.02)), light-dark(oklch(78% 0.005 248 / 0.08), oklch(100% 0 0 / 0))), var(--noora-button-secondary-background);
+  --noora-button-background-secondary-hover: linear-gradient(180deg, light-dark(oklch(78% 0.005 248 / 0), oklch(100% 0 0 / 0.08)), light-dark(oklch(78% 0.005 248 / 0.16), oklch(100% 0 0 / 0))), var(--noora-button-secondary-background);
+  --noora-button-border-secondary: 0 -0.5px 0 0 oklch(100% 0 0 / 0.16), 0 1px 1px 0 oklch(16.2% 0 0 / 0.1), 0 0 0 1px oklch(34.8% 0 0 / 0.9), 0 2px 3px 0 oklch(0% 0 0 / 0.5);
+  --noora-button-border-secondary-active: 0 0 0 1px oklch(34.8% 0 0 / 0.9), 0 1px 2px 0 oklch(0% 0 0 / 0.4) inset;
+  --noora-border-small-default: 0 1px 1px 0 oklch(16.2% 0 0 / 0.3), 0 0 0 1px oklch(54.9% 0 0 / 0.45), 0 2px 3px 0 oklch(0% 0 0 / 0.3);
+  --noora-button-ghost-outline-border: color-mix(in srgb, var(--ink) 22%, transparent);
+  --noora-border-section: 0 0 0 1px var(--line);
+  --noora-font-body-medium: 14px/20px var(--font-text), system-ui, sans-serif;
+  --noora-font-code-large: 14px/20px var(--font-mono), ui-monospace, monospace;
+  --noora-font-body-small: 12px/16px var(--font-text), system-ui, sans-serif;
+  --noora-ease-hover: cubic-bezier(0.4, 0, 0.2, 1);
+  --noora-ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+:root:is([data-film="negative"], [data-film="riso"]) {
+  --noora-border-small-default: 0 1px 1px 0 oklch(16.2% 0 0 / 0.05), 0 0 0 1px oklch(32% 0.005 247.968 / 0.08), 0 1px 1px 0 oklch(32% 0.005 247.968 / 0.1);
+  --noora-button-border-secondary: 0 -0.5px 0 0 oklch(100% 0 0 / 0.15), 0 1px 1px 0 oklch(32% 0.005 247.968 / 0.05), 0 0 0 1px oklch(32% 0.005 247.968 / 0.08), 0 2px 3px 0 oklch(32% 0.005 247.968 / 0.06);
+  --noora-button-border-secondary-active: 0 0 0 1px oklch(32% 0.005 247.968 / 0.08), 0 1px 2px 0 oklch(0% 0 0 / 0.05) inset;
+}
+
+.noora-button, .noora-ghost-button {
+  display: inline-flex; justify-content: center; align-items: center; flex: none; box-sizing: border-box;
+  position: relative; isolation: isolate; cursor: pointer; border: 0; border-radius: 6px; padding: 0; text-decoration: none; white-space: nowrap;
+  & svg { width: 16px; height: 16px; pointer-events: none; }
+  & > [data-part="label"] { padding: 0 4px; }
+  &::after { content: ""; position: absolute; inset: -4px; z-index: -1; }
+  &:not(:disabled):active { transform: scale(0.97); }
+  &:disabled { cursor: not-allowed; color: var(--noora-surface-label-disabled); }
+  &[data-size="small"] { padding: 4px; font: 500 var(--noora-font-body-small); }
+  &[data-size="medium"] { padding: 4px; font: 500 var(--noora-font-body-medium); }
+  &[data-size="large"] { padding: 6px 8px; font: 500 var(--noora-font-body-medium); }
+  &[data-plain] { padding-inline: 12px; }
+  &[data-size="medium"][data-icon-only] { padding: 6px; }
+  &[data-size="large"][data-icon-only] { padding: 8px; }
+}
+.noora-button {
+  transition: transform 150ms var(--noora-ease-out-cubic), box-shadow 150ms var(--noora-ease-hover);
+  &::before { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 150ms var(--noora-ease-hover); pointer-events: none; border-radius: inherit; background: var(--noora-button-hover-background); content: ""; }
+  &:not(:disabled):active::before { opacity: 0; transition: none; }
+  &[data-variant="primary"] { --noora-button-hover-background: var(--noora-button-background-primary-hover); box-shadow: var(--noora-button-border-primary); background: var(--noora-button-background-primary); color: var(--noora-button-primary-label); }
+  &[data-variant="primary"]:active { box-shadow: var(--noora-button-border-primary-active); }
+  &[data-variant="secondary"] { --noora-button-hover-background: var(--noora-button-background-secondary-hover); box-shadow: var(--noora-button-border-secondary); background: var(--noora-button-background-secondary); color: var(--noora-surface-label-primary); }
+  &[data-variant="secondary"]:is(:active, [aria-pressed="true"]) { box-shadow: var(--noora-button-border-secondary-active); }
+  &[data-variant]:focus-visible { outline: none; box-shadow: var(--noora-focus-ring), var(--noora-button-border-secondary); }
+}
+.noora-ghost-button {
+  background: none; color: var(--noora-surface-label-secondary);
+  transition: transform 150ms var(--noora-ease-out-cubic), background-color 150ms var(--noora-ease-hover), color 150ms var(--noora-ease-hover);
+  &:not(:disabled):active { background: var(--noora-surface-background-secondary); color: var(--noora-surface-label-primary); }
+  &[data-variant="outline"] { box-shadow: 0 0 0 1px var(--noora-button-ghost-outline-border); color: var(--noora-surface-label-primary); }
+  &[data-variant="outline"][aria-pressed="true"] { background: var(--noora-surface-background-secondary); }
+  &[data-variant="outline"]:focus-visible { outline: none; box-shadow: var(--noora-focus-ring); }
+}
+
+.noora-terminal {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 4px; border-radius: 12px;
+  box-shadow: var(--noora-border-small-default); background: var(--noora-surface-background-primary);
+  & > [data-part="header"] { display: flex; align-items: center; padding: 4px 4px 4px 8px; }
+  & [data-part="title"] { flex: 1; min-width: 0; color: var(--noora-surface-label-primary); font: 500 var(--noora-font-body-medium); }
+  & > [data-part="body"] {
+    position: relative; margin: 0; padding: 16px 12px; border-radius: 8px;
+    box-shadow: var(--noora-border-section); background: var(--noora-surface-background-tertiary);
+    white-space: pre-wrap; overflow-wrap: anywhere; direction: ltr;
+  }
+  & > [data-part="body"]::after {
+    position: absolute; inset: 0; padding: 1px; border-radius: inherit; opacity: 0; pointer-events: none; content: "";
+    background: linear-gradient(90deg, transparent 35%, var(--noora-accent) 50%, transparent 65%) 100% 0 / 300% 100% no-repeat;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  & > [data-part="body"]:focus-visible { outline: none; box-shadow: var(--noora-focus-ring); }
+  & [data-part="label"] { color: var(--noora-surface-label-primary); font: 400 var(--noora-font-code-large); }
+  & [data-part="note"] { color: var(--noora-surface-label-secondary); }
+}
+@keyframes noora-terminal-copied { from { background-position: 100% 0; opacity: 1; } to { background-position: 0 0; opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .noora-terminal[data-copied] > [data-part="body"]::after { animation: noora-terminal-copied 1s var(--noora-ease-out-cubic); }
+}
+
+.noora-button-group {
+  display: flex; position: relative; align-items: center; gap: 2px; isolation: isolate; border-radius: 6px; background-color: var(--noora-surface-background-secondary); padding: 2px;
+  & > [data-part="indicator"] { display: none; position: absolute; top: 0; left: 0; z-index: -1; box-shadow: var(--noora-border-small-default); border-radius: 4px; background: var(--noora-surface-background-primary); pointer-events: none; }
+  &[data-placed] > [data-part="indicator"] { display: block; }
+}
+.noora-button-group-item {
+  display: flex; align-items: center; justify-content: center; cursor: pointer; border: 0; border-radius: 4px; background: none; color: var(--noora-surface-label-secondary); font: 500 var(--noora-font-body-medium); user-select: none; -webkit-user-select: none; white-space: nowrap; transition: color 200ms ease-out;
+  & > [data-part="label"] { padding: 0 4px; }
+  &:active, &[aria-pressed="true"] { box-shadow: var(--noora-border-small-default); background: var(--noora-surface-background-primary); color: var(--noora-surface-label-primary); }
+  .noora-button-group[data-placed] &:is(:active, [aria-pressed="true"]) { box-shadow: none; background: none; }
+  .noora-button-group[data-placed] &:focus-visible, &:focus-visible { outline: none; box-shadow: var(--noora-focus-ring); }
+  .noora-button-group[data-size="medium"] & { padding: 2px 4px; }
+  .noora-button-group[data-size="large"] & { padding: 4px 8px; }
+  .noora-button-group[data-size="medium"] &[data-icon-only] { padding: 4px; }
+  .noora-button-group[data-size="large"] &[data-icon-only] { padding: 6px; }
+}
+
+.noora-slider {
+  --fill: 0; display: flex; align-items: center; gap: 8px; min-height: 32px; font: 500 var(--noora-font-body-medium); color: var(--noora-surface-label-secondary);
+  & > [data-part="value"] { min-width: 6ch; text-align: right; white-space: nowrap; color: var(--noora-surface-label-primary); font-variant-numeric: tabular-nums; }
+  & > input {
+    flex: 1; min-width: 80px; height: 32px; margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; touch-action: pan-y;
+    --track: linear-gradient(90deg, var(--noora-accent) calc(9px + var(--fill) * (100% - 18px)), var(--noora-surface-background-secondary) 0);
+    &::-webkit-slider-runnable-track { height: 6px; border-radius: 8px; background: var(--track); box-shadow: 0 0 0 1px light-dark(oklch(32% 0.005 248 / 0.08), oklch(100% 0 0 / 0.07)), 0 1px 2px 0 light-dark(oklch(0% 0 0 / 0.05), oklch(0% 0 0 / 0.4)) inset; }
+    &::-moz-range-track { height: 6px; border-radius: 8px; background: var(--track); box-shadow: 0 0 0 1px light-dark(oklch(32% 0.005 248 / 0.08), oklch(100% 0 0 / 0.07)); }
+    &::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border: 0; border-radius: 6px; background: linear-gradient(180deg, oklch(100% 0 0), oklch(93% 0.003 248)); box-shadow: 0 0 0 1px oklch(32% 0.005 248 / 0.28), 0 1px 3px 0 oklch(0% 0 0 / 0.35); transition: transform 150ms var(--noora-ease-out-cubic); }
+    &::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 6px; background: linear-gradient(180deg, oklch(100% 0 0), oklch(93% 0.003 248)); box-shadow: 0 0 0 1px oklch(32% 0.005 248 / 0.28), 0 1px 3px 0 oklch(0% 0 0 / 0.35); }
+    &:active::-webkit-slider-thumb { transform: scale(0.94); }
+    &:focus-visible { outline: none; }
+    &:focus-visible::-webkit-slider-thumb { box-shadow: var(--noora-focus-ring); }
+    &:focus-visible::-moz-range-thumb { box-shadow: var(--noora-focus-ring); }
+  }
+}
+
+.noora-tab-menu-vertical { display: flex; align-items: center; border-radius: 6px; padding: 6px 8px; font: 400 var(--noora-font-body-medium); color: var(--noora-surface-label-secondary); text-decoration: none; white-space: nowrap; }
+.noora-tab-menu-vertical[data-selected] { background: var(--noora-surface-background-secondary); color: var(--noora-surface-label-primary); }
+
+.noora-table {
+  overflow-x: auto;
+  & table { width: 100%; border-collapse: separate; border-spacing: 0; font: 400 var(--noora-font-body-medium); font-variant-numeric: tabular-nums; }
+  & th, & td { padding: 14px 24px 14px 0; text-align: start; vertical-align: baseline; color: var(--noora-surface-label-secondary); }
+  & :is(th, td):first-child { padding-inline-start: var(--cell); }
+  & :is(th, td):last-child { padding-inline-end: var(--cell); }
+  & thead th { padding-block: 10px; font-weight: 400; white-space: nowrap; color: var(--dim); }
+  & tbody th { font-weight: 500; white-space: nowrap; color: var(--noora-surface-label-primary); }
+  & tbody :is(th, td) { border-top: 1px solid var(--noora-content-divider-line); }
+}
+
+.noora-icon-swap { display: inline-grid; place-items: center; }
+.noora-icon-swap > span { grid-area: 1 / 1; display: inline-flex; transition: opacity 150ms ease-out; }
+.noora-icon-swap > [data-part="icon-to"], .noora-icon-swap[data-active] > [data-part="icon-from"] { opacity: 0; }
+.noora-icon-swap[data-active] > [data-part="icon-to"] { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .noora-button:not(:disabled, :active):hover::before { opacity: 1; }
+  .noora-ghost-button:not(:disabled):hover { background: var(--noora-surface-background-secondary); color: var(--noora-surface-label-primary); }
+  .noora-button-group-item:hover { color: var(--noora-surface-label-primary); }
+  .noora-tab-menu-vertical:hover { background: var(--noora-surface-background-secondary); color: var(--noora-surface-label-primary); }
+}
+@media (pointer: coarse) {
+  .noora-button[data-size="large"], .noora-slider, .noora-slider > input { min-height: 44px; }
+  .noora-button-group[data-size="large"] .noora-button-group-item, .noora-ghost-button[data-size="large"] { min-height: 44px; }
+  .noora-ghost-button::after { inset: -8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noora-button, .noora-ghost-button, .noora-button::before, .noora-button-group-item { transition: none; }
+  .noora-button:active, .noora-ghost-button:active { transform: none !important; }
+}

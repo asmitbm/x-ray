@@ -1,0 +1,14 @@
+export const SOURCES = [
+  { label: "iFixit, Mac mini (2024) teardown with an X-ray picture and a CT scan", url: "https://www.ifixit.com/News/104302/all-hail-the-return-of-upgradeable-storage-mac-mini-2024-teardown" },
+  { label: "Lumafield, CT scan of the Mac mini with the M4", url: "https://voyager.lumafield.com/project/e05cd399-b030-4e52-ba67-62b04a365d05" },
+  { label: "iFixit, the storage cards of the Mac mini", url: "https://www.ifixit.com/News/105220/could-you-hack-a-new-mac-mini-ssd" },
+  { label: "Lumafield, CT scan of the 256 GB storage card", url: "https://voyager.lumafield.com/project/ea378408-befa-4202-aa1a-3ee0aaa4be96" },
+  { label: "Apple, Mac mini (2024) Repair Manual", url: "https://support.apple.com/en-us/121508" },
+  { label: "Apple, Mac mini (2024) technical specifications", url: "https://support.apple.com/en-us/121555" },
+  { label: "Apple Newsroom, pictures and cooling film of the Mac mini", url: "https://www.apple.com/newsroom/2024/10/apples-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/" },
+  { label: "iFixit, chips on the logic board", url: "https://www.ifixit.com/Guide/Mac+mini+2024+Chip+ID/178986" },
+  { label: "ChargerLAB, teardown of the power supply", url: "https://www.chargerlab.com/teardown-of-apple-m4-mac-mini-a3238/" },
+];
+export const INVENTORY = { of: "Apple's exploded view (Mac mini (2024) Repair Manual, article 121008)", parts: ["Bottom cover", "Power button", "Antenna plate", "Wi-Fi antennas", "Battery cover", "Audio board", "Front USB-C ports", "Antenna connector board flex cable", "Fan", "Speaker", "SSD", "Logic board", "Power supply", "Housing"], extras: ["antenna-connector-board", "heat-sink", "rear-ports", "cover-clips", "rear-port-fronts", "front-port-fronts", "audio-front", "ssd-edge", "power-inlet", "screw-posts"] };
+export const CAPTION = "A Mac mini from 2024 with the M4 chip, 256 GB of storage and Gigabit Ethernet, seen from above with the front at the bottom. Its shapes and places were measured in a CT scan that Lumafield made for iFixit, most of them to within 0.3 mm. The outside was checked against Apple's own pictures. The names, the screws and the order in which the parts come out are from Apple's repair manual. The storage card was measured in a second, finer scan. How dense each material looks was set against a real X-ray of the same machine. Some things did not show clearly in the scan and are estimated: the thickness of the thinnest sheets, the insides of the chips, the cone of the speaker, and the layers and turns in some of the coils and capacitors.";
+export const LABEL = "An X-ray of a 2024 Mac mini, seen from above with the front at the bottom. The two transformers of the power supply show as solid blocks, a copper heat pipe curves round the fins under them, the fan and its motor sit below the logic board, and the ports line both ends.";

@@ -1,0 +1,923 @@
+{
+ "sources": {
+  "scan": "Smithsonian 3D, Neil Armstrong's space suit, © Smithsonian Institution, used for measurement only"
+ },
+ "disagreements": [
+  "The Smithsonian lists the visor assembly at 35.6 x 30.5 x 36.8 cm. Its width agrees with the photographs to 1.4 mm. The other two depend on how the collar and visor stood when it was measured, and the figure does not use them.",
+  "The museum's 22.9 x 22.9 x 25.4 cm for his bubble is far smaller than Collins's identical helmet and is not used.",
+  "The Smithsonian's 3D scan is 4.6 percent small on the neck ring, whose size is known, so every number taken from it is enlarged by that much.",
+  "On the scanned suit the visor assembly sits about 30 mm too high and tips forward by 11 to 14 degrees, more than it can once latched round the helmet's ring. Photographs of its hinge together with its neck rim give 0 to 4 degrees; the figure uses 3.5.",
+  "On the museum's stand the front arms are pushed up by about 17 mm. The figure keeps the neck rim flat, as it is when latched.",
+  "The sun visor stands 3.6 mm nearer his right side in the turntable views. The figure centres it between its hinges.",
+  "Collins's record gives a 24.8 cm neck opening. The photographs of Armstrong's and Young's rings give 24.1 at the narrowest lip.",
+  "The headset radiographs show two other flown headsets of assembly 16536G, not Armstrong's. The left and right cups were traced one by one, and the left one checks the right one's parts.",
+  "The neck ring's inside comes from Shepard's suit, and its parts are turned by the angle seen on Armstrong's own ring.",
+  "The museum gives John Young's helmet as 26.7 cm square, which fits none of its photographs beside the 27.6 cm ring; the figure uses the photographs.",
+  "The close-ups of the hinge show his right side. The underside photograph shows a shorter bracket on his left, where the feed port needs the room, so the left one stops 36 mm sooner.",
+  "Armstrong's vent pad is not cut like John Young's. The edge of Young's lies up to 20 mm further forward over the head, and it is covered in foil with riveted clips. The figure takes the bubble from Young's helmet and the pad, duct and tabs from Armstrong's own.",
+  "The marks for locking the helmet sit 7.6 degrees apart on the two helmets, measured from the bubble. The figure follows Armstrong's."
+ ],
+ "entries": [
+  {
+   "key": "bubble depth",
+   "value": 325.4,
+   "unit": "mm",
+   "tol": 1.6,
+   "source": "six turntable views of John Young's bubble, NASM D5D61C2A23232, solved together from 25 marks they share",
+   "check": {
+    "part": "bubble",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "bubble width",
+   "value": 257.6,
+   "unit": "mm",
+   "tol": 1.6,
+   "source": "six turntable views of John Young's bubble, NASM D5D61C2A23232, solved together from 25 marks they share",
+   "check": {
+    "part": "bubble",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "bubble, crown above the skirt's lower edge",
+   "value": 286,
+   "unit": "mm",
+   "tol": 1.5,
+   "source": "Smithsonian record of Michael Collins's identical helmet, A19730042001: 28.6 cm",
+   "check": {
+    "distance": [
+     "skirt.low",
+     "bubble.top"
+    ]
+   }
+  },
+  {
+   "key": "bubble front ahead of the neck axis",
+   "value": -153.6,
+   "unit": "mm",
+   "tol": 1.2,
+   "source": "six turntable views of John Young's bubble, NASM D5D61C2A23232, solved together from 25 marks they share",
+   "check": {
+    "mark": "bubble.front",
+    "what": "centre",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "bubble back behind the neck axis",
+   "value": 171,
+   "unit": "mm",
+   "tol": 1.2,
+   "source": "six turntable views of John Young's bubble, NASM D5D61C2A23232, solved together from 25 marks they share",
+   "check": {
+    "part": "bubble",
+    "what": "max",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "bubble wall",
+   "value": 2.0,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "NASA optical report, 1969: 1.78 on average over the eyes; owners measured 2.15 to 2.65 at the port"
+  },
+  {
+   "key": "bubble with its ring, weight",
+   "value": 830,
+   "unit": "g",
+   "tol": 125,
+   "source": "collectSPACE neck ring thread; checked by the mass gate"
+  },
+  {
+   "key": "helmet ring, flange across",
+   "value": 276.5,
+   "unit": "mm",
+   "tol": 1,
+   "source": "Smithsonian SI-2006-11303, his helmet; 276 in the record of Collins's",
+   "check": {
+    "part": "helmet-ring",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "helmet ring, skirt lip across",
+   "value": 262.2,
+   "unit": "mm",
+   "tol": 0.8,
+   "source": "six turntable views of John Young's bubble, NASM D5D61C2A23232, solved together, and SI-2006-11303",
+   "check": {
+    "distance": [
+     "skirt.a",
+     "skirt.b"
+    ]
+   }
+  },
+  {
+   "key": "helmet ring, clear opening",
+   "value": 241,
+   "unit": "mm",
+   "tol": 1,
+   "source": "photograph of the underside of his helmet, Apollo Lunar Surface Journal",
+   "check": {
+    "distance": [
+     "open.a",
+     "open.b"
+    ]
+   }
+  },
+  {
+   "key": "vent slot, end to end",
+   "value": 54.7,
+   "unit": "mm",
+   "tol": 1.5,
+   "source": "photograph of the underside of his helmet, Apollo Lunar Surface Journal",
+   "check": {
+    "distance": [
+     "slot.a",
+     "slot.b"
+    ]
+   }
+  },
+  {
+   "key": "suit ring, across",
+   "value": 292.9,
+   "unit": "mm",
+   "tol": 1.2,
+   "source": "Smithsonian 3D scan of his suit, scaled by the 276.5 mm flange; Smithsonian radiograph of Alan Shepard's suit (WEB11568), solved as a camera",
+   "check": {
+    "part": "locking-ring",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "suit ring, bore",
+   "value": 262.6,
+   "unit": "mm",
+   "tol": 1,
+   "source": "Smithsonian radiograph of Alan Shepard's suit (WEB11568), solved as a camera; must pass the 262.2 mm skirt",
+   "check": {
+    "distance": [
+     "bore.a",
+     "bore.b"
+    ]
+   },
+   "parts": [
+    "suit-ring"
+   ]
+  },
+  {
+   "key": "suit ring, height",
+   "value": 27.9,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "owner's measurement, collectSPACE neck ring thread",
+   "check": {
+    "distance": [
+     "ring.top",
+     "ring.low"
+    ]
+   }
+  },
+  {
+   "key": "locking pins",
+   "value": 8,
+   "unit": "",
+   "tol": 0,
+   "source": "Smithsonian radiograph of Alan Shepard's suit (WEB11568), solved as a camera; NASA CSD-A-789"
+  },
+  {
+   "key": "front locking pin",
+   "value": [
+    -9,
+    -128.6,
+    -6.4
+   ],
+   "unit": "mm",
+   "tol": 1.5,
+   "source": "Smithsonian radiograph of Alan Shepard's suit (WEB11568), solved as a camera, turned to the lock's place on his own ring",
+   "check": {
+    "mark": "pin.front"
+   },
+   "parts": [
+    "locking-pins"
+   ]
+  },
+  {
+   "key": "return spring, end to end across",
+   "value": 80,
+   "unit": "mm",
+   "tol": 2,
+   "source": "Smithsonian radiograph of Alan Shepard's suit (WEB11568), solved as a camera: 46 turns from 188 to 218 degrees",
+   "check": {
+    "part": "return-spring",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "lock block, reach ahead of the neck axis",
+   "value": -165.2,
+   "unit": "mm",
+   "tol": 1.5,
+   "source": "Smithsonian radiograph of Alan Shepard's suit (WEB11568), solved as a camera; his ring, Apollo Lunar Surface Journal",
+   "check": {
+    "part": "lock-block",
+    "what": "min",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "clamp screw, reach to his left",
+   "value": 149.9,
+   "unit": "mm",
+   "tol": 2,
+   "source": "Smithsonian radiograph of Alan Shepard's suit (WEB11568), solved as a camera",
+   "check": {
+    "part": "clamp",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "vent connector, wing to wing",
+   "value": 140.8,
+   "unit": "mm",
+   "tol": 2,
+   "source": "Smithsonian radiograph of Alan Shepard's suit (WEB11568), solved as a camera",
+   "check": {
+    "part": "vent-connector",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "vent-gasket"
+   ]
+  },
+  {
+   "key": "feed port cover, middle of its face",
+   "value": [
+    142.7,
+    -16.3,
+    51.5
+   ],
+   "unit": "mm",
+   "tol": 2,
+   "source": "photographs of his own helmet, SI-2006-11303 and four from the Apollo Lunar Surface Journal, solved together; John Young's port, solved in four views, lies within 3 mm of it",
+   "check": {
+    "mark": "port.face"
+   }
+  },
+  {
+   "key": "feed port cover, across",
+   "value": 46.4,
+   "unit": "mm",
+   "tol": 0.8,
+   "source": "John Young's port cover, the same type, fitted as a tilted circle in four turntable views",
+   "check": {
+    "distance": [
+     "cap.a",
+     "cap.b"
+    ]
+   },
+   "parts": [
+    "port-cap"
+   ]
+  },
+  {
+   "key": "feed port cover, height off the bubble",
+   "value": 15.5,
+   "unit": "mm",
+   "tol": 0.8,
+   "source": "John Young's port, the same type, solved in four turntable views; the blue ring seen under it is its own reflection",
+   "check": {
+    "distance": [
+     "port.face",
+     "port.wall"
+    ]
+   }
+  },
+  {
+   "key": "feed port, screw ring across",
+   "value": 31.6,
+   "unit": "mm",
+   "tol": 1,
+   "source": "photograph of his port with the cover off, Apollo Lunar Surface Journal",
+   "check": {
+    "part": "feed-plate",
+    "what": "size",
+    "axis": "z"
+   },
+   "parts": [
+    "feed-port",
+    "feed-screws",
+    "feed-dome",
+    "cap-pins"
+   ]
+  },
+  {
+   "key": "feed port, screws and pins",
+   "value": 9,
+   "unit": "",
+   "tol": 0,
+   "source": "photograph of his port with the cover off: six screws and three pins"
+  },
+  {
+   "key": "valsalva slide, left of centre",
+   "value": 71.7,
+   "unit": "mm",
+   "tol": 2,
+   "source": "Apollo Lunar Surface Journal photographs of the device on his ring: 38.8 degrees; NASA CSD-A-789 gives 37",
+   "check": {
+    "mark": "valsalva.slide",
+    "what": "centre",
+    "axis": "x"
+   },
+   "parts": [
+    "valsalva",
+    "valsalva-screws",
+    "nose-block",
+    "valsalva-release"
+   ]
+  },
+  {
+   "key": "vent tab at the crown",
+   "value": [
+    0,
+    97,
+    243.5
+   ],
+   "unit": "mm",
+   "tol": 4,
+   "source": "photographs of his own helmet, SI-2006-11303 and four from the Apollo Lunar Surface Journal, solved together",
+   "check": {
+    "mark": "tab.crown"
+   }
+  },
+  {
+   "key": "vent tabs, widest pair",
+   "value": [
+    95.4,
+    117.7,
+    153.4
+   ],
+   "unit": "mm",
+   "tol": 4,
+   "source": "photographs of his own helmet, SI-2006-11303 and four from the Apollo Lunar Surface Journal, solved together; left and right averaged",
+   "check": {
+    "mark": "tab.wide"
+   },
+   "parts": [
+    "vent-tabs"
+   ]
+  },
+  {
+   "key": "vent tabs",
+   "value": 13,
+   "unit": "",
+   "tol": 0,
+   "source": "photograph of the back of his helmet, Apollo Lunar Surface Journal"
+  },
+  {
+   "key": "pad edge at brow height",
+   "value": 118.4,
+   "unit": "mm",
+   "tol": 4,
+   "source": "photographs of his own helmet, SI-2006-11303 and four from the Apollo Lunar Surface Journal, solved together",
+   "check": {
+    "mark": "pad.edge",
+    "what": "centre",
+    "axis": "y"
+   },
+   "parts": [
+    "pad-cloth",
+    "vent-duct",
+    "pad-thread"
+   ]
+  },
+  {
+   "key": "pad face, behind the edge of its stitched panel",
+   "value": 139,
+   "unit": "mm",
+   "tol": 6,
+   "source": "photographs of his own helmet, SI-2006-11303 and four from the Apollo Lunar Surface Journal, solved together; two ways of solving the stitching differ by 8 mm",
+   "check": {
+    "mark": "pad.panel",
+    "what": "centre",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "vent duct, crest above the head",
+   "value": 230.4,
+   "unit": "mm",
+   "tol": 3,
+   "source": "photographs of his own helmet, SI-2006-11303 and four from the Apollo Lunar Surface Journal, solved together",
+   "check": {
+    "mark": "duct.crest",
+    "what": "centre",
+    "axis": "z"
+   },
+   "parts": [
+    "duct-glue"
+   ]
+  },
+  {
+   "key": "crown of the cap",
+   "value": 231,
+   "unit": "mm",
+   "tol": 5,
+   "source": "NASA photographs of him walking out in his helmet, 3 and 16 July 1969, solved with the bubble as the ruler",
+   "check": {
+    "part": "cap-centre",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "right ear port",
+   "value": [
+    -88,
+    20,
+    97
+   ],
+   "unit": "mm",
+   "tol": 7,
+   "source": "NASA photographs of him walking out in his helmet, 3 and 16 July 1969, solved with the bubble as the ruler; the two pictures agree to 7 mm",
+   "check": {
+    "mark": "ear.right"
+   }
+  },
+  {
+   "key": "boom root, middle of its Velcro patch",
+   "value": [
+    -88,
+    -44.5,
+    82
+   ],
+   "unit": "mm",
+   "tol": 7,
+   "source": "NASA photographs of him walking out in his helmet, 3 and 16 July 1969, solved with the bubble as the ruler; the two pictures agree to 3 mm across and 12 mm apart in height",
+   "check": {
+    "mark": "root.right"
+   }
+  },
+  {
+   "key": "across both ear cups",
+   "value": 202,
+   "unit": "mm",
+   "tol": 4,
+   "source": "his cap, NASM A19791774000; NASA photographs of him walking out in his helmet, 3 and 16 July 1969, solved with the bubble as the ruler",
+   "check": {
+    "part": "earcups",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "ear cup, height as worn",
+   "value": 129.2,
+   "unit": "mm",
+   "tol": 2.5,
+   "source": "space1.com radiographs of two flown headsets, 16536G, at 3.55 pixels per mm: 120 by 83 mm, tilted 12 degrees as worn",
+   "check": {
+    "part": "earcups",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "earphone cans, first to last",
+   "value": 25.77,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "space1.com radiographs of two flown headsets, 16536G, at 3.55 pixels per mm",
+   "check": {
+    "distance": [
+     "can.a",
+     "can.b"
+    ]
+   },
+   "parts": [
+    "earphones",
+    "amplifiers",
+    "splice-block",
+    "resistors",
+    "boom-roots",
+    "strain-relief",
+    "carrier-wiring"
+   ]
+  },
+  {
+   "key": "microphones, middle to middle",
+   "value": 14,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "space1.com radiographs of two flown headsets, 16536G, at 3.55 pixels per mm",
+   "check": {
+    "distance": [
+     "mic.a",
+     "mic.b"
+    ]
+   },
+   "parts": [
+    "microphones"
+   ]
+  },
+  {
+   "key": "earphones in a cup",
+   "value": 6,
+   "unit": "",
+   "tol": 0,
+   "source": "space1.com radiographs of two flown headsets, 16536G, at 3.55 pixels per mm; David Clark report 16536G, 1970"
+  },
+  {
+   "key": "microphones in a cup",
+   "value": 2,
+   "unit": "",
+   "tol": 0,
+   "source": "space1.com radiographs of two flown headsets, 16536G, at 3.55 pixels per mm; David Clark report 16536G, 1970"
+  },
+  {
+   "key": "wires down the pigtail",
+   "value": 14,
+   "unit": "",
+   "tol": 0,
+   "source": "radiograph of the pigtail in the same set; twisted once in about 30 mm"
+  },
+  {
+   "key": "contacts in the connector",
+   "value": 21,
+   "unit": "",
+   "tol": 0,
+   "source": "NASA TN D-8093"
+  },
+  {
+   "key": "connector, across",
+   "value": 41,
+   "unit": "mm",
+   "tol": 3,
+   "source": "his cap, NASM A19791774000",
+   "check": {
+    "part": "connector",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "visor assembly, width",
+   "value": 356,
+   "unit": "mm",
+   "tol": 2,
+   "source": "Smithsonian record of his visor assembly, A19730040001: 35.6 cm; the five views give 354.6",
+   "check": {
+    "part": "cover",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "cover, back behind the neck axis",
+   "value": 224,
+   "unit": "mm",
+   "tol": 2,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable",
+   "check": {
+    "part": "cover",
+    "what": "max",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "cover, top above the ring",
+   "value": 299.4,
+   "unit": "mm",
+   "tol": 2.5,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable; its height on the ring from the hinge close-ups",
+   "check": {
+    "part": "cover",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "cover, front edge at the top",
+   "value": [
+    0,
+    2.7,
+    299
+   ],
+   "unit": "mm",
+   "tol": 2,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable",
+   "check": {
+    "mark": "hood.edge"
+   }
+  },
+  {
+   "key": "collar, lowest point at the back",
+   "value": -106,
+   "unit": "mm",
+   "tol": 6,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable",
+   "check": {
+    "part": "collar",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "sun visor, nose ahead of the neck axis",
+   "value": -172.1,
+   "unit": "mm",
+   "tol": 2,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable; the scan gives the same radius, 205",
+   "check": {
+    "mark": "visor.nose",
+    "what": "centre",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "sun visor, widest",
+   "value": 299,
+   "unit": "mm",
+   "tol": 4,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable",
+   "check": {
+    "part": "sun-visor",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "sun visor, lower edge at the front",
+   "value": 41.5,
+   "unit": "mm",
+   "tol": 2,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable; four views agree to 2 mm",
+   "check": {
+    "mark": "visor.low",
+    "what": "centre",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "front tab, his right corner",
+   "value": [
+    -103.4,
+    -162.7,
+    38.1
+   ],
+   "unit": "mm",
+   "tol": 3,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable, from two views, 1.4 mm apart",
+   "check": {
+    "mark": "tab.right"
+   },
+   "parts": [
+    "sun-visor-lip"
+   ]
+  },
+  {
+   "key": "front tab, his left corner",
+   "value": [
+    81.6,
+    -164.9,
+    31.9
+   ],
+   "unit": "mm",
+   "tol": 3,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable, from two views, 2.6 mm apart",
+   "check": {
+    "mark": "tab.left"
+   }
+  },
+  {
+   "key": "second lip, across its shelf",
+   "value": 276,
+   "unit": "mm",
+   "tol": 4,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable",
+   "check": {
+    "part": "stiffener",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "shade tabs, tip to tip",
+   "value": 324.2,
+   "unit": "mm",
+   "tol": 4,
+   "source": "five turntable views of his visor assembly, NASM F55A495296E92, solved as one turntable",
+   "check": {
+    "part": "shade-tabs",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "side-shades"
+   ]
+  },
+  {
+   "key": "hinge middle",
+   "value": [
+    167.5,
+    28,
+    91
+   ],
+   "unit": "mm",
+   "tol": 3,
+   "source": "Apollo Lunar Surface Journal, hinge and visor hinge close-ups of his visor assembly, solved together with its neck rim; washers in the front turntable view at 150 and 153 mm",
+   "check": {
+    "mark": "hinge"
+   }
+  },
+  {
+   "key": "hinge discs, across",
+   "value": 45,
+   "unit": "mm",
+   "tol": 1,
+   "source": "Apollo Lunar Surface Journal, hinge and visor hinge close-ups of his visor assembly, solved together with its neck rim; the scan",
+   "check": {
+    "part": "hub-flange",
+    "what": "size",
+    "axis": "z"
+   },
+   "parts": [
+    "hub-sleeve",
+    "friction-washers",
+    "slip-washers",
+    "visor-ears"
+   ]
+  },
+  {
+   "key": "hinge plate, height",
+   "value": 86.9,
+   "unit": "mm",
+   "tol": 1.5,
+   "source": "Apollo Lunar Surface Journal, hinge and visor hinge close-ups of his visor assembly, solved together with its neck rim; the two close-ups agree to 1 mm",
+   "check": {
+    "part": "hinge-brackets",
+    "what": "size",
+    "axis": "z"
+   },
+   "parts": [
+    "bracket-pads",
+    "bracket-screws"
+   ]
+  },
+  {
+   "key": "hinge plate, depth",
+   "value": 73.1,
+   "unit": "mm",
+   "tol": 1.5,
+   "source": "Apollo Lunar Surface Journal, hinge and visor hinge close-ups of his visor assembly, solved together with its neck rim",
+   "check": {
+    "part": "hinge-brackets",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "washers in a hinge",
+   "value": 10,
+   "unit": "",
+   "tol": 0,
+   "source": "Apollo Lunar Surface Journal, hinge and visor hinge close-ups of his visor assembly, solved together with its neck rim: five white, five cork"
+  },
+  {
+   "key": "angle bracket, front edge on his right",
+   "value": -19.6,
+   "unit": "mm",
+   "tol": 2,
+   "source": "Apollo Lunar Surface Journal, hinge and visor hinge close-ups of his visor assembly, solved together with its neck rim",
+   "check": {
+    "part": "angle-brackets",
+    "what": "min",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "neck rim of the visor assembly, height",
+   "value": 14.6,
+   "unit": "mm",
+   "tol": 1,
+   "source": "Apollo Lunar Surface Journal, hinge and visor hinge close-ups of his visor assembly, solved together with its neck rim",
+   "check": {
+    "part": "front-arms",
+    "what": "size",
+    "axis": "z"
+   },
+   "parts": [
+    "latch",
+    "latch-strap",
+    "side-boots",
+    "rim-pads"
+   ]
+  },
+  {
+   "key": "cover, layers",
+   "value": 13,
+   "unit": "",
+   "tol": 0,
+   "source": "NASA CSD-A-789: seven aluminised films and six Dacron spacers between two cloths"
+  },
+  {
+   "key": "gold on the sun visor",
+   "value": 0.0001,
+   "unit": "mm",
+   "tol": 0,
+   "source": "NASA optical report, 1969; too thin to show on film"
+  }
+ ],
+ "inferred": {
+  "leva-shell": {
+   "basis": "mechanism",
+   "from": "the room between the measured cover and the measured hinge bracket",
+   "source": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11NAAFlownSuit.html",
+   "note": "the rim, the floor and the bracket's outer leg are measured; the 2.8 mm wall is estimated"
+  },
+  "cover-insulation": {
+   "basis": "mechanism",
+   "from": "thirteen layers of film and gauze pressed between the cover and the shell",
+   "source": "https://www.lpi.usra.edu/lunar/documents/NASA%20TM-X-69516.pdf",
+   "note": "1.2 mm in all is estimated"
+  },
+  "cover-liner": {
+   "basis": "mechanism",
+   "from": "the handbook's list of layers",
+   "source": "https://www.lpi.usra.edu/lunar/documents/NASA%20TM-X-69516.pdf",
+   "note": "thickness estimated"
+  },
+  "protective-visor": {
+   "basis": "mechanism",
+   "from": "two visors that turn on one hinge",
+   "source": "https://ntrs.nasa.gov/api/citations/19690013625/downloads/19690013625.pdf",
+   "note": "its side is measured in the washer stack; the 8 mm gap at the nose is estimated"
+  },
+  "lock": {
+   "basis": "mechanism",
+   "from": "a sprung button that must be pushed and slid before the ring turns",
+   "source": "https://www.lpi.usra.edu/lunar/documents/NASA%20TM-X-69516.pdf",
+   "note": "the button is measured, its inside is not"
+  },
+  "neck-seal": {
+   "basis": "sibling",
+   "from": "the suit ring in the CT slices of Armstrong's glove and neck joints shown by the Smithsonian",
+   "source": "https://airandspace.si.edu/multimedia-gallery/web11568-2010hjpg",
+   "note": "position from the skirt it must touch"
+  },
+  "bladder-edge": {
+   "basis": "mechanism",
+   "from": "the clamp has to hold the suit's rubber layer against the ring",
+   "source": "https://airandspace.si.edu/multimedia-gallery/web11568-2010hjpg"
+  },
+  "duct-inlet": {
+   "basis": "mechanism",
+   "from": "oxygen has to pass from the measured slot into the measured duct",
+   "source": "https://www.lpi.usra.edu/lunar/documents/NASA%20TM-X-69516.pdf",
+   "note": "its walls are estimated"
+  },
+  "feed-valve": {
+   "basis": "mechanism",
+   "from": "a sprung flap that shuts when the probe is pulled out",
+   "source": "https://www.lpi.usra.edu/lunar/documents/NASA%20TM-X-69516.pdf"
+  }
+ },
+ "unmeasured": {
+  "collar-flap": "cloth; placed from the turntable views, and it hangs differently on every stand",
+  "neck-roll": "cloth; placed from photographs of the open collar",
+  "binding": "follows the measured front edge of the cover; its 9 mm thickness is read off photographs",
+  "cover-seams": "follow lines read off the turntable views; the two sides differ by 2 to 4 mm on the real cover",
+  "stitching": "follows the seams; one stitch in 4 mm is read off close-ups",
+  "velcro": "cloth; placed from photographs of the open collar",
+  "cover-label": "placed from one photograph of the inside of the collar",
+  "lanyard": "cord; its length is read off one photograph, its curve is free",
+  "hub-bolts": "read off the hinge close-ups; the knurled head is 8.6 mm across",
+  "lock-wire": "read off the hinge close-ups",
+  "light-seal": "the black line between the two lips; 1.4 mm thick is a guess",
+  "visor-border": "paint; its edge is read off the turntable views",
+  "bubble-foot": "hidden in the ring; its thickness follows from the ring's groove",
+  "sealant-bead": "read off photographs of the ring, 3 mm wide",
+  "feed-gaskets": "seen edge-on only; thickness estimated",
+  "cap-velcro": "read off one photograph of the cover",
+  "vent-foam": "fills the space between the duct and the pad cloth",
+  "cap-sides": "cloth; panels read off twelve views of his cap",
+  "cap-bands": "webbing; places read off twelve views of his cap",
+  "cap-seams": "read off twelve views of his cap",
+  "zips": "read off twelve views of his cap",
+  "booms": "their bend is his own setting in the walk-out photographs; the tube's 5 mm is measured on the radiographs",
+  "boom-tips": "19 holes are counted on a close-up; the sleeve is read off his cap",
+  "nape-harness": "cloth sleeve; hangs free on the museum's stand",
+  "pigtail": "cloth sleeve; hangs free",
+  "chin-strap": "placed from the walk-out photographs"
+ }
+}

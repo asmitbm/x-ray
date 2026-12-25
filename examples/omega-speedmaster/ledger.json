@@ -1,0 +1,2611 @@
+{
+ "frame": "Millimetres. Origin on the axis of the hands at the dial's seat; x toward 3 o'clock, y toward 12, z out of the dial. The same right-handed frame for both sides, so nothing is mirrored by hand.",
+ "sources": {
+  "guide": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+  "parts": "Omega, Technical Guide calibre 1861A, pages 11 to 14: parts plates and parts list",
+  "sheet": "Omega, product sheet 3570.50.00: 42 mm, 48.20 mm lug to lug, 20 mm between the lugs, 13.80 mm thick, 150 g on its bracelet",
+  "strap": "Omega, product sheet 311.33.42.30.01.001: the same watch on a leather strap with a steel clasp, 83 g",
+  "backlit": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+  "back": "The Naked Watchmaker, open back photographed straight on, 45 px/mm, camera solved from the heights of 43 parts",
+  "edge": "The Naked Watchmaker, movement photographed edge on, 79 px for each mm of height",
+  "turned": "The Naked Watchmaker, views from 3, 9 and 12 o'clock, cameras solved together",
+  "render": "Omega, product picture of the 3570.50.00, 17.4 px/mm",
+  "dial": "The Watch Guy, dial side of a calibre 861 photographed straight on, 58 px/mm, camera solved from the heights of 24 parts",
+  "keyless": "The Watch Guy, setting works with their cover off (IMG_3834)",
+  "ct": "Omega's CT slices of a calibre 321 (ST 105.003), 2.26 px/mm, scaled by the 10 mm bar in the picture",
+  "maddox": "Chuck Maddox, table of case sizes: 145.022 measured at 48 mm by 43.5 mm with the crown",
+  "counted": "Counted on the photographs and checked against the gearing"
+ },
+ "traced": {
+  "hammer-1728": 0,
+  "coupling-yoke-1724": 0,
+  "hour-lever-1774": 0,
+  "coupling-bridge-1716": 0,
+  "coupling-spring-1731": 0,
+  "hammer-spring-1734": 0,
+  "cam-jumper-1845": 0,
+  "cams-1843": 0,
+  "operating-yoke-1841": 0,
+  "connecting-lever-1840": 0,
+  "yoke-spring-1842": 0,
+  "blocking-lever-1726": 0,
+  "operating-lever-1720": 0,
+  "bridge-1004": 0,
+  "bridge-1005": 0,
+  "click-1104": 0,
+  "pallet-fork-1316": 0,
+  "bridge-1776": 0,
+  "setting-spring-1110": 0,
+  "setting-lever-1109": 0,
+  "yoke-1111": 0,
+  "hour-hammer-1783": 0,
+  "hour-spring-1794": 0,
+  "switch-1779": 0,
+  "stop-spring-1793": 0,
+  "stop-lever-1750": 0,
+  "blocking-spring-1733": 0,
+  "stem-bolt-1759": 1,
+  "chronograph-bridge-1037": 0,
+  "minute-jumper-1766": 0
+ },
+ "entries": [
+  {
+   "key": "case.width",
+   "value": 41.76,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.2,
+   "check": {
+    "part": "case-middle",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "case.lug-to-lug",
+   "value": 48.2,
+   "unit": "mm",
+   "source": "Omega, product sheet 3570.50.00: 42 mm, 48.20 mm lug to lug, 20 mm between the lugs, 13.80 mm thick, 150 g on its bracelet",
+   "tol": 0.1,
+   "check": {
+    "part": "case-middle",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "case.thickness",
+   "value": 13.8,
+   "unit": "mm",
+   "source": "Omega, product sheet 3570.50.00: 42 mm, 48.20 mm lug to lug, 20 mm between the lugs, 13.80 mm thick, 150 g on its bracelet",
+   "tol": 0.1,
+   "check": {
+    "distance": [
+     "thick.front",
+     "thick.back"
+    ]
+   }
+  },
+  {
+   "key": "case.between-lugs",
+   "value": 20,
+   "unit": "mm",
+   "source": "Omega, product sheet 3570.50.00: 42 mm, 48.20 mm lug to lug, 20 mm between the lugs, 13.80 mm thick, 150 g on its bracelet",
+   "tol": 0.2,
+   "check": {
+    "distance": [
+     "lug.left",
+     "lug.right"
+    ]
+   }
+  },
+  {
+   "key": "case.with-crown",
+   "value": 43.5,
+   "unit": "mm",
+   "source": "Chuck Maddox, table of case sizes: 145.022 measured at 48 mm by 43.5 mm with the crown",
+   "tol": 0.3,
+   "check": {
+    "distance": [
+     "case.left",
+     "crown.tip"
+    ]
+   }
+  },
+  {
+   "key": "bezel.diameter",
+   "value": 39.4,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, views from 3, 9 and 12 o'clock, cameras solved together",
+   "tol": 0.3,
+   "check": {
+    "part": "bezel",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "tachymeter.diameter",
+   "value": 38.1,
+   "unit": "mm",
+   "source": "Omega, product picture of the 3570.50.00, 17.4 px/mm",
+   "tol": 0.4,
+   "check": {
+    "part": "tachymeter",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "crystal.diameter",
+   "value": 33.3,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, views from 3, 9 and 12 o'clock, cameras solved together",
+   "tol": 0.4,
+   "check": {
+    "part": "crystal",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "case-back.diameter",
+   "value": 36.8,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.4,
+   "check": {
+    "part": "case-back",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "iron-cover.diameter",
+   "value": 27.9,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.4,
+   "check": {
+    "part": "iron-cover",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "movement-ring.diameter",
+   "value": 31.5,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.3,
+   "check": {
+    "part": "movement-ring",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "dial.diameter",
+   "value": 30.6,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.3,
+   "check": {
+    "part": "dial",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "crown.diameter",
+   "value": 6.4,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.2,
+   "check": {
+    "part": "crown",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "crown.length",
+   "value": 3.25,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.2,
+   "check": {
+    "part": "crown",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "crown.flutes",
+   "value": 24,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "count.crown"
+   }
+  },
+  {
+   "key": "stem.length",
+   "value": 14.5,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.4,
+   "check": {
+    "part": "stem-1106",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "push-button.reach",
+   "value": 23.69,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.15,
+   "check": {
+    "distance": [
+     "push.end",
+     "axis"
+    ],
+    "dims": 2
+   }
+  },
+  {
+   "key": "push-button.cap",
+   "value": 2.97,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.15,
+   "check": {
+    "mark": "push.cap"
+   },
+   "parts": [
+    "push-buttons"
+   ]
+  },
+  {
+   "key": "push-button.tube",
+   "value": 3.15,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 0.15,
+   "check": {
+    "mark": "push.tube"
+   },
+   "parts": [
+    "case-tubes"
+   ]
+  },
+  {
+   "key": "hour-hand.length",
+   "value": 9.2,
+   "unit": "mm",
+   "source": "Omega, product picture of the 3570.50.00, 17.4 px/mm",
+   "tol": 0.2,
+   "check": {
+    "distance": [
+     "hand.hour",
+     "axis"
+    ],
+    "dims": 2
+   },
+   "parts": [
+    "hour-hand"
+   ]
+  },
+  {
+   "key": "minute-hand.length",
+   "value": 13.6,
+   "unit": "mm",
+   "source": "Omega, product picture of the 3570.50.00, 17.4 px/mm",
+   "tol": 0.2,
+   "check": {
+    "distance": [
+     "hand.minute",
+     "axis"
+    ],
+    "dims": 2
+   },
+   "parts": [
+    "minute-hand"
+   ]
+  },
+  {
+   "key": "chronograph-hand.length",
+   "value": 14,
+   "unit": "mm",
+   "source": "Omega, product picture of the 3570.50.00, 17.4 px/mm",
+   "tol": 0.2,
+   "check": {
+    "distance": [
+     "hand.chronograph",
+     "axis"
+    ],
+    "dims": 2
+   },
+   "parts": [
+    "chronograph-hand"
+   ]
+  },
+  {
+   "key": "registers.apart",
+   "value": 13.16,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "distance": [
+     "register.seconds",
+     "register.minutes"
+    ],
+    "dims": 2
+   },
+   "parts": [
+    "register-hands"
+   ]
+  },
+  {
+   "key": "end-links.width",
+   "value": 19.8,
+   "unit": "mm",
+   "source": "Omega, product picture of the 3570.50.00, 17.4 px/mm",
+   "tol": 0.2,
+   "check": {
+    "part": "end-links",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "outer-links.width",
+   "value": 19.7,
+   "unit": "mm",
+   "source": "Omega, product picture of the 3570.50.00, 17.4 px/mm",
+   "tol": 0.3,
+   "check": {
+    "part": "outer-links",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "centre-links.width",
+   "value": 9.5,
+   "unit": "mm",
+   "source": "Omega, product picture of the 3570.50.00, 17.4 px/mm",
+   "tol": 0.2,
+   "check": {
+    "part": "centre-links",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "spring-bar.place",
+   "value": 21.8,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, case photographed three-quarter from the front, camera solved: the hole in the lug falls within 0.05 mm",
+   "tol": 0.2,
+   "check": {
+    "mark": "lug.hole",
+    "what": "centre",
+    "axis": "y"
+   },
+   "parts": [
+    "spring-bars"
+   ]
+  },
+  {
+   "key": "plate.diameter",
+   "value": 27,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A: 12 lines, 27.00 mm",
+   "tol": 0.05,
+   "check": {
+    "part": "plate-1000",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "movement.height",
+   "value": 6.87,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A: height 6.87 mm",
+   "tol": 0.03,
+   "check": {
+    "distance": [
+     "move.front",
+     "move.back"
+    ]
+   }
+  },
+  {
+   "key": "jewels",
+   "value": 18,
+   "unit": "",
+   "source": "Omega, Technical Guide calibre 1861A: 18 jewels, with the list of where each sits",
+   "tol": 0,
+   "check": {
+    "mark": "count.jewels"
+   }
+  },
+  {
+   "key": "hammer-1728.place",
+   "value": [
+    6.7,
+    -5.34
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.hammer-1728",
+    "what": "centre"
+   },
+   "parts": [
+    "hammer-1728"
+   ]
+  },
+  {
+   "key": "hammer-1728.size",
+   "value": [
+    8.42,
+    11.85
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.hammer-1728",
+    "what": "size"
+   },
+   "parts": [
+    "hammer-1728"
+   ]
+  },
+  {
+   "key": "coupling-yoke-1724.place",
+   "value": [
+    -5.91,
+    -2.77
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.coupling-yoke-1724",
+    "what": "centre"
+   },
+   "parts": [
+    "coupling-yoke-1724"
+   ]
+  },
+  {
+   "key": "coupling-yoke-1724.size",
+   "value": [
+    9.78,
+    14.74
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.coupling-yoke-1724",
+    "what": "size"
+   },
+   "parts": [
+    "coupling-yoke-1724"
+   ]
+  },
+  {
+   "key": "hour-lever-1774.place",
+   "value": [
+    -6.18,
+    -4.75
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.hour-lever-1774",
+    "what": "centre"
+   },
+   "parts": [
+    "hour-lever-1774"
+   ]
+  },
+  {
+   "key": "hour-lever-1774.size",
+   "value": [
+    11.9,
+    13.78
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.hour-lever-1774",
+    "what": "size"
+   },
+   "parts": [
+    "hour-lever-1774"
+   ]
+  },
+  {
+   "key": "coupling-bridge-1716.place",
+   "value": [
+    -4.52,
+    -5.89
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.coupling-bridge-1716",
+    "what": "centre"
+   },
+   "parts": [
+    "coupling-bridge-1716"
+   ]
+  },
+  {
+   "key": "coupling-bridge-1716.size",
+   "value": [
+    4.39,
+    5.54
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.coupling-bridge-1716",
+    "what": "size"
+   },
+   "parts": [
+    "coupling-bridge-1716"
+   ]
+  },
+  {
+   "key": "coupling-spring-1731.place",
+   "value": [
+    -11.29,
+    -1.37
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.coupling-spring-1731",
+    "what": "centre"
+   },
+   "parts": [
+    "coupling-spring-1731"
+   ]
+  },
+  {
+   "key": "coupling-spring-1731.size",
+   "value": [
+    3.15,
+    9.04
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.coupling-spring-1731",
+    "what": "size"
+   },
+   "parts": [
+    "coupling-spring-1731"
+   ]
+  },
+  {
+   "key": "hammer-spring-1734.place",
+   "value": [
+    -1.7,
+    -9.44
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.hammer-spring-1734",
+    "what": "centre"
+   },
+   "parts": [
+    "hammer-spring-1734"
+   ]
+  },
+  {
+   "key": "hammer-spring-1734.size",
+   "value": [
+    15.56,
+    7.18
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.hammer-spring-1734",
+    "what": "size"
+   },
+   "parts": [
+    "hammer-spring-1734"
+   ]
+  },
+  {
+   "key": "cam-jumper-1845.place",
+   "value": [
+    -4.12,
+    -8.82
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.cam-jumper-1845",
+    "what": "centre"
+   },
+   "parts": [
+    "cam-jumper-1845"
+   ]
+  },
+  {
+   "key": "cam-jumper-1845.size",
+   "value": [
+    10.72,
+    5.94
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.cam-jumper-1845",
+    "what": "size"
+   },
+   "parts": [
+    "cam-jumper-1845"
+   ]
+  },
+  {
+   "key": "cams-1843.place",
+   "value": [
+    0.83,
+    -8.71
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.cams-1843",
+    "what": "centre"
+   },
+   "parts": [
+    "cams-1843"
+   ]
+  },
+  {
+   "key": "cams-1843.size",
+   "value": [
+    3.76,
+    4.63
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.cams-1843",
+    "what": "size"
+   },
+   "parts": [
+    "cams-1843"
+   ]
+  },
+  {
+   "key": "operating-yoke-1841.place",
+   "value": [
+    5.51,
+    -7.75
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.operating-yoke-1841",
+    "what": "centre"
+   },
+   "parts": [
+    "operating-yoke-1841"
+   ]
+  },
+  {
+   "key": "operating-yoke-1841.size",
+   "value": [
+    4.96,
+    5.37
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.operating-yoke-1841",
+    "what": "size"
+   },
+   "parts": [
+    "operating-yoke-1841"
+   ]
+  },
+  {
+   "key": "connecting-lever-1840.place",
+   "value": [
+    3.62,
+    -6.54
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.connecting-lever-1840",
+    "what": "centre"
+   },
+   "parts": [
+    "connecting-lever-1840"
+   ]
+  },
+  {
+   "key": "connecting-lever-1840.size",
+   "value": [
+    3.87,
+    3.34
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.connecting-lever-1840",
+    "what": "size"
+   },
+   "parts": [
+    "connecting-lever-1840"
+   ]
+  },
+  {
+   "key": "yoke-spring-1842.place",
+   "value": [
+    8.68,
+    -8.08
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.yoke-spring-1842",
+    "what": "centre"
+   },
+   "parts": [
+    "yoke-spring-1842"
+   ]
+  },
+  {
+   "key": "yoke-spring-1842.size",
+   "value": [
+    4.23,
+    5.77
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.yoke-spring-1842",
+    "what": "size"
+   },
+   "parts": [
+    "yoke-spring-1842"
+   ]
+  },
+  {
+   "key": "blocking-lever-1726.place",
+   "value": [
+    0.94,
+    -3.54
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.blocking-lever-1726",
+    "what": "centre"
+   },
+   "parts": [
+    "blocking-lever-1726"
+   ]
+  },
+  {
+   "key": "blocking-lever-1726.size",
+   "value": [
+    5.15,
+    5.71
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.blocking-lever-1726",
+    "what": "size"
+   },
+   "parts": [
+    "blocking-lever-1726"
+   ]
+  },
+  {
+   "key": "operating-lever-1720.place",
+   "value": [
+    8.67,
+    0.01
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.operating-lever-1720",
+    "what": "centre"
+   },
+   "parts": [
+    "operating-lever-1720"
+   ]
+  },
+  {
+   "key": "operating-lever-1720.size",
+   "value": [
+    8.47,
+    12
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.operating-lever-1720",
+    "what": "size"
+   },
+   "parts": [
+    "operating-lever-1720"
+   ]
+  },
+  {
+   "key": "bridge-1004.place",
+   "value": [
+    -8.7,
+    6.09
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.bridge-1004",
+    "what": "centre"
+   },
+   "parts": [
+    "bridge-1004"
+   ]
+  },
+  {
+   "key": "bridge-1004.size",
+   "value": [
+    6.87,
+    8.2
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.bridge-1004",
+    "what": "size"
+   },
+   "parts": [
+    "bridge-1004"
+   ]
+  },
+  {
+   "key": "bridge-1005.place",
+   "value": [
+    -1.94,
+    6.78
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.bridge-1005",
+    "what": "centre"
+   },
+   "parts": [
+    "bridge-1005"
+   ]
+  },
+  {
+   "key": "bridge-1005.size",
+   "value": [
+    8.7,
+    7.5
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.bridge-1005",
+    "what": "size"
+   },
+   "parts": [
+    "bridge-1005"
+   ]
+  },
+  {
+   "key": "click-1104.place",
+   "value": [
+    -1.57,
+    -9.38
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.click-1104",
+    "what": "centre"
+   },
+   "parts": [
+    "click-1104"
+   ]
+  },
+  {
+   "key": "click-1104.size",
+   "value": [
+    2.66,
+    2.9
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.click-1104",
+    "what": "size"
+   },
+   "parts": [
+    "click-1104"
+   ]
+  },
+  {
+   "key": "pallet-fork-1316.place",
+   "value": [
+    -4.04,
+    5.47
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.pallet-fork-1316",
+    "what": "centre"
+   },
+   "parts": [
+    "pallet-fork-1316"
+   ]
+  },
+  {
+   "key": "pallet-fork-1316.size",
+   "value": [
+    4.01,
+    3.77
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.pallet-fork-1316",
+    "what": "size"
+   },
+   "parts": [
+    "pallet-fork-1316"
+   ]
+  },
+  {
+   "key": "bridge-1776.place",
+   "value": [
+    -2.62,
+    6.28
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.bridge-1776",
+    "what": "centre"
+   },
+   "parts": [
+    "bridge-1776"
+   ]
+  },
+  {
+   "key": "bridge-1776.size",
+   "value": [
+    20,
+    14.11
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.bridge-1776",
+    "what": "size"
+   },
+   "parts": [
+    "bridge-1776"
+   ]
+  },
+  {
+   "key": "setting-spring-1110.place",
+   "value": [
+    6.81,
+    1.89
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.setting-spring-1110",
+    "what": "centre"
+   },
+   "parts": [
+    "setting-spring-1110"
+   ]
+  },
+  {
+   "key": "setting-spring-1110.size",
+   "value": [
+    11.44,
+    10.21
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.setting-spring-1110",
+    "what": "size"
+   },
+   "parts": [
+    "setting-spring-1110"
+   ]
+  },
+  {
+   "key": "setting-lever-1109.place",
+   "value": [
+    11.13,
+    2.13
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.setting-lever-1109",
+    "what": "centre"
+   },
+   "parts": [
+    "setting-lever-1109"
+   ]
+  },
+  {
+   "key": "setting-lever-1109.size",
+   "value": [
+    2.97,
+    5.37
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.setting-lever-1109",
+    "what": "size"
+   },
+   "parts": [
+    "setting-lever-1109"
+   ]
+  },
+  {
+   "key": "yoke-1111.place",
+   "value": [
+    9.27,
+    3.05
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.yoke-1111",
+    "what": "centre"
+   },
+   "parts": [
+    "yoke-1111"
+   ]
+  },
+  {
+   "key": "yoke-1111.size",
+   "value": [
+    1.43,
+    7.96
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.yoke-1111",
+    "what": "size"
+   },
+   "parts": [
+    "yoke-1111"
+   ]
+  },
+  {
+   "key": "hour-hammer-1783.place",
+   "value": [
+    4.91,
+    -3.61
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.hour-hammer-1783",
+    "what": "centre"
+   },
+   "parts": [
+    "hour-hammer-1783"
+   ]
+  },
+  {
+   "key": "hour-hammer-1783.size",
+   "value": [
+    8.33,
+    6.33
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.hour-hammer-1783",
+    "what": "size"
+   },
+   "parts": [
+    "hour-hammer-1783"
+   ]
+  },
+  {
+   "key": "hour-spring-1794.place",
+   "value": [
+    5.18,
+    2.59
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.hour-spring-1794",
+    "what": "centre"
+   },
+   "parts": [
+    "hour-spring-1794"
+   ]
+  },
+  {
+   "key": "hour-spring-1794.size",
+   "value": [
+    5.59,
+    12.63
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.hour-spring-1794",
+    "what": "size"
+   },
+   "parts": [
+    "hour-spring-1794"
+   ]
+  },
+  {
+   "key": "switch-1779.place",
+   "value": [
+    -9.17,
+    -2.66
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.switch-1779",
+    "what": "centre"
+   },
+   "parts": [
+    "switch-1779"
+   ]
+  },
+  {
+   "key": "switch-1779.size",
+   "value": [
+    4.09,
+    10.06
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.switch-1779",
+    "what": "size"
+   },
+   "parts": [
+    "switch-1779"
+   ]
+  },
+  {
+   "key": "stop-spring-1793.place",
+   "value": [
+    -8.3,
+    -5.34
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.stop-spring-1793",
+    "what": "centre"
+   },
+   "parts": [
+    "stop-spring-1793"
+   ]
+  },
+  {
+   "key": "stop-spring-1793.size",
+   "value": [
+    9.87,
+    12.6
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.stop-spring-1793",
+    "what": "size"
+   },
+   "parts": [
+    "stop-spring-1793"
+   ]
+  },
+  {
+   "key": "stop-lever-1750.place",
+   "value": [
+    -3.43,
+    -6.71
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.stop-lever-1750",
+    "what": "centre"
+   },
+   "parts": [
+    "stop-lever-1750"
+   ]
+  },
+  {
+   "key": "stop-lever-1750.size",
+   "value": [
+    12.17,
+    11.02
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.stop-lever-1750",
+    "what": "size"
+   },
+   "parts": [
+    "stop-lever-1750"
+   ]
+  },
+  {
+   "key": "blocking-spring-1733.place",
+   "value": [
+    -4.22,
+    -6.57
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.blocking-spring-1733",
+    "what": "centre"
+   },
+   "parts": [
+    "blocking-spring-1733"
+   ]
+  },
+  {
+   "key": "blocking-spring-1733.size",
+   "value": [
+    6.02,
+    3.74
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.blocking-spring-1733",
+    "what": "size"
+   },
+   "parts": [
+    "blocking-spring-1733"
+   ]
+  },
+  {
+   "key": "stem-bolt-1759.place",
+   "value": [
+    10.39,
+    -3.69
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.stem-bolt-1759",
+    "what": "centre"
+   },
+   "parts": [
+    "stem-bolt-1759"
+   ]
+  },
+  {
+   "key": "stem-bolt-1759.size",
+   "value": [
+    0.97,
+    1.45
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.stem-bolt-1759",
+    "what": "size"
+   },
+   "parts": [
+    "stem-bolt-1759"
+   ]
+  },
+  {
+   "key": "chronograph-bridge-1037.place",
+   "value": [
+    4.14,
+    3.46
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.chronograph-bridge-1037",
+    "what": "centre"
+   },
+   "parts": [
+    "chronograph-bridge-1037"
+   ]
+  },
+  {
+   "key": "chronograph-bridge-1037.size",
+   "value": [
+    10.65,
+    9.39
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.chronograph-bridge-1037",
+    "what": "size"
+   },
+   "parts": [
+    "chronograph-bridge-1037"
+   ]
+  },
+  {
+   "key": "minute-jumper-1766.place",
+   "value": [
+    8.71,
+    1.68
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.minute-jumper-1766",
+    "what": "centre"
+   },
+   "parts": [
+    "minute-jumper-1766"
+   ]
+  },
+  {
+   "key": "minute-jumper-1766.size",
+   "value": [
+    1.81,
+    3.48
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "trace.minute-jumper-1766",
+    "what": "size"
+   },
+   "parts": [
+    "minute-jumper-1766"
+   ]
+  },
+  {
+   "key": "barrel-1200.place",
+   "value": [
+    2.9,
+    -6.02
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.barrel-1200",
+    "what": "centre"
+   },
+   "parts": [
+    "barrel-1200"
+   ]
+  },
+  {
+   "key": "barrel-1200.across",
+   "value": 11.94,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.barrel-1200",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "barrel-1200"
+   ]
+  },
+  {
+   "key": "barrel-1200.teeth",
+   "value": 86,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.barrel-1200"
+   },
+   "parts": [
+    "barrel-1200"
+   ]
+  },
+  {
+   "key": "centre-wheel-1224.place",
+   "value": [
+    0,
+    0
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.centre-wheel-1224",
+    "what": "centre"
+   },
+   "parts": [
+    "centre-wheel-1224"
+   ]
+  },
+  {
+   "key": "centre-wheel-1224.across",
+   "value": 7.44,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, open back photographed straight on, 45 px/mm, camera solved from the heights of 43 parts",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.centre-wheel-1224",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "centre-wheel-1224"
+   ]
+  },
+  {
+   "key": "centre-wheel-1224.teeth",
+   "value": 75,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.centre-wheel-1224"
+   },
+   "parts": [
+    "centre-wheel-1224"
+   ]
+  },
+  {
+   "key": "third-wheel-1240.place",
+   "value": [
+    -3.76,
+    -1.88
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.third-wheel-1240",
+    "what": "centre"
+   },
+   "parts": [
+    "third-wheel-1240"
+   ]
+  },
+  {
+   "key": "third-wheel-1240.across",
+   "value": 6.06,
+   "unit": "mm",
+   "source": "Omega's CT slices of a calibre 321 (ST 105.003), 2.26 px/mm, scaled by the 10 mm bar in the picture",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.third-wheel-1240",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "third-wheel-1240"
+   ]
+  },
+  {
+   "key": "third-wheel-1240.teeth",
+   "value": 72,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.third-wheel-1240"
+   },
+   "parts": [
+    "third-wheel-1240"
+   ]
+  },
+  {
+   "key": "fourth-wheel-1243.place",
+   "value": [
+    -6.58,
+    -0.03
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.fourth-wheel-1243",
+    "what": "centre"
+   },
+   "parts": [
+    "fourth-wheel-1243"
+   ]
+  },
+  {
+   "key": "fourth-wheel-1243.across",
+   "value": 6.1,
+   "unit": "mm",
+   "source": "Omega's CT slices of a calibre 321 (ST 105.003), 2.26 px/mm, scaled by the 10 mm bar in the picture",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.fourth-wheel-1243",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "fourth-wheel-1243"
+   ]
+  },
+  {
+   "key": "fourth-wheel-1243.teeth",
+   "value": 84,
+   "unit": "",
+   "source": "Worked out: 60 turns an hour, a seven-leaf escape pinion and 21,600 beats an hour leave 84",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.fourth-wheel-1243"
+   },
+   "parts": [
+    "fourth-wheel-1243"
+   ]
+  },
+  {
+   "key": "escape-wheel-1305.place",
+   "value": [
+    -6.56,
+    3.24
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.escape-wheel-1305",
+    "what": "centre"
+   },
+   "parts": [
+    "escape-wheel-1305"
+   ]
+  },
+  {
+   "key": "escape-wheel-1305.across",
+   "value": 4.78,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.escape-wheel-1305",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "escape-wheel-1305"
+   ]
+  },
+  {
+   "key": "escape-wheel-1305.teeth",
+   "value": 15,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.escape-wheel-1305"
+   },
+   "parts": [
+    "escape-wheel-1305"
+   ]
+  },
+  {
+   "key": "ratchet-1100.place",
+   "value": [
+    2.9,
+    -6.02
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.ratchet-1100",
+    "what": "centre"
+   },
+   "parts": [
+    "ratchet-1100"
+   ]
+  },
+  {
+   "key": "ratchet-1100.across",
+   "value": 8.88,
+   "unit": "mm",
+   "source": "Omega's CT slices of a calibre 321 (ST 105.003), 2.26 px/mm, scaled by the 10 mm bar in the picture",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.ratchet-1100",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "ratchet-1100"
+   ]
+  },
+  {
+   "key": "ratchet-1100.teeth",
+   "value": 60,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.ratchet-1100"
+   },
+   "parts": [
+    "ratchet-1100"
+   ]
+  },
+  {
+   "key": "crown-wheel-1101.place",
+   "value": [
+    7.49,
+    0.13
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.crown-wheel-1101",
+    "what": "centre"
+   },
+   "parts": [
+    "crown-wheel-1101"
+   ]
+  },
+  {
+   "key": "crown-wheel-1101.across",
+   "value": 6.68,
+   "unit": "mm",
+   "source": "Omega's CT slices of a calibre 321 (ST 105.003), 2.26 px/mm, scaled by the 10 mm bar in the picture",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.crown-wheel-1101",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "crown-wheel-1101"
+   ]
+  },
+  {
+   "key": "crown-wheel-1101.teeth",
+   "value": 44,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.crown-wheel-1101"
+   },
+   "parts": [
+    "crown-wheel-1101"
+   ]
+  },
+  {
+   "key": "balance-1327.place",
+   "value": [
+    -1.96,
+    7.4
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.balance-1327",
+    "what": "centre"
+   },
+   "parts": [
+    "balance-1327"
+   ]
+  },
+  {
+   "key": "balance-1327.across",
+   "value": 10.36,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, open back photographed straight on, 45 px/mm, camera solved from the heights of 43 parts",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.balance-1327",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "balance-1327"
+   ]
+  },
+  {
+   "key": "driving-wheel-1710.place",
+   "value": [
+    -6.58,
+    -0.03
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.driving-wheel-1710",
+    "what": "centre"
+   },
+   "parts": [
+    "driving-wheel-1710"
+   ]
+  },
+  {
+   "key": "driving-wheel-1710.across",
+   "value": 6.06,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, open back photographed straight on, 45 px/mm, camera solved from the heights of 43 parts",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.driving-wheel-1710",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "driving-wheel-1710"
+   ]
+  },
+  {
+   "key": "driving-wheel-1710.teeth",
+   "value": 80,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.driving-wheel-1710"
+   },
+   "parts": [
+    "driving-wheel-1710"
+   ]
+  },
+  {
+   "key": "coupling-wheel-1712.place",
+   "value": [
+    -3.22,
+    -4.03
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.coupling-wheel-1712",
+    "what": "centre"
+   },
+   "parts": [
+    "coupling-wheel-1712"
+   ]
+  },
+  {
+   "key": "coupling-wheel-1712.across",
+   "value": 4.6,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, open back photographed straight on, 45 px/mm, camera solved from the heights of 43 parts",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.coupling-wheel-1712",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "coupling-wheel-1712"
+   ]
+  },
+  {
+   "key": "coupling-wheel-1712.teeth",
+   "value": 60,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.coupling-wheel-1712"
+   },
+   "parts": [
+    "coupling-wheel-1712"
+   ]
+  },
+  {
+   "key": "runner-1705.place",
+   "value": [
+    0,
+    0
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.runner-1705",
+    "what": "centre"
+   },
+   "parts": [
+    "runner-1705"
+   ]
+  },
+  {
+   "key": "runner-1705.across",
+   "value": 6.06,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, open back photographed straight on, 45 px/mm, camera solved from the heights of 43 parts",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.runner-1705",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "runner-1705"
+   ]
+  },
+  {
+   "key": "runner-1705.teeth",
+   "value": 160,
+   "unit": "",
+   "source": "Worked out: it must turn once a minute from a driving wheel of 80 teeth at one turn a minute through the coupling wheel, on the same circle; about 155 can be counted",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.runner-1705"
+   },
+   "parts": [
+    "runner-1705"
+   ]
+  },
+  {
+   "key": "intermediate-1714.place",
+   "value": [
+    3.23,
+    1.89
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.intermediate-1714",
+    "what": "centre"
+   },
+   "parts": [
+    "intermediate-1714"
+   ]
+  },
+  {
+   "key": "intermediate-1714.across",
+   "value": 3.08,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.intermediate-1714",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "intermediate-1714"
+   ]
+  },
+  {
+   "key": "intermediate-1714.teeth",
+   "value": 20,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.intermediate-1714"
+   },
+   "parts": [
+    "intermediate-1714"
+   ]
+  },
+  {
+   "key": "minute-runner-1708.place",
+   "value": [
+    6.6,
+    0.03
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.minute-runner-1708",
+    "what": "centre"
+   },
+   "parts": [
+    "minute-runner-1708"
+   ]
+  },
+  {
+   "key": "minute-runner-1708.across",
+   "value": 4.98,
+   "unit": "mm",
+   "source": "The Naked Watchmaker, open back photographed straight on, 45 px/mm, camera solved from the heights of 43 parts",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.minute-runner-1708",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "minute-runner-1708"
+   ]
+  },
+  {
+   "key": "minute-runner-1708.teeth",
+   "value": 30,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.minute-runner-1708"
+   },
+   "parts": [
+    "minute-runner-1708"
+   ]
+  },
+  {
+   "key": "hour-wheel-1231.place",
+   "value": [
+    0,
+    0
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.hour-wheel-1231",
+    "what": "centre"
+   },
+   "parts": [
+    "hour-wheel-1231"
+   ]
+  },
+  {
+   "key": "hour-wheel-1231.across",
+   "value": 5.88,
+   "unit": "mm",
+   "source": "The Watch Guy, dial side of a calibre 861 photographed straight on, 58 px/mm, camera solved from the heights of 24 parts",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.hour-wheel-1231",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "hour-wheel-1231"
+   ]
+  },
+  {
+   "key": "hour-wheel-1231.teeth",
+   "value": 48,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.hour-wheel-1231"
+   },
+   "parts": [
+    "hour-wheel-1231"
+   ]
+  },
+  {
+   "key": "minute-wheel-1246.place",
+   "value": [
+    2.06,
+    2.97
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.minute-wheel-1246",
+    "what": "centre"
+   },
+   "parts": [
+    "minute-wheel-1246"
+   ]
+  },
+  {
+   "key": "minute-wheel-1246.across",
+   "value": 5.66,
+   "unit": "mm",
+   "source": "The Watch Guy, dial side of a calibre 861 photographed straight on, 58 px/mm, camera solved from the heights of 24 parts",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.minute-wheel-1246",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "minute-wheel-1246"
+   ]
+  },
+  {
+   "key": "minute-wheel-1246.teeth",
+   "value": 36,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.minute-wheel-1246"
+   },
+   "parts": [
+    "minute-wheel-1246"
+   ]
+  },
+  {
+   "key": "hour-runner-1788.place",
+   "value": [
+    0,
+    -6.4
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.hour-runner-1788",
+    "what": "centre"
+   },
+   "parts": [
+    "hour-runner-1788"
+   ]
+  },
+  {
+   "key": "hour-runner-1788.across",
+   "value": 3.94,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.hour-runner-1788",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "hour-runner-1788"
+   ]
+  },
+  {
+   "key": "cannon-pinion-1218.place",
+   "value": [
+    0,
+    0
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.12,
+   "check": {
+    "mark": "wheel.cannon-pinion-1218",
+    "what": "centre"
+   },
+   "parts": [
+    "cannon-pinion-1218"
+   ]
+  },
+  {
+   "key": "cannon-pinion-1218.across",
+   "value": 1.74,
+   "unit": "mm",
+   "source": "The Watch Guy, setting works with their cover off (IMG_3834)",
+   "tol": 0.25,
+   "check": {
+    "mark": "wheel.cannon-pinion-1218",
+    "what": "size",
+    "axis": "x"
+   },
+   "parts": [
+    "cannon-pinion-1218"
+   ]
+  },
+  {
+   "key": "cannon-pinion-1218.teeth",
+   "value": 12,
+   "unit": "",
+   "source": "Counted on the photographs and checked against the gearing",
+   "tol": 0,
+   "check": {
+    "mark": "teeth.cannon-pinion-1218"
+   },
+   "parts": [
+    "cannon-pinion-1218"
+   ]
+  },
+  {
+   "key": "winding-pinion-1108.across",
+   "value": 2.32,
+   "unit": "mm",
+   "source": "The Watch Guy, setting works with their cover off (IMG_3834)",
+   "tol": 0.15,
+   "check": {
+    "part": "winding-pinion-1108",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "winding-pinion-1108.teeth-at",
+   "value": 10.85,
+   "unit": "mm",
+   "source": "The Watch Guy, setting works with their cover off (IMG_3834)",
+   "tol": 0.3,
+   "check": {
+    "mark": "pinion.winding",
+    "what": "centre",
+    "axis": "x"
+   },
+   "parts": [
+    "winding-pinion-1108"
+   ]
+  },
+  {
+   "key": "sliding-pinion-1107.across",
+   "value": 1.53,
+   "unit": "mm",
+   "source": "The Watch Guy, setting works with their cover off (IMG_3834)",
+   "tol": 0.15,
+   "check": {
+    "part": "sliding-pinion-1107",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "sliding-pinion-1107.length",
+   "value": 2.7,
+   "unit": "mm",
+   "source": "The Watch Guy, setting works with their cover off (IMG_3834)",
+   "tol": 0.3,
+   "check": {
+    "part": "sliding-pinion-1107",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "setting-wheels-1113.first",
+   "value": [
+    6.64,
+    0.08
+   ],
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "mark": "wheel.setting",
+    "what": "centre"
+   },
+   "parts": [
+    "setting-wheels-1113"
+   ]
+  },
+  {
+   "key": "push-pieces.reset",
+   "value": 4.45,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 10: reset pusher stem 093ST0016, 4.45 mm, for this case",
+   "tol": 0.1,
+   "check": {
+    "mark": "push.reset"
+   },
+   "parts": [
+    "push-pieces"
+   ]
+  },
+  {
+   "key": "screws.bridges",
+   "value": 14,
+   "unit": "",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0,
+   "check": {
+    "mark": "count.bridge-screws"
+   },
+   "parts": [
+    "bridge-screws"
+   ]
+  },
+  {
+   "key": "screws.chronograph",
+   "value": 12,
+   "unit": "",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0,
+   "check": {
+    "mark": "count.chronograph-screws"
+   },
+   "parts": [
+    "chronograph-screws"
+   ]
+  },
+  {
+   "key": "screws.dial-side",
+   "value": 11,
+   "unit": "",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0,
+   "check": {
+    "mark": "count.dial-side-screws"
+   },
+   "parts": [
+    "dial-side-screws"
+   ]
+  },
+  {
+   "key": "dial-feet",
+   "value": 155,
+   "unit": "degrees apart",
+   "source": "The Naked Watchmaker, 3570.40 taken apart and lit from behind, 17.43 px/mm",
+   "tol": 3,
+   "check": {
+    "mark": "feet.apart"
+   },
+   "parts": [
+    "dial-screws-2372"
+   ]
+  },
+  {
+   "key": "bridge-1002.across",
+   "value": 25.83,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "part": "bridge-1002",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "balance-cock-1030.reach",
+   "value": 8.59,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "part": "balance-cock-1030",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "bridge-1775.across",
+   "value": 19.81,
+   "unit": "mm",
+   "source": "Omega, Technical Guide calibre 1861A, page 15: the labelled map of both sides of the movement, a vector drawing read at 8.40 points per mm and checked on the 27 mm plate, on 60 holes that both sides share (0.02 mm) and on six backlit parts (0.03 to 0.04 mm)",
+   "tol": 0.1,
+   "check": {
+    "part": "bridge-1775",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "weight",
+   "value": 63,
+   "unit": "g",
+   "source": "Omega, product sheet 311.33.42.30.01.001: the same watch on a leather strap with a steel clasp, 83 g"
+  },
+  {
+   "key": "weight.on-bracelet",
+   "value": 150,
+   "unit": "g",
+   "source": "Omega, product sheet 3570.50.00: 42 mm, 48.20 mm lug to lug, 20 mm between the lugs, 13.80 mm thick, 150 g on its bracelet"
+  }
+ ],
+ "heights": {
+  "source": "The Naked Watchmaker, movement photographed edge on, 79 px for each mm of height; the order of the parts from the exploded drawings on pages 3 to 6 of the guide; the level of the ratchet, crown wheel, third wheel and balance from Omega's CT, which cuts all four at once",
+  "levels": {
+   "dial seat": 0,
+   "bridges under the dial": [
+    -0.02,
+    -0.77
+   ],
+   "plate": [
+    -0.77,
+    -2.56
+   ],
+   "bridges": [
+    -2.58,
+    -4.31
+   ],
+   "levers": [
+    -4.34,
+    -5.6
+   ],
+   "chronograph wheels": [
+    -5.13,
+    -5.52
+   ],
+   "hammer and hearts": [
+    -5.74,
+    -6.1
+   ],
+   "back of the chronograph bridge": -6.87,
+   "stem and push-buttons": -2.55
+  },
+  "good_to": "0.1 mm for what the edge photograph shows, 0.2 mm for the wheels between the bridges"
+ },
+ "photographs": {
+  "what": "How far each part of the model lies from where the straightened photograph shows it, x and y in mm. Only parts with a clear edge are listed.",
+  "back": {
+   "middle": 0.08,
+   "worst": 0.25,
+   "offsets": {
+    "bridge-1004": [
+     -0.17,
+     0.02
+    ],
+    "balance-cock-1030": [
+     0.01,
+     0.06
+    ],
+    "index-1332": [
+     0.02,
+     -0.1
+    ],
+    "coupling-bridge-1716": [
+     0,
+     0.1
+    ],
+    "coupling-yoke-1724": [
+     0.07,
+     0.02
+    ],
+    "chronograph-bridge-1037": [
+     -0.13,
+     -0.02
+    ],
+    "hammer-1728": [
+     -0.11,
+     -0.02
+    ],
+    "cams-1843 (lower)": [
+     -0.02,
+     -0.04
+    ],
+    "cams-1843 (upper)": [
+     -0.03,
+     0
+    ],
+    "operating-lever-1720": [
+     0.21,
+     0.13
+    ],
+    "operating-yoke-1841": [
+     -0.07,
+     0
+    ],
+    "hour-lever-1774": [
+     -0.15,
+     0.05
+    ],
+    "driving-wheel-1710": [
+     0.04,
+     0.01
+    ],
+    "screw of the cams": [
+     0.06,
+     -0.05
+    ],
+    "screw of 1726": [
+     0.08,
+     0.04
+    ],
+    "screw of 1774": [
+     0.03,
+     -0.05
+    ],
+    "screw beside 1724": [
+     -0.08,
+     -0.07
+    ],
+    "screw of 1734": [
+     -0.04,
+     -0.01
+    ]
+   }
+  },
+  "dial": {
+   "middle": 0.09,
+   "worst": 0.44,
+   "offsets": {
+    "plate-1000": [
+     -0.31,
+     0.04
+    ],
+    "bridge-1776": [
+     0,
+     -0.01
+    ],
+    "bridge-1775": [
+     -0.02,
+     -0.01
+    ],
+    "bridge-1775 (lower step)": [
+     -0.01,
+     0.11
+    ],
+    "hour-hammer-1783": [
+     0.34,
+     0.28
+    ],
+    "yoke-1111": [
+     -0.13,
+     -0.11
+    ],
+    "setting-spring-1110": [
+     0.01,
+     0
+    ],
+    "hour-wheel-1231": [
+     0.02,
+     0.02
+    ],
+    "screw 2353 at 9": [
+     -0.09,
+     -0.03
+    ],
+    "screw 2353": [
+     0.09,
+     -0.01
+    ]
+   }
+  },
+  "note": "The largest are levers that swing, the hour hammer and the operating lever; they rest in another position in the photograph.",
+  "ct": {
+   "source": "Omega's CT slices of a calibre 321, wheels found by their edges",
+   "offsets": {
+    "ratchet-1100": [
+     -0.04,
+     -0.1
+    ],
+    "crown-wheel-1101": [
+     -0.12,
+     -0.2
+    ],
+    "third-wheel-1240": [
+     0.06,
+     0.08
+    ],
+    "balance-1327": [
+     0.09,
+     -0.17
+    ],
+    "driving-wheel-1710": [
+     0.05,
+     0.09
+    ],
+    "runner-1705": [
+     -0.12,
+     0.07
+    ]
+   }
+  }
+ },
+ "unmeasured": {
+  "seals": "Seen in the photographs, too thin to measure; drawn to fill their grooves.",
+  "tension-ring": "Its edge shows in the case photographs; its height is fitted between the crystal and the dial.",
+  "shock-1347": "Place and outside size from the guide; the springs and cap jewels are drawn to the usual pattern.",
+  "eccentrics-1701": "Place and angle from the back photograph; heights fitted.",
+  "bracelet-pins": "Their holes show in the link ends; length fitted.",
+  "index-1332": "Three rings traced from the guide; thickness fitted."
+ },
+ "inferred": {
+  "mainspring-1208": {
+   "basis": "mechanism",
+   "from": "drawn half wound; the number of turns follows from 48 hours of running and a barrel that turns once in about 6.25 hours",
+   "source": "https://www.watchdoctor.biz/wp-content/uploads/2018/04/1861.pdf"
+  },
+  "barrel-arbor-1204": {
+   "basis": "mechanism",
+   "from": "a hub a quarter of the drum's inside width, square where the ratchet sits",
+   "source": "https://www.watchdoctor.biz/wp-content/uploads/2018/04/1861.pdf"
+  },
+  "hairspring": {
+   "basis": "mechanism",
+   "from": "outer coil and stud from the back photograph; the number of turns is typical for 21,600 beats an hour",
+   "source": "https://thenakedwatchmaker.com/land-omega-speedmaster-professional"
+  },
+  "hour-drive-1791": {
+   "basis": "mechanism",
+   "from": "clover spring and pinion seen from above in the service photograph; 43 against 72 teeth so that the counter turns once in twelve hours",
+   "source": "https://watchguy.co.uk/?p=2830"
+  },
+  "friction-spring-1735": {
+   "basis": "mechanism",
+   "from": "outline from the guide, its tip cut where it bears on the runner's arbor",
+   "source": "https://www.watchdoctor.biz/wp-content/uploads/2018/04/1861.pdf"
+  }
+ },
+ "faint": {
+  "crystal": "Acrylic takes less than one part in a hundred of the beam at this voltage. A Hesalite crystal is all but invisible in a real radiograph.",
+  "seals": "Rubber rings under a millimetre thick, behind steel.",
+  "tachymeter": "Aluminium 0.3 mm thick, over 5 mm of steel.",
+  "end-links": "Drawn by the beam in both views; the plain fallback drawing has no way to show a shell from above."
+ }
+}

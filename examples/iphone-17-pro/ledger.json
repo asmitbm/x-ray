@@ -1,0 +1,3683 @@
+{
+ "frame": "millimetres from the middle of the phone: x to the right and y down as seen from the display side, z toward the display",
+ "sources": {
+  "drawing": "Apple, iPhone 17 Pro dimensional drawing, read as vectors: outline, edge profile, five sections through the plateau (V-V, S-S, T-T, P-P, R-R), every opening",
+  "ct": "Lumafield's CT scan of an iPhone 17 Pro in two depth layers, published by iFixit; registered on the outline at 17.96 to 18.1 px/mm; within about 0.2 mm, 0.3 mm on the back layer",
+  "ct_angle": "the same scan from an angle, solved as a camera on sixteen landmarks; used for heights, within about 0.5 mm",
+  "boards": "iFixit's four board photographs, registered to the scan by the small parts both show; within about 0.25 mm",
+  "frame": "iFixit's photograph of the empty body, straight on; within about 0.5 mm",
+  "guides": "iFixit's repair guides 199457, 199458, 199459, 207488 and 207498: order, screw lengths, cables, plugs and covers",
+  "manual": "Apple's repair manual 124248 and articles 123365 to 123375: part names and order, screws",
+  "specs": "Apple's tech specs 125090",
+  "press": "three Apple press pictures, solved as cameras for the outline"
+ },
+ "entries": [
+  {
+   "key": "outline.size",
+   "value": [
+    71.85,
+    150.01
+   ],
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "mark": "outline",
+    "what": "size"
+   }
+  },
+  {
+   "key": "plateau.V-V.0.8",
+   "value": 8.26,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 0.8 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.0.8"
+   }
+  },
+  {
+   "key": "plateau.V-V.2",
+   "value": 8.72,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 2 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.2"
+   }
+  },
+  {
+   "key": "plateau.V-V.3",
+   "value": 8.97,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 3 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.3"
+   }
+  },
+  {
+   "key": "plateau.V-V.4",
+   "value": 9.53,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 4 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.4"
+   }
+  },
+  {
+   "key": "plateau.V-V.4.6",
+   "value": 10.23,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 4.6 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.4.6"
+   }
+  },
+  {
+   "key": "plateau.V-V.20",
+   "value": 11.3,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 20 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.20"
+   }
+  },
+  {
+   "key": "plateau.V-V.43.4",
+   "value": 10.17,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 43.4 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.43.4"
+   }
+  },
+  {
+   "key": "plateau.V-V.44",
+   "value": 9.51,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 44 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.44"
+   }
+  },
+  {
+   "key": "plateau.V-V.45",
+   "value": 8.97,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 45 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.45"
+   }
+  },
+  {
+   "key": "plateau.V-V.46",
+   "value": 8.79,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 46 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.46"
+   }
+  },
+  {
+   "key": "plateau.V-V.47.5",
+   "value": 8.75,
+   "tol": 0.07,
+   "source": "drawing, section V-V: depth of the back from the front glass at 47.5 mm from the top edge",
+   "check": {
+    "mark": "cut.V-V.47.5"
+   }
+  },
+  {
+   "key": "plateau.S-S.0.8",
+   "value": 8.29,
+   "tol": 0.07,
+   "source": "drawing, section S-S: depth of the back from the front glass at 0.8 mm from the top edge",
+   "check": {
+    "mark": "cut.S-S.0.8"
+   }
+  },
+  {
+   "key": "plateau.S-S.2",
+   "value": 8.76,
+   "tol": 0.07,
+   "source": "drawing, section S-S: depth of the back from the front glass at 2 mm from the top edge",
+   "check": {
+    "mark": "cut.S-S.2"
+   }
+  },
+  {
+   "key": "plateau.S-S.3",
+   "value": 9.0,
+   "tol": 0.07,
+   "source": "drawing, section S-S: depth of the back from the front glass at 3 mm from the top edge",
+   "check": {
+    "mark": "cut.S-S.3"
+   }
+  },
+  {
+   "key": "plateau.S-S.4",
+   "value": 9.53,
+   "tol": 0.07,
+   "source": "drawing, section S-S: depth of the back from the front glass at 4 mm from the top edge",
+   "check": {
+    "mark": "cut.S-S.4"
+   }
+  },
+  {
+   "key": "plateau.S-S.4.6",
+   "value": 10.17,
+   "tol": 0.07,
+   "source": "drawing, section S-S: depth of the back from the front glass at 4.6 mm from the top edge",
+   "check": {
+    "mark": "cut.S-S.4.6"
+   }
+  },
+  {
+   "key": "plateau.S-S.43.4",
+   "value": 10.13,
+   "tol": 0.07,
+   "source": "drawing, section S-S: depth of the back from the front glass at 43.4 mm from the top edge",
+   "check": {
+    "mark": "cut.S-S.43.4"
+   }
+  },
+  {
+   "key": "plateau.S-S.44",
+   "value": 9.51,
+   "tol": 0.07,
+   "source": "drawing, section S-S: depth of the back from the front glass at 44 mm from the top edge",
+   "check": {
+    "mark": "cut.S-S.44"
+   }
+  },
+  {
+   "key": "plateau.S-S.45",
+   "value": 9.0,
+   "tol": 0.07,
+   "source": "drawing, section S-S: depth of the back from the front glass at 45 mm from the top edge",
+   "check": {
+    "mark": "cut.S-S.45"
+   }
+  },
+  {
+   "key": "plateau.S-S.46",
+   "value": 8.83,
+   "tol": 0.07,
+   "source": "drawing, section S-S: depth of the back from the front glass at 46 mm from the top edge",
+   "check": {
+    "mark": "cut.S-S.46"
+   }
+  },
+  {
+   "key": "plateau.S-S.47.5",
+   "value": 8.79,
+   "tol": 0.07,
+   "source": "drawing, section S-S: depth of the back from the front glass at 47.5 mm from the top edge",
+   "check": {
+    "mark": "cut.S-S.47.5"
+   }
+  },
+  {
+   "key": "plateau.T-T.0.8",
+   "value": 8.24,
+   "tol": 0.07,
+   "source": "drawing, section T-T: depth of the back from the front glass at 0.8 mm from the top edge",
+   "check": {
+    "mark": "cut.T-T.0.8"
+   }
+  },
+  {
+   "key": "plateau.T-T.2",
+   "value": 8.72,
+   "tol": 0.07,
+   "source": "drawing, section T-T: depth of the back from the front glass at 2 mm from the top edge",
+   "check": {
+    "mark": "cut.T-T.2"
+   }
+  },
+  {
+   "key": "plateau.T-T.3",
+   "value": 8.95,
+   "tol": 0.07,
+   "source": "drawing, section T-T: depth of the back from the front glass at 3 mm from the top edge",
+   "check": {
+    "mark": "cut.T-T.3"
+   }
+  },
+  {
+   "key": "plateau.T-T.4",
+   "value": 9.46,
+   "tol": 0.07,
+   "source": "drawing, section T-T: depth of the back from the front glass at 4 mm from the top edge",
+   "check": {
+    "mark": "cut.T-T.4"
+   }
+  },
+  {
+   "key": "plateau.T-T.4.6",
+   "value": 10.07,
+   "tol": 0.07,
+   "source": "drawing, section T-T: depth of the back from the front glass at 4.6 mm from the top edge",
+   "check": {
+    "mark": "cut.T-T.4.6"
+   }
+  },
+  {
+   "key": "plateau.T-T.43.4",
+   "value": 10.03,
+   "tol": 0.07,
+   "source": "drawing, section T-T: depth of the back from the front glass at 43.4 mm from the top edge",
+   "check": {
+    "mark": "cut.T-T.43.4"
+   }
+  },
+  {
+   "key": "plateau.T-T.44",
+   "value": 9.44,
+   "tol": 0.07,
+   "source": "drawing, section T-T: depth of the back from the front glass at 44 mm from the top edge",
+   "check": {
+    "mark": "cut.T-T.44"
+   }
+  },
+  {
+   "key": "plateau.T-T.45",
+   "value": 8.94,
+   "tol": 0.07,
+   "source": "drawing, section T-T: depth of the back from the front glass at 45 mm from the top edge",
+   "check": {
+    "mark": "cut.T-T.45"
+   }
+  },
+  {
+   "key": "plateau.T-T.46",
+   "value": 8.78,
+   "tol": 0.07,
+   "source": "drawing, section T-T: depth of the back from the front glass at 46 mm from the top edge",
+   "check": {
+    "mark": "cut.T-T.46"
+   }
+  },
+  {
+   "key": "plateau.T-T.47.5",
+   "value": 8.75,
+   "tol": 0.07,
+   "source": "drawing, section T-T: depth of the back from the front glass at 47.5 mm from the top edge",
+   "check": {
+    "mark": "cut.T-T.47.5"
+   }
+  },
+  {
+   "key": "plateau.P-P.-29.87",
+   "value": 9.42,
+   "tol": 0.07,
+   "source": "drawing, section P-P: depth of the back from the front glass at -29.87 mm from the middle",
+   "check": {
+    "mark": "cut.P-P.-29.87"
+   }
+  },
+  {
+   "key": "plateau.P-P.-31.13",
+   "value": 8.96,
+   "tol": 0.07,
+   "source": "drawing, section P-P: depth of the back from the front glass at -31.13 mm from the middle",
+   "check": {
+    "mark": "cut.P-P.-31.13"
+   }
+  },
+  {
+   "key": "plateau.P-P.-32.4",
+   "value": 8.75,
+   "tol": 0.07,
+   "source": "drawing, section P-P: depth of the back from the front glass at -32.4 mm from the middle",
+   "check": {
+    "mark": "cut.P-P.-32.4"
+   }
+  },
+  {
+   "key": "plateau.P-P.-33.66",
+   "value": 8.45,
+   "tol": 0.07,
+   "source": "drawing, section P-P: depth of the back from the front glass at -33.66 mm from the middle",
+   "check": {
+    "mark": "cut.P-P.-33.66"
+   }
+  },
+  {
+   "key": "plateau.P-P.29.89",
+   "value": 9.41,
+   "tol": 0.07,
+   "source": "drawing, section P-P: depth of the back from the front glass at 29.89 mm from the middle",
+   "check": {
+    "mark": "cut.P-P.29.89"
+   }
+  },
+  {
+   "key": "plateau.P-P.31.15",
+   "value": 8.96,
+   "tol": 0.07,
+   "source": "drawing, section P-P: depth of the back from the front glass at 31.15 mm from the middle",
+   "check": {
+    "mark": "cut.P-P.31.15"
+   }
+  },
+  {
+   "key": "plateau.P-P.32.42",
+   "value": 8.75,
+   "tol": 0.07,
+   "source": "drawing, section P-P: depth of the back from the front glass at 32.42 mm from the middle",
+   "check": {
+    "mark": "cut.P-P.32.42"
+   }
+  },
+  {
+   "key": "plateau.P-P.33.68",
+   "value": 8.44,
+   "tol": 0.07,
+   "source": "drawing, section P-P: depth of the back from the front glass at 33.68 mm from the middle",
+   "check": {
+    "mark": "cut.P-P.33.68"
+   }
+  },
+  {
+   "key": "plateau.R-R.-31.43",
+   "value": 9.38,
+   "tol": 0.07,
+   "source": "drawing, section R-R: depth of the back from the front glass at -31.43 mm from the middle",
+   "check": {
+    "mark": "cut.R-R.-31.43"
+   }
+  },
+  {
+   "key": "plateau.R-R.-32.48",
+   "value": 8.94,
+   "tol": 0.07,
+   "source": "drawing, section R-R: depth of the back from the front glass at -32.48 mm from the middle",
+   "check": {
+    "mark": "cut.R-R.-32.48"
+   }
+  },
+  {
+   "key": "plateau.R-R.-33.54",
+   "value": 8.73,
+   "tol": 0.07,
+   "source": "drawing, section R-R: depth of the back from the front glass at -33.54 mm from the middle",
+   "check": {
+    "mark": "cut.R-R.-33.54"
+   }
+  },
+  {
+   "key": "plateau.R-R.-34.59",
+   "value": 8.39,
+   "tol": 0.07,
+   "source": "drawing, section R-R: depth of the back from the front glass at -34.59 mm from the middle",
+   "check": {
+    "mark": "cut.R-R.-34.59"
+   }
+  },
+  {
+   "key": "plateau.R-R.31.43",
+   "value": 9.38,
+   "tol": 0.07,
+   "source": "drawing, section R-R: depth of the back from the front glass at 31.43 mm from the middle",
+   "check": {
+    "mark": "cut.R-R.31.43"
+   }
+  },
+  {
+   "key": "plateau.R-R.32.48",
+   "value": 8.94,
+   "tol": 0.07,
+   "source": "drawing, section R-R: depth of the back from the front glass at 32.48 mm from the middle",
+   "check": {
+    "mark": "cut.R-R.32.48"
+   }
+  },
+  {
+   "key": "plateau.R-R.33.54",
+   "value": 8.73,
+   "tol": 0.07,
+   "source": "drawing, section R-R: depth of the back from the front glass at 33.54 mm from the middle",
+   "check": {
+    "mark": "cut.R-R.33.54"
+   }
+  },
+  {
+   "key": "plateau.R-R.34.59",
+   "value": 8.4,
+   "tol": 0.07,
+   "source": "drawing, section R-R: depth of the back from the front glass at 34.59 mm from the middle",
+   "check": {
+    "mark": "cut.R-R.34.59"
+   }
+  },
+  {
+   "key": "lens.ultra_wide.centre",
+   "value": [
+    21.555,
+    -60.635
+   ],
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     20.555,
+     -61.635,
+     -8.75,
+     22.555,
+     -59.635,
+     -7.2
+    ]
+   }
+  },
+  {
+   "key": "lens.main.centre",
+   "value": [
+    21.555,
+    -41.395
+   ],
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     20.555,
+     -42.395,
+     -8.75,
+     22.555,
+     -40.395,
+     -7.2
+    ]
+   }
+  },
+  {
+   "key": "lens.telephoto.centre",
+   "value": [
+    3.565,
+    -51.015
+   ],
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     2.565,
+     -52.015,
+     -8.75,
+     4.565,
+     -50.015,
+     -7.2
+    ]
+   }
+  },
+  {
+   "key": "lens.ring.outer_diameter",
+   "value": 16.2,
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "size",
+    "within": [
+     20.555,
+     -42.395,
+     -8.75,
+     22.555,
+     -40.395,
+     -7.2
+    ],
+    "axis": "x"
+   }
+  },
+  {
+   "key": "lens.ring.top",
+   "value": -8.62,
+   "tol": 0.03,
+   "source": "drawing: 12.995 mm behind the front glass",
+   "check": {
+    "part": "enclosure",
+    "what": "min",
+    "within": [
+     20.555,
+     -42.395,
+     -8.63,
+     22.555,
+     -40.395,
+     -8.5
+    ],
+    "axis": "z"
+   }
+  },
+  {
+   "key": "lens.glass.top",
+   "value": -8.805,
+   "tol": 0.03,
+   "source": "drawing: 13.18 mm behind the front glass",
+   "check": {
+    "part": "enclosure",
+    "what": "min",
+    "within": [
+     20.555,
+     -42.395,
+     -8.75,
+     22.555,
+     -40.395,
+     -8.2
+    ],
+    "axis": "z"
+   }
+  },
+  {
+   "key": "flash.centre",
+   "value": [
+    -22.105,
+    -61.185
+   ],
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "flash",
+    "what": "centre",
+    "within": [
+     -22.305,
+     -61.385,
+     -6.6,
+     -21.905,
+     -60.985,
+     -6.1
+    ]
+   }
+  },
+  {
+   "key": "flash.diameter",
+   "value": 6.72,
+   "tol": 0.1,
+   "source": "drawing",
+   "check": {
+    "part": "flash",
+    "what": "size",
+    "within": [
+     -22.305,
+     -61.385,
+     -6.6,
+     -21.905,
+     -60.985,
+     -6.1
+    ],
+    "axis": "x"
+   }
+  },
+  {
+   "key": "lidar.window.centre",
+   "value": [
+    -22.105,
+    -40.845
+   ],
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     -22.305,
+     -41.045,
+     -7,
+     -21.905,
+     -40.645,
+     -6.3
+    ]
+   }
+  },
+  {
+   "key": "lidar.window.diameter",
+   "value": 6.6,
+   "tol": 0.1,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "size",
+    "within": [
+     -22.305,
+     -41.045,
+     -7,
+     -21.905,
+     -40.645,
+     -6.3
+    ],
+    "axis": "x"
+   }
+  },
+  {
+   "key": "rear_microphone.centre",
+   "value": [
+    -22.105,
+    -51.015
+   ],
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "flash",
+    "what": "centre",
+    "within": [
+     -22.305,
+     -51.215,
+     -6,
+     -21.905,
+     -50.815,
+     -5.6
+    ]
+   }
+  },
+  {
+   "key": "button.action.centre_y",
+   "value": -40.725,
+   "tol": 0.05,
+   "source": "drawing: 30.83 to 37.73 mm from the top",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     -36.3,
+     -44.675,
+     -0.5,
+     -35.2,
+     -36.775,
+     0.5
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "button.action.length",
+   "value": 6.9,
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "size",
+    "within": [
+     -36.3,
+     -44.675,
+     -0.5,
+     -35.2,
+     -36.775,
+     0.5
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "button.volume_up.centre_y",
+   "value": -26.575,
+   "tol": 0.05,
+   "source": "drawing: 42.83 to 54.03 mm from the top",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     -36.3,
+     -32.675,
+     -0.5,
+     -35.2,
+     -20.475,
+     0.5
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "button.volume_up.length",
+   "value": 11.2,
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "size",
+    "within": [
+     -36.3,
+     -32.675,
+     -0.5,
+     -35.2,
+     -20.475,
+     0.5
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "button.volume_down.centre_y",
+   "value": -12.375,
+   "tol": 0.05,
+   "source": "drawing: 57.03 to 68.23 mm from the top",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     -36.3,
+     -18.475,
+     -0.5,
+     -35.2,
+     -6.275,
+     0.5
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "button.volume_down.length",
+   "value": 11.2,
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "size",
+    "within": [
+     -36.3,
+     -18.475,
+     -0.5,
+     -35.2,
+     -6.275,
+     0.5
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "button.side.centre_y",
+   "value": -19.475,
+   "tol": 0.05,
+   "source": "drawing: 46.68 to 64.38 mm from the top",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     35.2,
+     -28.825,
+     -0.5,
+     36.3,
+     -10.125,
+     0.5
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "button.side.length",
+   "value": 17.7,
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "size",
+    "within": [
+     35.2,
+     -28.825,
+     -0.5,
+     36.3,
+     -10.125,
+     0.5
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "button.camera_control.centre_y",
+   "value": 23.395,
+   "tol": 0.05,
+   "source": "drawing: 89.85 to 106.95 mm from the top",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     35.2,
+     14.345,
+     -0.5,
+     36.3,
+     32.445,
+     0.5
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "button.camera_control.length",
+   "value": 17.1,
+   "tol": 0.05,
+   "source": "drawing",
+   "check": {
+    "part": "enclosure",
+    "what": "size",
+    "within": [
+     35.2,
+     14.345,
+     -0.5,
+     36.3,
+     32.445,
+     0.5
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "bottom.holes_x",
+   "value": [
+    -20.525,
+    -18.275,
+    -16.015,
+    -13.765,
+    -11.505,
+    11.505,
+    13.765,
+    16.015,
+    18.275,
+    20.525
+   ],
+   "tol": 0.03,
+   "source": "drawing",
+   "check": {
+    "mark": "port.holes"
+   }
+  },
+  {
+   "key": "bottom.port_opening",
+   "value": [
+    9.0,
+    3.14
+   ],
+   "tol": 0.03,
+   "source": "drawing",
+   "check": {
+    "mark": "port.opening"
+   }
+  },
+  {
+   "key": "bottom.screw_holes_x",
+   "value": [
+    -6.925,
+    6.925
+   ],
+   "tol": 0.03,
+   "source": "drawing",
+   "check": {
+    "mark": "port.screws"
+   }
+  },
+  {
+   "key": "back_window.size",
+   "value": [
+    64.01,
+    97.2
+   ],
+   "tol": 0.05,
+   "source": "drawing (window less 0.08 mm of clearance a side)",
+   "check": {
+    "part": "back-glass",
+    "what": "size",
+    "within": [
+     -1,
+     20,
+     -4.1,
+     1,
+     23,
+     -3.9
+    ]
+   }
+  },
+  {
+   "key": "magsafe.ring.outer_diameter",
+   "value": 52.98,
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "back-glass",
+    "what": "size",
+    "within": [
+     -27,
+     -25,
+     -3.32,
+     27,
+     30,
+     -3.2
+    ],
+    "axis": "x"
+   }
+  },
+  {
+   "key": "magsafe.centre",
+   "value": [
+    0.04,
+    2.6
+   ],
+   "tol": 0.2,
+   "source": "ct (drawing puts it at 2.74)",
+   "check": {
+    "part": "back-glass",
+    "what": "centre",
+    "within": [
+     -0.5,
+     2,
+     -3.43,
+     0.6,
+     3.2,
+     -3.4
+    ]
+   }
+  },
+  {
+   "key": "magsafe.coil.diameter",
+   "value": 42.0,
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "back-glass",
+    "what": "size",
+    "within": [
+     -0.5,
+     2,
+     -3.43,
+     0.6,
+     3.2,
+     -3.4
+    ],
+    "axis": "x"
+   }
+  },
+  {
+   "key": "magsafe.bar",
+   "value": [
+    5.75,
+    19.41
+   ],
+   "tol": 0.2,
+   "source": "ct",
+   "check": {
+    "part": "back-glass",
+    "what": "size",
+    "within": [
+     -3.2,
+     33.5,
+     -3.32,
+     3.2,
+     53.6,
+     -3.2
+    ]
+   }
+  },
+  {
+   "key": "magsafe.bar.centre_y",
+   "value": 43.61,
+   "tol": 0.2,
+   "source": "ct",
+   "check": {
+    "part": "back-glass",
+    "what": "centre",
+    "within": [
+     -1,
+     35,
+     -3.32,
+     1,
+     52,
+     -3.2
+    ],
+    "axis": "y"
+   }
+  },
+  {
+   "key": "magsafe.magnets",
+   "value": 18,
+   "tol": 0,
+   "unit": "pieces",
+   "source": "ct: sixteen from one gap to the other and two between the gaps",
+   "check": {
+    "mark": "count.magnets"
+   }
+  },
+  {
+   "key": "battery.shell.centre",
+   "value": [
+    0.11,
+    20.99
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     -1.09,
+     19.79,
+     -2.07,
+     1.31,
+     22.19,
+     -1.91
+    ]
+   }
+  },
+  {
+   "key": "battery.shell.size",
+   "value": [
+    58.76,
+    69.46
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "size",
+    "within": [
+     -1.09,
+     19.79,
+     -2.07,
+     1.31,
+     22.19,
+     -1.91
+    ]
+   }
+  },
+  {
+   "key": "battery.cell.centre",
+   "value": [
+    0.45,
+    21.7
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     -0.35,
+     20.9,
+     0.24,
+     1.25,
+     22.5,
+     0.34
+    ]
+   }
+  },
+  {
+   "key": "battery.cell.size",
+   "value": [
+    57.1,
+    67.2
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "size",
+    "within": [
+     -0.35,
+     20.9,
+     0.24,
+     1.25,
+     22.5,
+     0.34
+    ]
+   }
+  },
+  {
+   "key": "vapor_chamber.centre",
+   "value": [
+    -0.15,
+    1.66
+   ],
+   "tol": 0.35,
+   "source": "ct (rim) and tear (one chamber lifted out)",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     -1.15,
+     0.665,
+     3.07,
+     0.85,
+     2.665,
+     3.17
+    ]
+   }
+  },
+  {
+   "key": "vapor_chamber.size",
+   "value": [
+    26.92,
+    72.05
+   ],
+   "tol": 0.35,
+   "source": "ct (rim) and tear (one chamber lifted out)",
+   "check": {
+    "part": "battery",
+    "what": "size",
+    "within": [
+     -1.15,
+     0.665,
+     3.07,
+     0.85,
+     2.665,
+     3.17
+    ]
+   }
+  },
+  {
+   "key": "vapor_chamber.posts",
+   "value": 193,
+   "tol": 0,
+   "unit": "pieces",
+   "source": "ct: eleven columns 1.483 mm apart, posts every 4.03 mm, alternate columns shifted half a step",
+   "check": {
+    "mark": "count.chamberPosts"
+   }
+  },
+  {
+   "key": "top_speaker.magnet_1.centre",
+   "value": [
+    -26.88,
+    -57.96
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "centre",
+    "within": [
+     -27.225,
+     -58.31,
+     0.775,
+     -26.525,
+     -57.61,
+     1.375
+    ]
+   }
+  },
+  {
+   "key": "top_speaker.magnet_1.size",
+   "value": [
+    1.37,
+    10.8
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "size",
+    "within": [
+     -27.225,
+     -58.31,
+     0.775,
+     -26.525,
+     -57.61,
+     1.375
+    ]
+   }
+  },
+  {
+   "key": "top_speaker.magnet_2.centre",
+   "value": [
+    -19.91,
+    -57.94
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "centre",
+    "within": [
+     -20.265,
+     -58.285,
+     0.775,
+     -19.565,
+     -57.585,
+     1.375
+    ]
+   }
+  },
+  {
+   "key": "top_speaker.magnet_2.size",
+   "value": [
+    1.37,
+    10.83
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "size",
+    "within": [
+     -20.265,
+     -58.285,
+     0.775,
+     -19.565,
+     -57.585,
+     1.375
+    ]
+   }
+  },
+  {
+   "key": "top_speaker.magnet_3.centre",
+   "value": [
+    -23.37,
+    -64.78
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "centre",
+    "within": [
+     -23.72,
+     -65.135,
+     0.775,
+     -23.02,
+     -64.435,
+     1.375
+    ]
+   }
+  },
+  {
+   "key": "top_speaker.magnet_3.size",
+   "value": [
+    4.12,
+    1.29
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "size",
+    "within": [
+     -23.72,
+     -65.135,
+     0.775,
+     -23.02,
+     -64.435,
+     1.375
+    ]
+   }
+  },
+  {
+   "key": "top_speaker.magnet_4.centre",
+   "value": [
+    -23.41,
+    -51.06
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "centre",
+    "within": [
+     -23.76,
+     -51.41,
+     0.775,
+     -23.06,
+     -50.71,
+     1.375
+    ]
+   }
+  },
+  {
+   "key": "top_speaker.magnet_4.size",
+   "value": [
+    4.12,
+    1.26
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "size",
+    "within": [
+     -23.76,
+     -51.41,
+     0.775,
+     -23.06,
+     -50.71,
+     1.375
+    ]
+   }
+  },
+  {
+   "key": "top_speaker.plate.centre",
+   "value": [
+    -23.41,
+    -57.85
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "centre",
+    "within": [
+     -23.76,
+     -58.2,
+     0.775,
+     -23.06,
+     -57.5,
+     1.375
+    ]
+   }
+  },
+  {
+   "key": "top_speaker.plate.size",
+   "value": [
+    4.08,
+    11.9
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "size",
+    "within": [
+     -23.76,
+     -58.2,
+     0.775,
+     -23.06,
+     -57.5,
+     1.375
+    ]
+   }
+  },
+  {
+   "key": "bottom_speaker.magnet_1.centre",
+   "value": [
+    -16.91,
+    56.09
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "centre",
+    "within": [
+     -17.265,
+     55.735,
+     -0.125,
+     -16.565,
+     56.435,
+     0.475
+    ]
+   }
+  },
+  {
+   "key": "bottom_speaker.magnet_1.size",
+   "value": [
+    7.21,
+    7.53
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "size",
+    "within": [
+     -17.265,
+     55.735,
+     -0.125,
+     -16.565,
+     56.435,
+     0.475
+    ]
+   }
+  },
+  {
+   "key": "bottom_speaker.magnet_2.centre",
+   "value": [
+    -23.06,
+    62.42
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "centre",
+    "within": [
+     -23.41,
+     62.07,
+     -0.125,
+     -22.71,
+     62.77,
+     0.475
+    ]
+   }
+  },
+  {
+   "key": "bottom_speaker.magnet_2.size",
+   "value": [
+    7.28,
+    7.04
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "size",
+    "within": [
+     -23.41,
+     62.07,
+     -0.125,
+     -22.71,
+     62.77,
+     0.475
+    ]
+   }
+  },
+  {
+   "key": "bottom_speaker.magnet_3.centre",
+   "value": [
+    -15.22,
+    63.99
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "centre",
+    "within": [
+     -15.57,
+     63.64,
+     -0.125,
+     -14.87,
+     64.34,
+     0.475
+    ]
+   }
+  },
+  {
+   "key": "bottom_speaker.magnet_3.size",
+   "value": [
+    3.98,
+    4.22
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "size",
+    "within": [
+     -15.57,
+     63.64,
+     -0.125,
+     -14.87,
+     64.34,
+     0.475
+    ]
+   }
+  },
+  {
+   "key": "bottom_speaker.magnet_4.centre",
+   "value": [
+    -24.82,
+    54.21
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "centre",
+    "within": [
+     -25.165,
+     53.86,
+     -0.125,
+     -24.465,
+     54.56,
+     0.475
+    ]
+   }
+  },
+  {
+   "key": "bottom_speaker.magnet_4.size",
+   "value": [
+    3.93,
+    4.04
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "size",
+    "within": [
+     -25.165,
+     53.86,
+     -0.125,
+     -24.465,
+     54.56,
+     0.475
+    ]
+   }
+  },
+  {
+   "key": "bottom_speaker.plate.centre",
+   "value": [
+    -19.95,
+    59.06
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "centre",
+    "within": [
+     -20.3,
+     58.715,
+     -0.125,
+     -19.6,
+     59.415,
+     0.475
+    ]
+   }
+  },
+  {
+   "key": "bottom_speaker.plate.size",
+   "value": [
+    9.14,
+    9.11
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "size",
+    "within": [
+     -20.3,
+     58.715,
+     -0.125,
+     -19.6,
+     59.415,
+     0.475
+    ]
+   }
+  },
+  {
+   "key": "taptic.can.centre",
+   "value": [
+    16.3,
+    61.23
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "taptic-engine",
+    "what": "centre",
+    "within": [
+     15.7,
+     60.625,
+     2.41,
+     16.9,
+     61.825,
+     2.61
+    ]
+   }
+  },
+  {
+   "key": "taptic.can.size",
+   "value": [
+    18.5,
+    8.45
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "taptic-engine",
+    "what": "size",
+    "within": [
+     15.7,
+     60.625,
+     2.41,
+     16.9,
+     61.825,
+     2.61
+    ]
+   }
+  },
+  {
+   "key": "camera.main.can.centre",
+   "value": [
+    21.64,
+    -41.52
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     21.04,
+     -42.125,
+     2.65,
+     22.24,
+     -40.925,
+     2.75
+    ]
+   }
+  },
+  {
+   "key": "camera.main.can.size",
+   "value": [
+    20.26,
+    21.41
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "size",
+    "within": [
+     21.04,
+     -42.125,
+     2.65,
+     22.24,
+     -40.925,
+     2.75
+    ]
+   }
+  },
+  {
+   "key": "camera.ultra_wide.can.centre",
+   "value": [
+    21.71,
+    -60.84
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     21.11,
+     -61.445,
+     2.65,
+     22.31,
+     -60.245,
+     2.75
+    ]
+   }
+  },
+  {
+   "key": "camera.ultra_wide.can.size",
+   "value": [
+    14.34,
+    13.37
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "size",
+    "within": [
+     21.11,
+     -61.445,
+     2.65,
+     22.31,
+     -60.245,
+     2.75
+    ]
+   }
+  },
+  {
+   "key": "camera.telephoto.can.centre",
+   "value": [
+    -1.36,
+    -51.25
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     -1.96,
+     -51.85,
+     2.65,
+     -0.76,
+     -50.65,
+     2.75
+    ]
+   }
+  },
+  {
+   "key": "camera.telephoto.can.size",
+   "value": [
+    24.48,
+    19.6
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "size",
+    "within": [
+     -1.96,
+     -51.85,
+     2.65,
+     -0.76,
+     -50.65,
+     2.75
+    ]
+   }
+  },
+  {
+   "key": "camera.main.magnet_1.centre",
+   "value": [
+    15.73,
+    -48.22
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     15.375,
+     -48.565,
+     0.325,
+     16.075,
+     -47.865,
+     0.925
+    ]
+   }
+  },
+  {
+   "key": "camera.main.magnet_2.centre",
+   "value": [
+    27.52,
+    -48.22
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     27.17,
+     -48.57,
+     0.325,
+     27.87,
+     -47.87,
+     0.925
+    ]
+   }
+  },
+  {
+   "key": "camera.main.magnet_3.centre",
+   "value": [
+    15.81,
+    -34.7
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     15.46,
+     -35.055,
+     0.325,
+     16.16,
+     -34.355,
+     0.925
+    ]
+   }
+  },
+  {
+   "key": "camera.main.magnet_4.centre",
+   "value": [
+    27.46,
+    -34.7
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     27.11,
+     -35.05,
+     0.325,
+     27.81,
+     -34.35,
+     0.925
+    ]
+   }
+  },
+  {
+   "key": "camera.telephoto.magnet_1.centre",
+   "value": [
+    -5.04,
+    -59.32
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     -5.39,
+     -59.67,
+     -0.52,
+     -4.69,
+     -58.97,
+     -0.28
+    ]
+   }
+  },
+  {
+   "key": "camera.telephoto.magnet_2.centre",
+   "value": [
+    -4.72,
+    -43.62
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     -5.075,
+     -43.97,
+     -0.42,
+     -4.375,
+     -43.27,
+     -0.18
+    ]
+   }
+  },
+  {
+   "key": "camera.telephoto.magnet_3.centre",
+   "value": [
+    -10.89,
+    -50.94
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     -11.245,
+     -51.285,
+     -0.22,
+     -10.545,
+     -50.585,
+     0.02
+    ]
+   }
+  },
+  {
+   "key": "camera.ultra_wide.magnet_1.centre",
+   "value": [
+    15.57,
+    -60.65
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     15.22,
+     -61.0,
+     0.35,
+     15.92,
+     -60.3,
+     0.95
+    ]
+   }
+  },
+  {
+   "key": "camera.ultra_wide.magnet_2.centre",
+   "value": [
+    27.77,
+    -60.58
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     27.42,
+     -60.93,
+     0.35,
+     28.12,
+     -60.23,
+     0.95
+    ]
+   }
+  },
+  {
+   "key": "camera.telephoto.front_lens",
+   "value": [
+    3.55,
+    -51.07
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     3.35,
+     -51.27,
+     -5.2,
+     3.75,
+     -50.87,
+     -4.9
+    ]
+   }
+  },
+  {
+   "key": "front_camera.can.centre",
+   "value": [
+    7.38,
+    -66.97
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "front-camera",
+    "what": "centre",
+    "within": [
+     6.785,
+     -67.565,
+     3.1,
+     7.985,
+     -66.365,
+     3.2
+    ]
+   }
+  },
+  {
+   "key": "front_camera.can.size",
+   "value": [
+    10.97,
+    7.89
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "front-camera",
+    "what": "size",
+    "within": [
+     6.785,
+     -67.565,
+     3.1,
+     7.985,
+     -66.365,
+     3.2
+    ]
+   }
+  },
+  {
+   "key": "front_camera.infrared_can.centre",
+   "value": [
+    -4.33,
+    -66.81
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "front-camera",
+    "what": "centre",
+    "within": [
+     -4.93,
+     -67.415,
+     3.1,
+     -3.73,
+     -66.215,
+     3.2
+    ]
+   }
+  },
+  {
+   "key": "front_camera.infrared_can.size",
+   "value": [
+    12.1,
+    8.19
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "front-camera",
+    "what": "size",
+    "within": [
+     -4.93,
+     -67.415,
+     3.1,
+     -3.73,
+     -66.215,
+     3.2
+    ]
+   }
+  },
+  {
+   "key": "front_camera.magnet_1.centre",
+   "value": [
+    3.3,
+    -69.91
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "front-camera",
+    "what": "centre",
+    "within": [
+     2.955,
+     -70.265,
+     0.45,
+     3.655,
+     -69.565,
+     1.05
+    ]
+   }
+  },
+  {
+   "key": "front_camera.magnet_2.centre",
+   "value": [
+    11.61,
+    -69.82
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "front-camera",
+    "what": "centre",
+    "within": [
+     11.255,
+     -70.17,
+     0.45,
+     11.955,
+     -69.47,
+     1.05
+    ]
+   }
+  },
+  {
+   "key": "front_camera.magnet_3.centre",
+   "value": [
+    3.19,
+    -64.42
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "front-camera",
+    "what": "centre",
+    "within": [
+     2.84,
+     -64.77,
+     0.45,
+     3.54,
+     -64.07,
+     1.05
+    ]
+   }
+  },
+  {
+   "key": "front_camera.magnet_4.centre",
+   "value": [
+    11.58,
+    -64.34
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "front-camera",
+    "what": "centre",
+    "within": [
+     11.23,
+     -64.695,
+     0.45,
+     11.93,
+     -63.995,
+     1.05
+    ]
+   }
+  },
+  {
+   "key": "lidar.can.centre",
+   "value": [
+    -22.29,
+    -40.31
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "lidar",
+    "what": "centre",
+    "within": [
+     -22.89,
+     -40.91,
+     -5.475,
+     -21.69,
+     -39.71,
+     -5.375
+    ]
+   }
+  },
+  {
+   "key": "lidar.can.size",
+   "value": [
+    7.64,
+    10.26
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "lidar",
+    "what": "size",
+    "within": [
+     -22.89,
+     -40.91,
+     -5.475,
+     -21.69,
+     -39.71,
+     -5.375
+    ]
+   }
+  },
+  {
+   "key": "rear_microphone.can.centre",
+   "value": [
+    -23.2,
+    -49.75
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "flash",
+    "what": "centre",
+    "within": [
+     -23.595,
+     -50.155,
+     -5.51,
+     -22.795,
+     -49.355,
+     -5.33
+    ]
+   }
+  },
+  {
+   "key": "port.pin_1",
+   "value": [
+    -4.14,
+    63.23
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     -4.29,
+     63.08,
+     -0.4,
+     -3.99,
+     63.38,
+     0
+    ]
+   }
+  },
+  {
+   "key": "port.pin_2",
+   "value": [
+    -4.05,
+    64.23
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     -4.2,
+     64.08,
+     -0.4,
+     -3.9,
+     64.38,
+     0
+    ]
+   }
+  },
+  {
+   "key": "port.pin_3",
+   "value": [
+    4.17,
+    63.21
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     4.02,
+     63.06,
+     -0.4,
+     4.32,
+     63.36,
+     0
+    ]
+   }
+  },
+  {
+   "key": "port.pin_4",
+   "value": [
+    4.08,
+    64.25
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     3.93,
+     64.1,
+     -0.4,
+     4.23,
+     64.4,
+     0
+    ]
+   }
+  },
+  {
+   "key": "main_microphone.can.centre",
+   "value": [
+    18.96,
+    69.32
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "main-microphone",
+    "what": "centre",
+    "within": [
+     18.56,
+     68.925,
+     0.89,
+     19.36,
+     69.725,
+     1.01
+    ]
+   }
+  },
+  {
+   "key": "main_microphone.can.size",
+   "value": [
+    2.7,
+    1.11
+   ],
+   "tol": 0.25,
+   "source": "ct",
+   "check": {
+    "part": "main-microphone",
+    "what": "size",
+    "within": [
+     18.56,
+     68.925,
+     0.89,
+     19.36,
+     69.725,
+     1.01
+    ]
+   }
+  },
+  {
+   "key": "main_microphone.pressure_sensor.centre",
+   "value": [
+    12.43,
+    70.62
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "main-microphone",
+    "what": "centre",
+    "within": [
+     12.175,
+     70.375,
+     -0.05,
+     12.675,
+     70.875,
+     0.05
+    ]
+   }
+  },
+  {
+   "key": "main_microphone.pressure_sensor.size",
+   "value": [
+    3.41,
+    2.05
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "main-microphone",
+    "what": "size",
+    "within": [
+     12.175,
+     70.375,
+     -0.05,
+     12.675,
+     70.875,
+     0.05
+    ]
+   }
+  },
+  {
+   "key": "second_microphone.can.centre",
+   "value": [
+    -11.86,
+    70.42
+   ],
+   "tol": 0.35,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     -12.355,
+     69.92,
+     -1.1,
+     -11.355,
+     70.92,
+     1.1
+    ]
+   }
+  },
+  {
+   "key": "mmwave.board.centre",
+   "value": [
+    8.55,
+    -71.9
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "mmwave-antenna",
+    "what": "centre",
+    "within": [
+     8.25,
+     -72.2,
+     -1.2,
+     8.85,
+     -71.6,
+     -0.6
+    ]
+   }
+  },
+  {
+   "key": "mmwave.board.size",
+   "value": [
+    20.1,
+    0.36
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "mmwave-antenna",
+    "what": "size",
+    "within": [
+     8.25,
+     -72.2,
+     -1.2,
+     8.85,
+     -71.6,
+     -0.6
+    ]
+   }
+  },
+  {
+   "key": "sensor_module.centre",
+   "value": [
+    -14.4,
+    -68.69
+   ],
+   "tol": 0.3,
+   "source": "ct",
+   "check": {
+    "part": "display",
+    "what": "centre",
+    "within": [
+     -15.0,
+     -69.285,
+     1.05,
+     -13.8,
+     -68.085,
+     1.25
+    ]
+   }
+  },
+  {
+   "key": "screw.-28,-46.55",
+   "value": [
+    -28.01,
+    -46.56
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     -28.35,
+     -46.9,
+     2.74,
+     -27.65,
+     -46.2,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.3.9,-37.45",
+   "value": [
+    3.88,
+    -37.42
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     3.55,
+     -37.8,
+     2.74,
+     4.25,
+     -37.1,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.-28,-25.5",
+   "value": [
+    -28.05,
+    -25.54
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     -28.35,
+     -25.85,
+     2.74,
+     -27.65,
+     -25.15,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.29.12,-19.43",
+   "value": [
+    29.15,
+    -19.43
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     28.77,
+     -19.78,
+     2.74,
+     29.47,
+     -19.08,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.32.26,-54.95",
+   "value": [
+    32.25,
+    -54.92
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     31.91,
+     -55.3,
+     2.74,
+     32.61,
+     -54.6,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.32.53,-8.66",
+   "value": [
+    32.53,
+    -8.63
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     32.18,
+     -9.01,
+     2.74,
+     32.88,
+     -8.31,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.32.23,-0.25",
+   "value": [
+    32.21,
+    -0.26
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     31.88,
+     -0.6,
+     2.74,
+     32.58,
+     0.1,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.32.45,35.66",
+   "value": [
+    32.44,
+    35.65
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     32.1,
+     35.31,
+     2.74,
+     32.8,
+     36.01,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.32.33,47.9",
+   "value": [
+    32.36,
+    47.9
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     31.98,
+     47.55,
+     2.74,
+     32.68,
+     48.25,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.-32.46,-0.71",
+   "value": [
+    -32.46,
+    -0.71
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     -32.81,
+     -1.06,
+     2.74,
+     -32.11,
+     -0.36,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.-32.46,2.14",
+   "value": [
+    -32.46,
+    2.15
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     -32.81,
+     1.79,
+     2.74,
+     -32.11,
+     2.49,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.-32.45,24.52",
+   "value": [
+    -32.49,
+    24.52
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     -32.8,
+     24.17,
+     2.74,
+     -32.1,
+     24.87,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.-32.43,33.82",
+   "value": [
+    -32.46,
+    33.81
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     -32.78,
+     33.47,
+     2.74,
+     -32.08,
+     34.17,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.-32.4,48.13",
+   "value": [
+    -32.47,
+    48.11
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "battery",
+    "what": "centre",
+    "within": [
+     -32.75,
+     47.78,
+     2.74,
+     -32.05,
+     48.48,
+     3.32
+    ]
+   }
+  },
+  {
+   "key": "screw.-21.39,-70.9",
+   "value": [
+    -21.4,
+    -70.89
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "centre",
+    "within": [
+     -21.74,
+     -71.25,
+     0.42,
+     -21.04,
+     -70.55,
+     1.0
+    ]
+   }
+  },
+  {
+   "key": "screw.-31.4,-62.56",
+   "value": [
+    -31.4,
+    -62.56
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "centre",
+    "within": [
+     -31.75,
+     -62.91,
+     1.42,
+     -31.05,
+     -62.21,
+     2.0
+    ]
+   }
+  },
+  {
+   "key": "screw.-17.27,-46",
+   "value": [
+    -17.26,
+    -45.99
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "top-speaker",
+    "what": "centre",
+    "within": [
+     -17.62,
+     -46.35,
+     1.92,
+     -16.92,
+     -45.65,
+     2.5
+    ]
+   }
+  },
+  {
+   "key": "screw.21.76,-70.23",
+   "value": [
+    21.75,
+    -70.24
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     21.41,
+     -70.58,
+     2.52,
+     22.11,
+     -69.88,
+     3.1
+    ]
+   }
+  },
+  {
+   "key": "screw.29.3,-28.05",
+   "value": [
+    29.3,
+    -28.02
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     28.95,
+     -28.4,
+     1.52,
+     29.65,
+     -27.7,
+     2.1
+    ]
+   }
+  },
+  {
+   "key": "screw.-16.7,-41.6",
+   "value": [
+    -16.69,
+    -41.62
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "camera",
+    "what": "centre",
+    "within": [
+     -17.05,
+     -41.95,
+     0.72,
+     -16.35,
+     -41.25,
+     1.3
+    ]
+   }
+  },
+  {
+   "key": "screw.-29.17,-68.34",
+   "value": [
+    -29.17,
+    -68.36
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "flash",
+    "what": "centre",
+    "within": [
+     -29.52,
+     -68.69,
+     -1.88,
+     -28.82,
+     -67.99,
+     -1.3
+    ]
+   }
+  },
+  {
+   "key": "screw.-16.4,-63.3",
+   "value": [
+    -16.43,
+    -63.14
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "flash",
+    "what": "centre",
+    "within": [
+     -16.75,
+     -63.65,
+     -3.08,
+     -16.05,
+     -62.95,
+     -2.5
+    ]
+   }
+  },
+  {
+   "key": "screw.-24.4,-55.1",
+   "value": [
+    -24.37,
+    -55.11
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "flash",
+    "what": "centre",
+    "within": [
+     -24.75,
+     -55.45,
+     -4.58,
+     -24.05,
+     -54.75,
+     -4.0
+    ]
+   }
+  },
+  {
+   "key": "screw.-27.95,-49.85",
+   "value": [
+    -27.96,
+    -49.84
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "flash",
+    "what": "centre",
+    "within": [
+     -28.3,
+     -50.2,
+     -3.58,
+     -27.6,
+     -49.5,
+     -3.0
+    ]
+   }
+  },
+  {
+   "key": "screw.-15.05,-49.41",
+   "value": [
+    -15.05,
+    -49.41
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "flash",
+    "what": "centre",
+    "within": [
+     -15.4,
+     -49.76,
+     -3.18,
+     -14.7,
+     -49.06,
+     -2.6
+    ]
+   }
+  },
+  {
+   "key": "screw.-27.65,-37.65",
+   "value": [
+    -27.52,
+    -37.61
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "lidar",
+    "what": "centre",
+    "within": [
+     -28.0,
+     -38.0,
+     -2.48,
+     -27.3,
+     -37.3,
+     -1.9
+    ]
+   }
+  },
+  {
+   "key": "screw.-12.1,-34",
+   "value": [
+    -12.14,
+    -34.0
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     -12.45,
+     -34.35,
+     -3.68,
+     -11.75,
+     -33.65,
+     -3.1
+    ]
+   }
+  },
+  {
+   "key": "screw.-11.9,-29.75",
+   "value": [
+    -11.86,
+    -29.65
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     -12.25,
+     -30.1,
+     -2.68,
+     -11.55,
+     -29.4,
+     -2.1
+    ]
+   }
+  },
+  {
+   "key": "screw.0.8,-34",
+   "value": [
+    0.77,
+    -34.0
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     0.45,
+     -34.35,
+     -3.68,
+     1.15,
+     -33.65,
+     -3.1
+    ]
+   }
+  },
+  {
+   "key": "screw.23.05,-51.15",
+   "value": [
+    22.95,
+    -51.24
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     22.7,
+     -51.5,
+     -4.38,
+     23.4,
+     -50.8,
+     -3.8
+    ]
+   }
+  },
+  {
+   "key": "screw.32.27,-58.2",
+   "value": [
+    32.27,
+    -58.11
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "enclosure",
+    "what": "centre",
+    "within": [
+     31.92,
+     -58.55,
+     2.32,
+     32.62,
+     -57.85,
+     2.9
+    ]
+   }
+  },
+  {
+   "key": "screw.-32.42,4.66",
+   "value": [
+    -32.42,
+    4.66
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     -32.77,
+     4.31,
+     1.92,
+     -32.07,
+     5.01,
+     2.5
+    ]
+   }
+  },
+  {
+   "key": "screw.-32.46,30.02",
+   "value": [
+    -32.46,
+    30.02
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     -32.81,
+     29.67,
+     1.92,
+     -32.11,
+     30.37,
+     2.5
+    ]
+   }
+  },
+  {
+   "key": "screw.-19.47,47.1",
+   "value": [
+    -19.47,
+    47.09
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     -19.82,
+     46.75,
+     0.22,
+     -19.12,
+     47.45,
+     0.8
+    ]
+   }
+  },
+  {
+   "key": "screw.-29.7,-17.1",
+   "value": [
+    -29.65,
+    -17.1
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     -30.05,
+     -17.45,
+     -1.68,
+     -29.35,
+     -16.75,
+     -1.1
+    ]
+   }
+  },
+  {
+   "key": "screw.-30.52,66.88",
+   "value": [
+    -30.51,
+    66.9
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     -30.87,
+     66.53,
+     0.32,
+     -30.17,
+     67.23,
+     0.9
+    ]
+   }
+  },
+  {
+   "key": "screw.-27.55,49.94",
+   "value": [
+    -27.58,
+    49.93
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "centre",
+    "within": [
+     -27.9,
+     49.59,
+     1.92,
+     -27.2,
+     50.29,
+     2.5
+    ]
+   }
+  },
+  {
+   "key": "screw.4.75,58.55",
+   "value": [
+    4.75,
+    58.54
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "centre",
+    "within": [
+     4.4,
+     58.2,
+     1.92,
+     5.1,
+     58.9,
+     2.5
+    ]
+   }
+  },
+  {
+   "key": "screw.-7.55,65.55",
+   "value": [
+    -7.55,
+    65.54
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "centre",
+    "within": [
+     -7.9,
+     65.2,
+     0.92,
+     -7.2,
+     65.9,
+     1.5
+    ]
+   }
+  },
+  {
+   "key": "screw.-25.17,70.89",
+   "value": [
+    -25.16,
+    70.88
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "centre",
+    "within": [
+     -25.52,
+     70.54,
+     1.12,
+     -24.82,
+     71.24,
+     1.7
+    ]
+   }
+  },
+  {
+   "key": "screw.-31.49,62.01",
+   "value": [
+    -31.5,
+    62.0
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "bottom-speaker",
+    "what": "centre",
+    "within": [
+     -31.84,
+     61.66,
+     0.92,
+     -31.14,
+     62.36,
+     1.5
+    ]
+   }
+  },
+  {
+   "key": "screw.27.55,62.25",
+   "value": [
+    27.6,
+    62.25
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "taptic-engine",
+    "what": "centre",
+    "within": [
+     27.2,
+     61.9,
+     1.92,
+     27.9,
+     62.6,
+     2.5
+    ]
+   }
+  },
+  {
+   "key": "screw.26,67.16",
+   "value": [
+    25.98,
+    67.14
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "taptic-engine",
+    "what": "centre",
+    "within": [
+     25.65,
+     66.81,
+     1.92,
+     26.35,
+     67.51,
+     2.5
+    ]
+   }
+  },
+  {
+   "key": "screw.31.6,62",
+   "value": [
+    31.6,
+    62.01
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     31.25,
+     61.65,
+     0.92,
+     31.95,
+     62.35,
+     1.5
+    ]
+   }
+  },
+  {
+   "key": "screw.29.87,67.93",
+   "value": [
+    29.91,
+    67.93
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "usb-c-connector",
+    "what": "centre",
+    "within": [
+     29.52,
+     67.58,
+     0.92,
+     30.22,
+     68.28,
+     1.5
+    ]
+   }
+  },
+  {
+   "key": "screw.24.88,70.89",
+   "value": [
+    24.88,
+    70.89
+   ],
+   "tol": 0.4,
+   "source": "ct",
+   "check": {
+    "part": "main-microphone",
+    "what": "centre",
+    "within": [
+     24.53,
+     70.54,
+     1.22,
+     25.23,
+     71.24,
+     1.8
+    ]
+   }
+  },
+  {
+   "key": "screws.total",
+   "value": 81,
+   "tol": 0,
+   "unit": "pieces",
+   "source": "ct for the places; guides and manual for the lengths; the seven 1.0 to 1.4 mm cowling screws are placed from the guides, because the scanned phone has none in those posts",
+   "check": {
+    "mark": "count.screws"
+   }
+  },
+  {
+   "key": "screws.lengths",
+   "value": "7.5, 5.9, 3.4, 2.3 and ten of 3.7 mm for the tray; 4.0, 4.0 and 4.4 for the cameras; 2.2 for the top speaker; 2.7 and 2.0 for the bottom speaker; 4.0 for the Taptic Engine; 7.1 for the two beside the port",
+   "source": "guides and manual"
+  },
+  {
+   "key": "logic_board.outline.centre",
+   "value": [
+    -0.06,
+    -29.15
+   ],
+   "tol": 0.3,
+   "source": "boards, held to the scan by their small parts",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     -1.062,
+     -30.15,
+     1.425,
+     0.938,
+     -28.15,
+     1.525
+    ]
+   }
+  },
+  {
+   "key": "logic_board.outline.size",
+   "value": [
+    60.2,
+    28.27
+   ],
+   "tol": 0.3,
+   "source": "boards, held to the scan by their small parts",
+   "check": {
+    "part": "logic-board",
+    "what": "size",
+    "within": [
+     -1.062,
+     -30.15,
+     1.425,
+     0.938,
+     -28.15,
+     1.525
+    ]
+   }
+  },
+  {
+   "key": "logic_board.processor",
+   "value": [
+    -3.77,
+    -27.25
+   ],
+   "tol": 0.4,
+   "source": "boards",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     -4.02,
+     -27.5,
+     0.6,
+     -3.52,
+     -27.0,
+     0.66
+    ]
+   }
+  },
+  {
+   "key": "logic_board.storage",
+   "value": [
+    6.95,
+    -23.13
+   ],
+   "tol": 0.4,
+   "source": "boards",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     6.7,
+     -23.38,
+     2.2,
+     7.2,
+     -22.88,
+     2.26
+    ]
+   }
+  },
+  {
+   "key": "logic_board.modem",
+   "value": [
+    0.72,
+    -23.16
+   ],
+   "tol": 0.4,
+   "source": "boards",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     0.465,
+     -23.415,
+     -1.16,
+     0.965,
+     -22.915,
+     -1.1
+    ]
+   }
+  },
+  {
+   "key": "logic_board.wireless_module",
+   "value": [
+    -25.4,
+    -31.5
+   ],
+   "tol": 0.4,
+   "source": "boards",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     -25.65,
+     -31.75,
+     0.21,
+     -25.15,
+     -31.25,
+     0.27
+    ]
+   }
+  },
+  {
+   "key": "logic_board.small_parts",
+   "value": 1106,
+   "tol": 0,
+   "unit": "pieces",
+   "source": "boards: counted on the four faces",
+   "check": {
+    "mark": "count.boardParts"
+   }
+  },
+  {
+   "key": "logic_board.chips",
+   "value": 146,
+   "tol": 0,
+   "unit": "pieces",
+   "source": "boards",
+   "check": {
+    "mark": "count.chips"
+   }
+  },
+  {
+   "key": "logic_board.sockets",
+   "value": 15,
+   "tol": 0,
+   "unit": "pieces",
+   "source": "boards and guides",
+   "check": {
+    "mark": "count.sockets"
+   }
+  },
+  {
+   "key": "logic_board.solder_posts",
+   "value": 401,
+   "tol": 0,
+   "unit": "pieces",
+   "source": "boards and ct: the two rows of joints between the boards",
+   "check": {
+    "mark": "count.joints"
+   }
+  },
+  {
+   "key": "stack.glass_front",
+   "value": 4.375,
+   "tol": 0.01,
+   "source": "drawing: 8.75 mm thick, measured from the middle",
+   "check": {
+    "part": "display",
+    "what": "max",
+    "within": [
+     -1,
+     -1,
+     3.8,
+     1,
+     1,
+     4.4
+    ],
+    "axis": "z"
+   }
+  },
+  {
+   "key": "stack.tray_front",
+   "value": 3.275,
+   "tol": 0.05,
+   "source": "guides: the screen lies on the tray",
+   "check": {
+    "part": "battery",
+    "what": "max",
+    "within": [
+     -3,
+     -6,
+     3.2,
+     3,
+     2,
+     3.3
+    ],
+    "axis": "z"
+   }
+  },
+  {
+   "key": "stack.magnets",
+   "value": [
+    -3.555,
+    -2.895
+   ],
+   "tol": 0.05,
+   "source": "ct_angle: 3.2 to 3.6 mm behind the middle, within half a millimetre"
+  },
+  {
+   "key": "weight",
+   "value": 206,
+   "unit": "g",
+   "source": "specs"
+  },
+  {
+   "key": "battery.capacity",
+   "value": 4252,
+   "unit": "mAh",
+   "source": "specs and the energy label of the eSIM model"
+  }
+ ],
+ "inferred": {
+  "display-adhesive": {
+   "basis": "mechanism",
+   "from": "the gap between the glass and the bezel frame",
+   "source": "guides: a bead of black adhesive all round the screen",
+   "note": "width and thickness are not published"
+  },
+  "back-glass-adhesive": {
+   "basis": "mechanism",
+   "from": "the ledge the back glass lies on",
+   "source": "guides 199457, step 10: liners peeled off a band round the back glass",
+   "note": "0.1 mm thick by assumption"
+  }
+ },
+ "unmeasured": {
+  "display-connector-cowling": "traced off the guide photographs; the scanned phone seems to have none fitted",
+  "battery-connector-cowling": "traced off the guide photographs; not visible in the scan",
+  "camera-connector-cowling": "traced off the guide photographs; not visible in the scan",
+  "front-camera-connector-cowling": "traced off the guide photographs; not visible in the scan",
+  "logic-board-connector-cowling": "traced off the guide photographs; not visible in the scan",
+  "back-glass-connector-cowling": "traced off the scan and the guide photographs; sheet thickness assumed",
+  "top-speaker-grille": "its slot is in the drawing; the mesh pitch is assumed"
+ }
+}

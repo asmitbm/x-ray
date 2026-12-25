@@ -1,0 +1,1424 @@
+{
+ "frame": "Millimetres. The origin is on the stem's axis at the top of the circuit board; x runs east, y north toward the two pins, z up. The switch is at rest and its lamp side faces south.",
+ "sources": {
+  "drawing": "Cherry, vector drawings MXswitches3.svg and MXswitches2.svg (front, side and plan of the MX module), archived developer page, read line by line; 17.04 to 17.16 points per mm, repeatable to 0.01 mm",
+  "sections": "Cherry, sections in EP 2 979 289 B1 and DE 10 2013 205 577 A1, drawn from the maker's CAD; six sections registered on the drawing's own lines with a mean error of 0.014 to 0.019 mm",
+  "contact outline": "telcontar.net, flat outlines of the MX contacts, checked against the sections (0.05 mm) and against a photograph (1 to 3 pixels)",
+  "photographs": "Deskthority wiki, MX Brown teardown photographs, 31 to 39 pixels per mm, each solved as a camera from points of the drawing (median error 0.01 to 0.03 mm)",
+  "side photograph": "ThereminGoat, MX Brown stem seen from the side, about 140 pixels per mm, solved as a camera (points 0.01 to 0.1 mm)",
+  "force curve": "ThereminGoat, MX Brown force curve, 2,475 points: peak at 1.215 mm, valley at 2.015 mm, end of travel at 4.0 mm",
+  "cap CAD": "Keychron, cherry_profile.stp, the one-unit home row cap, solids 33 and 34"
+ },
+ "entries": [
+  {
+   "key": "bottom.width",
+   "value": 15.63,
+   "tol": 0.02,
+   "source": "drawing: corner tabs at x = ±7.815",
+   "check": {
+    "part": "bottom-housing",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "bottom.depth",
+   "value": 16.77,
+   "tol": 0.02,
+   "source": "drawing: plate clips out to y = ±8.385",
+   "check": {
+    "part": "bottom-housing",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "post.end",
+   "value": -2.7,
+   "tol": 0.02,
+   "source": "drawing: end of the centre post",
+   "check": {
+    "part": "bottom-housing",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "post.diameter",
+   "value": 3.85,
+   "tol": 0.02,
+   "source": "drawing",
+   "check": {
+    "part": "bottom-housing",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -0.05,
+     -0.05,
+     -1.5,
+     0.05,
+     0.05,
+     0
+    ]
+   }
+  },
+  {
+   "key": "tube.top",
+   "value": 5.8,
+   "tol": 0.05,
+   "source": "sections: top of the spring tube",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -0.05,
+     -0.05,
+     5.5,
+     0.05,
+     0.05,
+     6
+    ]
+   }
+  },
+  {
+   "key": "tube.foot.diameter",
+   "value": 3.24,
+   "tol": 0.05,
+   "source": "sections: outside of the tube at its foot, 1.62 radius",
+   "check": {
+    "part": "bottom-housing",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -0.05,
+     -0.05,
+     1.5,
+     0.05,
+     0.05,
+     1.8
+    ]
+   }
+  },
+  {
+   "key": "spring.seat",
+   "value": 1.14,
+   "tol": 0.05,
+   "source": "sections: ring under the spring",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -0.05,
+     -0.05,
+     0.6,
+     0.05,
+     0.05,
+     1.1
+    ]
+   }
+  },
+  {
+   "key": "floor.top",
+   "value": 1.0,
+   "tol": 0.05,
+   "source": "sections: floor inside the housing",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -0.5,
+     -2.8,
+     0.6,
+     0.5,
+     -2.3,
+     0.9
+    ]
+   }
+  },
+  {
+   "key": "guide.top",
+   "value": 9.45,
+   "tol": 0.05,
+   "source": "sections: tops of the two stem guides",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "guide.outer",
+   "value": 5.18,
+   "tol": 0.05,
+   "source": "sections: outer face of the east guide",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "x",
+    "within": [
+     4.7,
+     -0.3,
+     3,
+     5.1,
+     0.3,
+     8
+    ]
+   }
+  },
+  {
+   "key": "guide.inner",
+   "value": 4.62,
+   "tol": 0.05,
+   "source": "sections: inner face of the east guide",
+   "check": {
+    "part": "bottom-housing",
+    "what": "min",
+    "axis": "x",
+    "within": [
+     4.7,
+     -0.3,
+     3,
+     5.1,
+     0.3,
+     8
+    ]
+   }
+  },
+  {
+   "key": "rim.top",
+   "value": 6.0,
+   "tol": 0.02,
+   "source": "drawing",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     4,
+     7,
+     5.2,
+     4.6,
+     7.5,
+     5.8
+    ]
+   }
+  },
+  {
+   "key": "rim.opening",
+   "value": 2.72,
+   "tol": 0.02,
+   "source": "drawing: edge of the opening beside the plate clip at z = 5.5, on the line from x = 2.50 to 2.746",
+   "check": {
+    "part": "bottom-housing",
+    "what": "min",
+    "axis": "x",
+    "within": [
+     4,
+     7,
+     5.2,
+     4.6,
+     7.5,
+     5.8
+    ]
+   }
+  },
+  {
+   "key": "tab.thickness",
+   "value": 0.8,
+   "tol": 0.02,
+   "source": "drawing: corner tabs from z = 5.0 to 5.8",
+   "check": {
+    "part": "bottom-housing",
+    "what": "size",
+    "axis": "z",
+    "within": [
+     6.7,
+     6.7,
+     5.2,
+     7,
+     7,
+     5.6
+    ]
+   }
+  },
+  {
+   "key": "clip.width",
+   "value": 2.01,
+   "tol": 0.02,
+   "source": "drawing: tongue of the plate clip at z = 5.0; it narrows upward",
+   "check": {
+    "part": "bottom-housing",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -0.1,
+     7,
+     4.8,
+     0.1,
+     8,
+     5.2
+    ]
+   }
+  },
+  {
+   "key": "nub.reach",
+   "value": 7.42,
+   "tol": 0.02,
+   "source": "drawing: nubs that hold the switch in the plate",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     1.3,
+     6.9,
+     3.2,
+     1.7,
+     7.4,
+     3.5
+    ]
+   }
+  },
+  {
+   "key": "lamp.wall",
+   "value": -2.96,
+   "tol": 0.05,
+   "source": "sections: north face of the wall beside the lamp chamber",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     -0.1,
+     -3.5,
+     3.9,
+     0.1,
+     -3.2,
+     4.5
+    ]
+   }
+  },
+  {
+   "key": "leaf.wall.top",
+   "value": 6.58,
+   "tol": 0.05,
+   "source": "sections: wall behind the moving leaf",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -0.5,
+     5.2,
+     3,
+     0,
+     5.8,
+     4
+    ]
+   }
+  },
+  {
+   "key": "block.middle",
+   "value": 2.47,
+   "tol": 0.05,
+   "source": "sections: middle block between the contacts",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -0.1,
+     3.5,
+     1.2,
+     0.1,
+     4,
+     1.8
+    ]
+   }
+  },
+  {
+   "key": "block.side",
+   "value": 3.52,
+   "tol": 0.05,
+   "source": "sections: side blocks between the contacts",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -1.9,
+     3.5,
+     1.8,
+     -1.3,
+     4,
+     2.2
+    ]
+   }
+  },
+  {
+   "key": "pad.under",
+   "value": 0.17,
+   "tol": 0.02,
+   "source": "drawing: pads round the pins",
+   "check": {
+    "part": "bottom-housing",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     -3.6,
+     3.9,
+     0.2,
+     -3.1,
+     4.4,
+     0.28
+    ]
+   }
+  },
+  {
+   "key": "disc.reach",
+   "value": 6.33,
+   "tol": 0.03,
+   "source": "drawing: round disc on each side of the floor; 6.336 on a photograph",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "x",
+    "within": [
+     6.1,
+     -0.2,
+     0.6,
+     6.4,
+     0.2,
+     0.75
+    ]
+   }
+  },
+  {
+   "key": "grip.reach",
+   "value": 6.975,
+   "tol": 0.02,
+   "source": "drawing: pads that press on the plate",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     3.3,
+     6.9,
+     3.8,
+     3.6,
+     7,
+     4.2
+    ]
+   }
+  },
+  {
+   "key": "pocket.ledge",
+   "value": 4.65,
+   "tol": 0.15,
+   "source": "photographs: ledge under the posts, seen in two photographs",
+   "check": {
+    "mark": "pocket.ledge.z"
+   },
+   "parts": [
+    "bottom-housing"
+   ]
+  },
+  {
+   "key": "lamp.floor",
+   "value": 1.3,
+   "tol": 0.1,
+   "source": "sections: floor of the lamp chamber",
+   "check": {
+    "part": "bottom-housing",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -0.1,
+     -5.2,
+     0.8,
+     0.1,
+     -5,
+     1
+    ]
+   }
+  },
+  {
+   "key": "top.width",
+   "value": 14.6,
+   "tol": 0.02,
+   "source": "drawing: rim at x = ±7.30",
+   "check": {
+    "part": "top-housing",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "top.depth",
+   "value": 14.6,
+   "tol": 0.02,
+   "source": "drawing: rim at y = ±7.30",
+   "check": {
+    "part": "top-housing",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "logo.top",
+   "value": 11.15,
+   "tol": 0.02,
+   "source": "drawing: raised lettering, 0.1 above the deck",
+   "check": {
+    "part": "top-housing",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "deck.top",
+   "value": 11.05,
+   "tol": 0.02,
+   "source": "drawing",
+   "check": {
+    "part": "top-housing",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -0.2,
+     4.5,
+     8,
+     0.2,
+     6,
+     9
+    ]
+   }
+  },
+  {
+   "key": "latch.end",
+   "value": 1.44,
+   "tol": 0.02,
+   "source": "drawing: lower ends of the four latch arms",
+   "check": {
+    "part": "top-housing",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "latch.width",
+   "value": 2.3,
+   "tol": 0.05,
+   "source": "drawing: arms from |y| = 3.40 to 5.70",
+   "check": {
+    "part": "top-housing",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     6,
+     4.3,
+     3.4,
+     6.7,
+     4.8,
+     4.4
+    ]
+   }
+  },
+  {
+   "key": "latch.hook",
+   "value": 5.38,
+   "tol": 0.1,
+   "source": "photographs: inner edge of the hook, flattened onto the arm's side",
+   "check": {
+    "part": "top-housing",
+    "what": "min",
+    "axis": "x",
+    "within": [
+     6,
+     4.3,
+     3.4,
+     6.7,
+     4.8,
+     4.4
+    ]
+   }
+  },
+  {
+   "key": "shelf.top",
+   "value": 7.4,
+   "tol": 0.02,
+   "source": "drawing: shelf of the latch recess",
+   "check": {
+    "part": "top-housing",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     6.5,
+     4.2,
+     6.4,
+     6.9,
+     4.8,
+     7
+    ]
+   }
+  },
+  {
+   "key": "window.half.width",
+   "value": 3.8,
+   "tol": 0.02,
+   "source": "drawing: edge of the stem opening",
+   "check": {
+    "part": "top-housing",
+    "what": "min",
+    "axis": "x",
+    "within": [
+     5.4,
+     -0.2,
+     8.3,
+     5.7,
+     0.2,
+     8.8
+    ]
+   }
+  },
+  {
+   "key": "hold.end",
+   "value": 4.86,
+   "tol": 0.05,
+   "source": "sections: the two posts that hold the leaf's ears down end here; two photographs together give 4.8",
+   "check": {
+    "part": "top-housing",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     3.8,
+     5.2,
+     5.5,
+     4.2,
+     5.6,
+     6
+    ]
+   }
+  },
+  {
+   "key": "hold.south",
+   "value": 4.87,
+   "tol": 0.05,
+   "source": "sections: south face of those posts",
+   "check": {
+    "part": "top-housing",
+    "what": "min",
+    "axis": "y",
+    "within": [
+     3.8,
+     5.2,
+     5.5,
+     4.2,
+     5.6,
+     6
+    ]
+   }
+  },
+  {
+   "key": "hold.width",
+   "value": 0.88,
+   "tol": 0.1,
+   "source": "photographs: two photographs through two cameras",
+   "check": {
+    "part": "top-housing",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     3.8,
+     5.2,
+     5.5,
+     4.2,
+     5.6,
+     6
+    ]
+   }
+  },
+  {
+   "key": "bridge.under",
+   "value": 8.83,
+   "tol": 0.05,
+   "source": "sections: underside of the bridge between the posts and the skirt",
+   "check": {
+    "part": "top-housing",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     -0.1,
+     3.35,
+     9.4,
+     0.1,
+     3.55,
+     9.9
+    ]
+   }
+  },
+  {
+   "key": "strip.under",
+   "value": 6.6,
+   "tol": 0.05,
+   "source": "sections: underside of the strip beside the posts",
+   "check": {
+    "part": "top-housing",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     4.5,
+     3.1,
+     7.5,
+     4.8,
+     3.4,
+     8
+    ]
+   }
+  },
+  {
+   "key": "lens.back",
+   "value": -3.305,
+   "tol": 0.02,
+   "source": "drawing: back of the round lens opening",
+   "check": {
+    "part": "top-housing",
+    "what": "min",
+    "axis": "y",
+    "within": [
+     -0.1,
+     -3.25,
+     6.8,
+     0.1,
+     -3.1,
+     7.1
+    ]
+   }
+  },
+  {
+   "key": "skirt.under",
+   "value": 5.42,
+   "tol": 0.05,
+   "source": "sections: skirt between the two walls of the lamp side",
+   "check": {
+    "part": "top-housing",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     -0.1,
+     -4,
+     5.5,
+     0.1,
+     -3.6,
+     5.9
+    ]
+   }
+  },
+  {
+   "key": "cross.top",
+   "value": 15.17,
+   "tol": 0.02,
+   "source": "drawing",
+   "check": {
+    "part": "stem",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "cross.width",
+   "value": 4.0,
+   "tol": 0.02,
+   "source": "drawing",
+   "check": {
+    "part": "stem",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -0.2,
+     -0.2,
+     12.5,
+     0.2,
+     0.2,
+     14
+    ]
+   }
+  },
+  {
+   "key": "collar.foot.width",
+   "value": 7.17,
+   "tol": 0.02,
+   "source": "drawing: foot of the bevel, above the deck line it reads 0.01",
+   "check": {
+    "part": "stem",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -3.6,
+     -2.7,
+     10.9,
+     3.6,
+     2.7,
+     11.5
+    ]
+   }
+  },
+  {
+   "key": "collar.foot.depth",
+   "value": 5.6,
+   "tol": 0.02,
+   "source": "drawing",
+   "check": {
+    "part": "stem",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     -3.6,
+     -2.8,
+     10.9,
+     3.6,
+     2.8,
+     11.5
+    ]
+   }
+  },
+  {
+   "key": "cross.frame",
+   "value": 1.55,
+   "tol": 0.02,
+   "source": "drawing: edge of the panels in the cross",
+   "check": {
+    "part": "stem",
+    "what": "min",
+    "axis": "x",
+    "within": [
+     1.6,
+     0.55,
+     12.9,
+     1.8,
+     0.62,
+     13.4
+    ]
+   }
+  },
+  {
+   "key": "rails.end",
+   "value": 10.3,
+   "tol": 0.1,
+   "source": "side photograph: upper end of the side rails",
+   "check": {
+    "part": "stem",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     3.8,
+     -0.1,
+     9.7,
+     4.2,
+     0.1,
+     10.1
+    ]
+   }
+  },
+  {
+   "key": "rails.tip",
+   "value": 1.5,
+   "tol": 0.08,
+   "source": "side photograph: width of the rails' narrow end; 1.54 in the top view of DE 10 2013 205 577 A1",
+   "check": {
+    "part": "stem",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     3.8,
+     -0.1,
+     9.7,
+     4.2,
+     0.1,
+     10.1
+    ]
+   }
+  },
+  {
+   "key": "rails.width",
+   "value": 8.84,
+   "tol": 0.05,
+   "source": "sections: over the two side rails",
+   "check": {
+    "part": "stem",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "pin.end",
+   "value": 2.68,
+   "tol": 0.05,
+   "source": "sections: lower end of the guide pin",
+   "check": {
+    "part": "stem",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "pin.diameter",
+   "value": 1.97,
+   "tol": 0.05,
+   "source": "sections",
+   "check": {
+    "part": "stem",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -0.05,
+     -0.05,
+     6,
+     0.05,
+     0.05,
+     8
+    ]
+   }
+  },
+  {
+   "key": "legs.end",
+   "value": 4.65,
+   "tol": 0.1,
+   "source": "side photograph: tips of the two legs",
+   "check": {
+    "part": "stem",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     3,
+     2.9,
+     6,
+     3.4,
+     3.4,
+     7
+    ]
+   }
+  },
+  {
+   "key": "legs.reach",
+   "value": 3.77,
+   "tol": 0.1,
+   "source": "side photograph: outermost point of the legs, below the bump",
+   "check": {
+    "part": "stem",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     3,
+     2.9,
+     6,
+     3.4,
+     3.4,
+     7
+    ]
+   }
+  },
+  {
+   "key": "bump.height",
+   "value": [
+    3.665,
+    6.93
+   ],
+   "tol": 0.1,
+   "source": "side photograph: crest of the bump, y and z",
+   "check": {
+    "mark": "leg.crest.yz"
+   },
+   "parts": [
+    "stem"
+   ]
+  },
+  {
+   "key": "walls.end",
+   "value": 5.2,
+   "tol": 0.1,
+   "source": "side photograph: lower ends of the side walls",
+   "check": {
+    "part": "stem",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     3,
+     -2.9,
+     4.9,
+     3.2,
+     2.1,
+     7.5
+    ]
+   }
+  },
+  {
+   "key": "spring.diameter",
+   "value": 3.85,
+   "tol": 0.05,
+   "source": "photographs: 3.88 and 3.82 mm on two photographs",
+   "check": {
+    "part": "spring",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "spring.length",
+   "value": 9.5,
+   "tol": 0.05,
+   "source": "sections: from the ring at 1.14 to the roof of the stem's hollow at 10.64",
+   "check": {
+    "part": "spring",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "leaf.top",
+   "value": 10.36,
+   "tol": 0.05,
+   "source": "sections: top of the fold",
+   "check": {
+    "part": "moving-leaf",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "leaf.root.width",
+   "value": 9.32,
+   "tol": 0.1,
+   "source": "contact outline",
+   "check": {
+    "part": "moving-leaf",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "leaf.pin.end",
+   "value": -3.2,
+   "tol": 0.02,
+   "source": "drawing",
+   "check": {
+    "part": "moving-leaf",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "leaf.pin.width",
+   "value": 1.02,
+   "tol": 0.02,
+   "source": "drawing: x = 2.025 to 3.055",
+   "check": {
+    "part": "moving-leaf",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     2.4,
+     5,
+     -2.6,
+     2.7,
+     5.2,
+     -2.3
+    ]
+   }
+  },
+  {
+   "key": "leaf.sheet",
+   "value": 0.12,
+   "tol": 0.02,
+   "source": "drawing: thickness of the pin",
+   "check": {
+    "part": "moving-leaf",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     2.4,
+     5,
+     -2.6,
+     2.7,
+     5.2,
+     -2.3
+    ]
+   }
+  },
+  {
+   "key": "leaf.shoulders",
+   "value": 7.36,
+   "tol": 0.1,
+   "source": "contact outline: across the two tabs",
+   "check": {
+    "part": "moving-leaf",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -0.1,
+     4.3,
+     6,
+     0.1,
+     4.6,
+     7
+    ]
+   }
+  },
+  {
+   "key": "leaf.crest",
+   "value": 8.01,
+   "tol": 0.05,
+   "source": "contact outline",
+   "check": {
+    "part": "moving-leaf",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -0.1,
+     4.3,
+     6,
+     0.1,
+     4.6,
+     7
+    ]
+   }
+  },
+  {
+   "key": "leaf.arm.end",
+   "value": 4.91,
+   "tol": 0.05,
+   "source": "contact outline",
+   "check": {
+    "part": "moving-leaf",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     -0.1,
+     4.3,
+     6,
+     0.1,
+     4.6,
+     7
+    ]
+   }
+  },
+  {
+   "key": "leaf.bar.width",
+   "value": 0.9,
+   "tol": 0.05,
+   "source": "contact outline: gold bar across the leaf",
+   "check": {
+    "part": "moving-leaf",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -0.1,
+     4.2,
+     5.3,
+     0.1,
+     4.35,
+     5.6
+    ]
+   }
+  },
+  {
+   "key": "leaf.tab.apex",
+   "value": [
+    3.7,
+    5.68
+   ],
+   "tol": 0.15,
+   "source": "sections: fold of the tabs, 3.80 in the section; here it rests on the Brown's legs",
+   "check": {
+    "mark": "leaf.apex.yz"
+   },
+   "parts": [
+    "moving-leaf"
+   ]
+  },
+  {
+   "key": "fixed.pin.end",
+   "value": -3.23,
+   "tol": 0.02,
+   "source": "drawing",
+   "check": {
+    "part": "stationary-contact",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "fixed.pin.width",
+   "value": 0.84,
+   "tol": 0.05,
+   "source": "photographs: 0.835 on a loose contact, 0.82 to 0.89 on an MX Red, 0.81 on a Brown of 2021; Cherry's drawing shows 1.10",
+   "check": {
+    "part": "stationary-contact",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -4,
+     2.4,
+     -1.5,
+     -3.6,
+     2.7,
+     0
+    ]
+   }
+  },
+  {
+   "key": "fixed.pin.thickness",
+   "value": 0.5,
+   "tol": 0.02,
+   "source": "drawing",
+   "check": {
+    "part": "stationary-contact",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     -4,
+     2.4,
+     -1.5,
+     -3.6,
+     2.7,
+     0
+    ]
+   }
+  },
+  {
+   "key": "fixed.plate.width",
+   "value": 3.96,
+   "tol": 0.1,
+   "source": "photographs",
+   "check": {
+    "part": "stationary-contact",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -0.1,
+     3.2,
+     4.6,
+     0.1,
+     3.3,
+     5.4
+    ]
+   }
+  },
+  {
+   "key": "fixed.plate.top",
+   "value": 5.98,
+   "tol": 0.05,
+   "source": "sections",
+   "check": {
+    "part": "stationary-contact",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -0.1,
+     3.2,
+     4.6,
+     0.1,
+     3.3,
+     5.4
+    ]
+   }
+  },
+  {
+   "key": "fixed.plate.north",
+   "value": 3.5,
+   "tol": 0.05,
+   "source": "sections: face that carries the gold bar",
+   "check": {
+    "part": "stationary-contact",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     -0.1,
+     3.2,
+     4.6,
+     0.1,
+     3.3,
+     5.4
+    ]
+   }
+  },
+  {
+   "key": "fixed.bar.apex",
+   "value": 3.73,
+   "tol": 0.05,
+   "source": "sections",
+   "check": {
+    "part": "stationary-contact",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     -0.1,
+     3.55,
+     5.2,
+     0.1,
+     3.7,
+     5.8
+    ]
+   }
+  },
+  {
+   "key": "fixed.arm.end",
+   "value": -5.37,
+   "tol": 0.1,
+   "source": "photographs: outer edge of the upright arm",
+   "check": {
+    "part": "stationary-contact",
+    "what": "min",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "pins.apart",
+   "value": [
+    6.35,
+    2.57
+   ],
+   "tol": 0.02,
+   "source": "drawing: leaf pin from stationary pin, east and north",
+   "check": {
+    "mark": "pins.apart"
+   },
+   "parts": [
+    "moving-leaf",
+    "stationary-contact"
+   ]
+  },
+  {
+   "key": "contact.gap",
+   "value": 0.45,
+   "tol": 0.1,
+   "source": "force curve: the gap must close when the legs have let go, 2.0 mm down",
+   "check": {
+    "distance": [
+     "gap.leaf",
+     "gap.fixed"
+    ]
+   },
+   "parts": [
+    "moving-leaf",
+    "stationary-contact"
+   ]
+  },
+  {
+   "key": "cap.width",
+   "value": 18.19,
+   "tol": 0.07,
+   "source": "cap CAD: the gate reads the scanned grid, half a cell of 0.065 mm short on each side",
+   "check": {
+    "part": "keycap",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "cap.depth",
+   "value": 18.17,
+   "tol": 0.07,
+   "source": "cap CAD: as above",
+   "check": {
+    "part": "keycap",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "socket.diameter",
+   "value": 5.49,
+   "tol": 0.05,
+   "source": "cap CAD",
+   "check": {
+    "part": "keycap",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -0.1,
+     -0.1,
+     13,
+     0.1,
+     0.1,
+     14.2
+    ]
+   }
+  },
+  {
+   "key": "socket.face",
+   "value": 11.57,
+   "tol": 0.02,
+   "source": "drawing: the socket's face sits on the stem's collar",
+   "check": {
+    "part": "keycap",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     -0.1,
+     -0.1,
+     11.3,
+     0.1,
+     0.1,
+     11.8
+    ]
+   }
+  },
+  {
+   "key": "cap.top",
+   "value": 18.695,
+   "tol": 0.05,
+   "source": "cap CAD: 7.625 above the skirt at the south corners",
+   "check": {
+    "mark": "cap.top.z"
+   },
+   "parts": [
+    "keycap"
+   ]
+  }
+ ],
+ "inferred": {
+  "spring wire and turns": {
+   "basis": "mechanism",
+   "from": "the closed coils in the photographs lie 0.25 mm apart, so the wire is 0.25 mm; 13 open turns and about 3 closed ones at each end were counted",
+   "source": "Deskthority photographs; with stainless steel this gives 32 cN at rest and 54 cN at the bottom, near the measured curve"
+  },
+  "position of the moving leaf at rest": {
+   "basis": "sibling",
+   "from": "the sections show the leaf held by a linear stem; on the Brown it leans about 0.1 mm further, against the legs",
+   "source": "EP 2 979 289 B1 and the side photograph of the Brown stem"
+  },
+  "thickness of the legs": {
+   "basis": "sibling",
+   "from": "the section of a silent stem has legs from 2.8 to 3.3 mm and the top view of another module from 2.8 to 3.5 mm; the Brown photographs show them flush with the side walls",
+   "source": "EP 2 979 289 B1, Fig. 4B, DE 10 2013 205 577 A1, Fig. 9C, and Deskthority photographs"
+  },
+  "lamp side of the top housing, underneath": {
+   "basis": "predecessor",
+   "from": "the 2013 housing in the photographs: two ribs with round ends and the edges of the lens slot, good to about 0.2 mm",
+   "source": "Deskthority photographs"
+  },
+  "chambers for the lamp and the diode": {
+   "basis": "predecessor",
+   "from": "the 2013 housing in the photographs: posts, counterbores and side pits, good to about 0.2 mm",
+   "source": "Deskthority photographs"
+  },
+  "depth of the panels in the cross": {
+   "basis": "mechanism",
+   "from": "the drawing gives the panels' edges, not their depth; they are taken down to the core of the cross, 0.15 mm",
+   "source": "Cherry's drawing and the photographs of the MX Red"
+  },
+  "materials": {
+   "basis": "mechanism",
+   "from": "Cherry's brochure names a thermoplastic, contacts of gold with 10% silver and a stainless spring; black nylon, acetal for the stem, bronze for the sheets and a filled plastic for the cap are the usual choices and are assumed",
+   "source": "Cherry, MX brochure of 1994, technical data"
+  }
+ },
+ "unmeasured": {
+  "markings": "the cavity number, the letters under the housing and the round ejector marks are under 0.1 mm deep and are left out"
+ }
+}

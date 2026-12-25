@@ -1,0 +1,46 @@
+name: Figures
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  figure:
+    name: ${{ matrix.figure }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        figure:
+          - apollo-11-helmet
+          - cherry-mx-brown
+          - dyson-supersonic
+          - fujifilm-x-t5
+          - galaxy-z-fold5
+          - iphone-17-pro
+          - mac-mini
+          - macintosh-plus
+          - mx-master-3s
+          - nvidia-rtx-5090
+          - omega-speedmaster
+          - rolls-royce-trent-970
+          - sony-walkman-tps-l2
+          - toy-rc-car
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run the gates
+        run: node scripts/audit.mjs ${{ matrix.figure }} --jobs 4
+      - name: Rebuild film and print
+        run: |
+          node examples/${{ matrix.figure }}/build.mjs
+          node examples/${{ matrix.figure }}/build.mjs --print
+      - name: The pages match what was committed
+        run: git diff --stat --exit-code

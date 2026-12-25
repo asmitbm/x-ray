@@ -1,0 +1,599 @@
+{
+ "slug": "mx-master-3s",
+ "riso": {
+  "paper": "cream",
+  "parts": [
+   "wheel",
+   "wheel-teeth",
+   "wheel-hub",
+   "hub-magnet",
+   "poles"
+  ]
+ },
+ "title": "Logitech MX Master 3S",
+ "caption": "The Logitech MX Master 3S, seen from above. The inside was measured on a real CT scan of the MX Master 3, which has the same model number, the same shell and the same screws. What changed for the 3S comes from a photograph of its own board: the silent switches, the chips beside the processor and the places of the small parts on top. No picture of the underside of that board was found, so the parts there come from the scan. On top, where both can be seen, 127 of 132 parts sit in the same place on the two boards, leaving out two areas where the boards differ. The outside is a 3D scan of the shell, corrected round the buttons with the CT and five of Logitech's own pictures. In front of the wheel the last few millimetres lie outside the CT, so the ribs there are carried on from what it shows. Its length follows Logitech's 124.9 mm, and parts of known size inside it then read about 1.5% too large. The inside of the silent switches, the metal pattern in the sensor and the windings in the battery and the capacitor are estimates.",
+ "sources": [
+  {
+   "label": "Lumafield, CT scan of a Logitech MX Master 3 (video): two complete sweeps of slices, side to side and bottom to top. The places, sizes and counts inside this figure were measured on them",
+   "url": "https://www.youtube.com/shorts/yginT6SGj34"
+  },
+  {
+   "label": "Logitech, MX Master 3S product page: 124.9 × 84.3 × 51 mm, 141 g, 500 mAh, and the five renders the outline and the part lines are held to",
+   "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s"
+  },
+  {
+   "label": "A 3D scan of the MX Master 3 shell (Printables 1149616, CC BY): the outer surface, corrected round the buttons with the CT and Logitech's renders",
+   "url": "https://www.printables.com/model/1149616"
+  },
+  {
+   "label": "iFixit, MX Master 3S guides (opening, battery, top shell, switches): the order of disassembly, screw lengths, battery label and the 3S main board",
+   "url": "https://www.ifixit.com/Device/Logitech_MX_Master_3S"
+  },
+  {
+   "label": "tomo_naru, repairing the MX Master 3S (note.com): the square-on photograph of the 3S main board that places its parts, and the silent switches",
+   "url": "https://note.com/tomo_naru/n/n0280f7c27761"
+  },
+  {
+   "label": "Bolt, MX Master 3 teardown: the wheel module, the side-button board, the inside of the top shell, the older main board with its printed ruler",
+   "url": "https://blog.bolt.io/logitech-mx-master-3-vs-2s/"
+  },
+  {
+   "label": "Logitech, US 10,726,984 B2 and US 2020/0004346 A1: how the wheel's electropermanent magnet works",
+   "url": "https://patents.google.com/patent/US10726984B2/en"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "underside",
+   "label": "Feet and case screws, which come out first"
+  },
+  {
+   "id": "top-shell",
+   "label": "Top shell with everything screwed to its underside: click buttons, mode board, thumb-wheel module and gesture button"
+  },
+  {
+   "id": "battery",
+   "label": "Battery in its tray"
+  },
+  {
+   "id": "left-switch",
+   "label": "Left switch board on its two posts, which overlaps the wheel module and comes off before it"
+  },
+  {
+   "id": "wheel",
+   "label": "Scroll-wheel module with its encoder board, ribbon cable and coil lead"
+  },
+  {
+   "id": "board",
+   "label": "Main board"
+  },
+  {
+   "id": "lower-case",
+   "label": "Lower case"
+  }
+ ],
+ "parts": [
+  {
+   "id": "feet",
+   "name": "Feet",
+   "detail": "four PTFE pads stuck to the base",
+   "material": "PTFE",
+   "assembly": "underside"
+  },
+  {
+   "id": "case-screws",
+   "name": "Case screws",
+   "detail": "five Phillips, 4.3 mm, under the feet, and one Torx T5, 4.2 mm, in the nose",
+   "material": "steel",
+   "assembly": "underside"
+  },
+  {
+   "id": "top-shell",
+   "name": "Top shell",
+   "detail": "palm and thumb rest with a rubber skin, 3.1 mm thick over the palm and 1.2 mm where the thumb presses, with ribs, screw posts and an inner shelf under the buttons",
+   "material": "plastic",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "click-buttons",
+   "name": "Left and right buttons",
+   "detail": "two skins, each with a long arm that runs back under the palm and bends when you click",
+   "material": "plastic",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "click-screws",
+   "name": "Click-button screws",
+   "detail": "three, 3.1 mm, with 5 mm heads",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "click-springs",
+   "name": "Button springs",
+   "detail": "two small torsion springs, one under each button, that hold it on its switch",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "mode-button",
+   "name": "Scroll-mode button",
+   "detail": "sits behind the wheel, on its own lever",
+   "material": "plastic",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "mode-screws",
+   "name": "Mode-board screws",
+   "detail": "three, 3.5 mm, and one, 3.1 mm, for the button's lever",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "mode-board",
+   "name": "Mode board",
+   "detail": "a T-shaped board under the palm with the scroll-mode switch and the battery lights",
+   "material": "FR4 board",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "mode-switch",
+   "name": "Scroll-mode switch",
+   "detail": "a 5 mm tactile switch",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "mode-sockets",
+   "name": "Mode-board ribbon sockets",
+   "detail": "two, on its underside, with forked contacts 0.5 mm apart",
+   "material": "plastic",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "main-ribbon",
+   "name": "Main ribbon cable",
+   "detail": "14 conductors from the mode board to the main board, folded twice over the battery",
+   "material": "polyester",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "side-ribbon",
+   "name": "Side ribbon cable",
+   "detail": "mode board to side board",
+   "material": "polyester",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "light-pipe",
+   "name": "Light pipe",
+   "detail": "a clear bar that carries the battery light from the mode board to the slit behind the thumb wheel",
+   "material": "polycarbonate",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "light-screws",
+   "name": "Light-pipe screws",
+   "detail": "3.5 mm and 3.4 mm",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "thumb-frame",
+   "name": "Thumb-wheel frame",
+   "detail": "the bracket that carries the thumb wheel, the side board and the side buttons",
+   "material": "plastic",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "thumb-screws",
+   "name": "Thumb-frame screws",
+   "detail": "two, 3.5 mm, into the top shell",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "side-screws",
+   "name": "Side-module screws",
+   "detail": "seven, 3.5 mm, five of them lying on their side",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "thumb-wheel",
+   "name": "Thumb wheel",
+   "detail": "two rims with 35 ribs each, a metal skin on a plastic core",
+   "material": "aluminium",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "thumb-magnet",
+   "name": "Thumb-wheel magnet",
+   "detail": "a 6 mm cylinder whose turning field the sensor beside it reads",
+   "material": "neodymium",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "shield-spring",
+   "name": "Static shield",
+   "detail": "a curved copper sheet under the thumb wheel, soldered to the side board",
+   "material": "copper",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "side-board",
+   "name": "Side board",
+   "detail": "stands on edge behind the thumb wheel with the magnet sensor and a ribbon socket",
+   "material": "FR4 board",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "side-switches",
+   "name": "Back and forward switches",
+   "detail": "two 4 mm tactile switches on the side board",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "side-buttons",
+   "name": "Back and forward buttons",
+   "detail": "two hollow plastic caps on their spring levers",
+   "material": "plastic",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "gesture-frame",
+   "name": "Gesture-button bracket under the thumb rest",
+   "detail": "",
+   "material": "plastic",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "gesture-board",
+   "name": "Gesture board",
+   "detail": "tilted 11°, hung from the thumb rest",
+   "material": "FR4 board",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "gesture-switch",
+   "name": "Gesture switch",
+   "detail": "the thumb rest itself bends to press it",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "gesture-clip",
+   "name": "Gesture spring",
+   "detail": "a flat steel plate held by one screw",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "gesture-screws",
+   "name": "Gesture screws",
+   "detail": "three, 3.5 mm, for the bracket, two for the board and one for the spring",
+   "material": "steel",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "gesture-lead",
+   "name": "Gesture lead",
+   "detail": "three wires up to the side board",
+   "material": "copper",
+   "assembly": "top-shell"
+  },
+  {
+   "id": "cell",
+   "name": "Battery cell",
+   "detail": "Synergy AHB572535, 3.7 V, 500 mAh, marked 1ICP6/25/35",
+   "material": "lithium cell",
+   "assembly": "battery"
+  },
+  {
+   "id": "cell-board",
+   "name": "Battery protection board",
+   "detail": "folded over the end of the cell",
+   "material": "FR4 board",
+   "assembly": "battery"
+  },
+  {
+   "id": "cell-lead",
+   "name": "Battery lead",
+   "detail": "three wires and their plug",
+   "material": "copper",
+   "assembly": "battery"
+  },
+  {
+   "id": "tray",
+   "name": "Battery tray",
+   "detail": "stands the cell above the main board on three arms",
+   "material": "plastic",
+   "assembly": "battery"
+  },
+  {
+   "id": "tray-screws",
+   "name": "Tray screws",
+   "detail": "two, 3.5 mm",
+   "material": "steel",
+   "assembly": "battery"
+  },
+  {
+   "id": "wheel",
+   "name": "Scroll wheel",
+   "detail": "a turned steel ring, 25 mm across and 7.5 mm wide, with 94 notches in each of two bands",
+   "material": "steel",
+   "assembly": "wheel"
+  },
+  {
+   "id": "wheel-teeth",
+   "name": "Ratchet ring",
+   "detail": "24 iron teeth inside the wheel, one for each click",
+   "material": "steel",
+   "assembly": "wheel"
+  },
+  {
+   "id": "wheel-hub",
+   "name": "Wheel hub",
+   "detail": "a thin web, a plastic carrier and a 1 mm steel axle",
+   "material": "steel",
+   "assembly": "wheel"
+  },
+  {
+   "id": "hub-magnet",
+   "name": "Encoder magnet",
+   "detail": "a ring magnet on the hub",
+   "material": "neodymium",
+   "assembly": "wheel"
+  },
+  {
+   "id": "poles",
+   "name": "Pole plates",
+   "detail": "two iron plates with four teeth each, facing the ratchet ring",
+   "material": "steel",
+   "assembly": "wheel"
+  },
+  {
+   "id": "bar-magnet",
+   "name": "Permanent magnet",
+   "detail": "a neodymium bar that never changes",
+   "material": "neodymium",
+   "assembly": "wheel"
+  },
+  {
+   "id": "alnico",
+   "name": "Switchable magnet",
+   "detail": "an alnico bar. A 25 V pulse flips it, and the ratchet grips or lets go",
+   "material": "steel",
+   "assembly": "wheel"
+  },
+  {
+   "id": "windings",
+   "name": "Two windings round the alnico bar",
+   "detail": "",
+   "material": "copper",
+   "assembly": "wheel"
+  },
+  {
+   "id": "wheel-frame",
+   "name": "Wheel frame",
+   "detail": "cradle, cheeks and the front arm that hinges on two screws so the wheel can click",
+   "material": "plastic",
+   "assembly": "wheel"
+  },
+  {
+   "id": "wheel-screws",
+   "name": "Wheel-frame screws",
+   "detail": "two, through the board into the base",
+   "material": "steel",
+   "assembly": "wheel"
+  },
+  {
+   "id": "coil-plug",
+   "name": "Coil plug",
+   "detail": "four pins, three wires, and the copper contact that earths the wheel",
+   "material": "brass",
+   "assembly": "wheel"
+  },
+  {
+   "id": "coil-lead",
+   "name": "Coil lead",
+   "detail": "three wires to the main board, once round the ferrite ring",
+   "material": "copper",
+   "assembly": "wheel"
+  },
+  {
+   "id": "ferrite",
+   "name": "Ferrite ring",
+   "detail": "stops radio noise from the coil pulse",
+   "material": "ferrite",
+   "assembly": "wheel"
+  },
+  {
+   "id": "encoder-board",
+   "name": "Encoder board",
+   "detail": "stands beside the wheel with a magnetic angle sensor on the axle's line",
+   "material": "FR4 board",
+   "assembly": "wheel"
+  },
+  {
+   "id": "encoder-screw",
+   "name": "Encoder-board screw",
+   "detail": "",
+   "material": "steel",
+   "assembly": "wheel"
+  },
+  {
+   "id": "encoder-ribbon",
+   "name": "Encoder ribbon cable to the main board",
+   "detail": "",
+   "material": "polyester",
+   "assembly": "wheel"
+  },
+  {
+   "id": "main-board",
+   "name": "Main board M-R0077",
+   "detail": "1 mm thick, with its antenna under the printed ruler",
+   "material": "FR4 board",
+   "assembly": "board"
+  },
+  {
+   "id": "mcu",
+   "name": "Processor and radio",
+   "detail": "Nordic nRF52832",
+   "material": "silicon",
+   "assembly": "board"
+  },
+  {
+   "id": "chips",
+   "name": "Other chips and transistors",
+   "detail": "shift register, regulators, coil drivers and a BCP53 power transistor",
+   "material": "plastic",
+   "assembly": "board"
+  },
+  {
+   "id": "passives",
+   "name": "Resistors, capacitors and solder pads",
+   "detail": "about 300, the top side placed from a photograph of this board, the underside from the CT",
+   "material": "solder",
+   "assembly": "board"
+  },
+  {
+   "id": "tank-capacitor",
+   "name": "Tank capacitor",
+   "detail": "180 µF, 8 mm across. It stores the pulse that switches the wheel",
+   "material": "aluminium",
+   "assembly": "board"
+  },
+  {
+   "id": "inductor",
+   "name": "Boost inductor",
+   "detail": "10 µH, for the 25 V supply",
+   "material": "ferrite",
+   "assembly": "board"
+  },
+  {
+   "id": "sockets",
+   "name": "Board connectors",
+   "detail": "battery, coil and two ribbon sockets",
+   "material": "plastic",
+   "assembly": "board"
+  },
+  {
+   "id": "sensor",
+   "name": "Darkfield sensor",
+   "detail": "a 16-pin package set into a slot in the board",
+   "material": "copper",
+   "assembly": "board"
+  },
+  {
+   "id": "sensor-lens",
+   "name": "Sensor lens",
+   "detail": "clear plastic with ribs that keep stray light and dust out",
+   "material": "polycarbonate",
+   "assembly": "board"
+  },
+  {
+   "id": "usb-c",
+   "name": "USB-C socket under the front of the board",
+   "detail": "",
+   "material": "steel",
+   "assembly": "board"
+  },
+  {
+   "id": "middle-switch",
+   "name": "Middle-click switch",
+   "detail": "the whole wheel module rocks onto it",
+   "material": "steel",
+   "assembly": "board"
+  },
+  {
+   "id": "under-switches",
+   "name": "Power switch and Easy-Switch",
+   "detail": "under the board, with three channel lights",
+   "material": "steel",
+   "assembly": "board"
+  },
+  {
+   "id": "right-switch",
+   "name": "Right main switch, the silent type",
+   "detail": "a soft pad inside takes the click out",
+   "material": "copper",
+   "assembly": "board"
+  },
+  {
+   "id": "board-screws",
+   "name": "Main-board screws",
+   "detail": "three, 3.5 mm",
+   "material": "steel",
+   "assembly": "board"
+  },
+  {
+   "id": "left-board",
+   "name": "Left switch board",
+   "detail": "stands 7 mm higher on its own two posts",
+   "material": "FR4 board",
+   "assembly": "left-switch"
+  },
+  {
+   "id": "left-switch",
+   "name": "Left main switch, the same silent type",
+   "detail": "",
+   "material": "copper",
+   "assembly": "left-switch"
+  },
+  {
+   "id": "left-lead",
+   "name": "Left switch lead",
+   "detail": "two wires from the left switch board to the main board",
+   "material": "copper",
+   "assembly": "left-switch"
+  },
+  {
+   "id": "left-screws",
+   "name": "Left-board screws",
+   "detail": "two, 3.5 mm",
+   "material": "steel",
+   "assembly": "left-switch"
+  },
+  {
+   "id": "lower-case",
+   "name": "Lower case",
+   "detail": "base, nose and left wing, with ribs that carry the board and a deep tube for the rear screw",
+   "material": "plastic",
+   "assembly": "lower-case"
+  },
+  {
+   "id": "slider",
+   "name": "Power slider",
+   "detail": "",
+   "material": "plastic",
+   "assembly": "lower-case"
+  },
+  {
+   "id": "easy-switch",
+   "name": "Easy-Switch button",
+   "detail": "on its coil of plastic springs, with three light guides",
+   "material": "plastic",
+   "assembly": "lower-case"
+  }
+ ],
+ "views": [
+  "above",
+  "back",
+  "right"
+ ],
+ "kv": 55,
+ "energy": null,
+ "viewBox": [
+  600,
+  600
+ ],
+ "pieces": 4891,
+ "ledger": 160,
+ "size": [
+  71.6,
+  113.8,
+  48.6
+ ]
+}

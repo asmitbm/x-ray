@@ -1,0 +1,799 @@
+{
+ "slug": "sony-walkman-tps-l2",
+ "riso": {
+  "paper": "rose",
+  "parts": [
+   "tape",
+   "reels"
+  ]
+ },
+ "title": "Sony Walkman TPS-L2",
+ "caption": "The first Walkman, Sony's TPS-L2 of 1979, seen from the front with a C-60 cassette in it. It is stopped, so the head stands clear of the tape. No X-ray of one could be found, so it was measured on photographs. Nine teardown pictures by EEVblog were solved together as one set, with the distances that every cassette keeps as the ruler. The joints, gears and screws that could be checked mostly lie 0.2 to 0.3 mm from their place in those pictures. The battery compartment was checked on a second player. The tracks and the 290 solder joints were read off the wiring diagrams in Sony's service manual. The outside was fitted to four photographs, to 0.3 mm on average and 1.3 mm at worst, and the cassette follows its standard. Some things are estimated: the inside of the motor, the head, the flywheel and the two cells, the small fittings in the cassette, the levers and openings that other parts hide, the heights of the small parts on the boards, and the path of the wires, which hang loose in the photographs. With two cells the model comes to 350 g. Sony gives 390 g.",
+ "sources": [
+  {
+   "label": "Sony, TPS-L2 Service Manual (1979, revised 1980): size and weight, the four exploded views with every part number, and the mounting diagrams of the boards, whose tracks and lead holes were read off for the model",
+   "url": "https://freeservicemanuals.info/servicemanuals/download/Sony/tps-l2.pdf"
+  },
+  {
+   "label": "EEVblog, Original 1979 Sony TPS-L2 Walkman Teardown: twelve photographs of an early unit taken apart. Nine were solved as cameras in one frame, and the parts inside were measured from them (CC BY 2.0)",
+   "url": "https://www.flickr.com/photos/eevblog/albums/72157653924562880"
+  },
+  {
+   "label": "Wikimedia Commons, the same photographs at full size, 3648 × 2736 pixels",
+   "url": "https://commons.wikimedia.org/wiki/File:Original_1979_Sony_TPS-L2_Walkman_Teardown_(18477657218).jpg"
+  },
+  {
+   "label": "ECMA-34, third edition (1976): the dimensioned drawings of the compact cassette, used for the whole cassette and to set the scale of every photograph (hubs 42.5 mm apart, locating holes 28 mm apart)",
+   "url": "https://ecma-international.org/wp-content/uploads/ECMA-34_3rd_edition_september_1976.pdf"
+  },
+  {
+   "label": "Internet Archive, photographs of another TPS-L2 from six sides and with its battery door and lid open, for the outside, the battery contacts and the lid arm",
+   "url": "https://archive.org/details/20220223_20220223_0100"
+  },
+  {
+   "label": "Anna Gerdén, Walkman TPS-L2, for the outside from an angle (CC BY-SA 3.0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Walkman_TPS-L2.jpg"
+  },
+  {
+   "label": "Computer History Museum, catalogue 102624295: 88.9 × 133.4 × 28.6 mm",
+   "url": "https://www.computerhistory.org/collections/catalog/102624295"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "lid",
+   "label": "Cassette lid"
+  },
+  {
+   "id": "cassette",
+   "label": "Compact cassette"
+  },
+  {
+   "id": "upper",
+   "label": "Top cover"
+  },
+  {
+   "id": "side",
+   "label": "Silver side panel"
+  },
+  {
+   "id": "strip",
+   "label": "Hinge side strip"
+  },
+  {
+   "id": "back",
+   "label": "Back cover"
+  },
+  {
+   "id": "door",
+   "label": "Battery door"
+  },
+  {
+   "id": "armSet",
+   "label": "Lid arm and spring"
+  },
+  {
+   "id": "screw",
+   "label": "Bottom screw"
+  },
+  {
+   "id": "cells",
+   "label": "Two AA cells"
+  },
+  {
+   "id": "main",
+   "label": "Main board"
+  },
+  {
+   "id": "servo",
+   "label": "Motor control board"
+  },
+  {
+   "id": "top",
+   "label": "Socket board and hot line button"
+  },
+  {
+   "id": "panel",
+   "label": "Reel panel"
+  },
+  {
+   "id": "slide",
+   "label": "Head slide"
+  },
+  {
+   "id": "mechanism",
+   "label": "Chassis and tape drive"
+  }
+ ],
+ "parts": [
+  {
+   "id": "lid",
+   "name": "Cassette lid",
+   "detail": "blue aluminium sheet, 0.8 mm, with rolled edges, four hinge barrels and two steel hinge pins",
+   "material": "aluminium",
+   "assembly": "lid"
+  },
+  {
+   "id": "window",
+   "name": "Lid window",
+   "detail": "clear plastic with a stepped rim",
+   "material": "polycarbonate",
+   "assembly": "lid"
+  },
+  {
+   "id": "shell",
+   "name": "Cassette shell",
+   "detail": "two plastic halves, 100.4 × 63.8 mm, and the five screws that hold them",
+   "material": "plastic",
+   "assembly": "cassette"
+  },
+  {
+   "id": "tape",
+   "name": "Tape",
+   "detail": "a C-60 half played, 3.81 mm wide, from one hub past the head to the other",
+   "material": "ferrite",
+   "assembly": "cassette"
+  },
+  {
+   "id": "reels",
+   "name": "Tape hubs",
+   "detail": "10 mm bore with six teeth, and the clamp that holds the tape's end",
+   "material": "nylon",
+   "assembly": "cassette"
+  },
+  {
+   "id": "fittings",
+   "name": "Slip sheets, pressure pad and shield",
+   "detail": "two thin sheets beside the tape, a felt pad on a leaf spring and a steel plate behind it",
+   "material": "steel",
+   "assembly": "cassette"
+  },
+  {
+   "id": "rollers",
+   "name": "Guide rollers",
+   "detail": "two nylon rollers on steel pins, and the two guide pins",
+   "material": "nylon",
+   "assembly": "cassette"
+  },
+  {
+   "id": "upper",
+   "name": "Top cover",
+   "detail": "blue aluminium, open for the hot line button, two sockets and the lamp",
+   "material": "aluminium",
+   "assembly": "upper"
+  },
+  {
+   "id": "grille",
+   "name": "Side panel",
+   "detail": "silver plastic channel with the key recess, the raised scale and 25 microphone holes, and its brushed aluminium plate",
+   "material": "plastic",
+   "assembly": "side"
+  },
+  {
+   "id": "knobs",
+   "name": "Volume knobs",
+   "detail": "left and right",
+   "material": "plastic",
+   "assembly": "side"
+  },
+  {
+   "id": "mic",
+   "name": "Microphone C-1004Q",
+   "detail": "an electret capsule in a rubber cushion, for the hot line",
+   "material": "aluminium",
+   "assembly": "side"
+  },
+  {
+   "id": "strip",
+   "name": "Hinge side strip",
+   "detail": "ribbed aluminium with three 1.4 mm screws",
+   "material": "aluminium",
+   "assembly": "strip"
+  },
+  {
+   "id": "tone-knob",
+   "name": "Tone knob",
+   "detail": "the slide on the hinge side",
+   "material": "plastic",
+   "assembly": "strip"
+  },
+  {
+   "id": "cabinet",
+   "name": "Back cover",
+   "detail": "blue aluminium with nine fine grooves and two screws",
+   "material": "aluminium",
+   "assembly": "back"
+  },
+  {
+   "id": "door",
+   "name": "Battery door",
+   "detail": "blue aluminium, round the bottom corner",
+   "material": "aluminium",
+   "assembly": "door"
+  },
+  {
+   "id": "latch",
+   "name": "Battery latch",
+   "detail": "the ribbed slide marked OPEN",
+   "material": "plastic",
+   "assembly": "door"
+  },
+  {
+   "id": "arm",
+   "name": "Arm and spring",
+   "detail": "slides out of its box to push the cassette lid open",
+   "material": "plastic",
+   "assembly": "armSet"
+  },
+  {
+   "id": "bottom-screw",
+   "name": "Bottom screw",
+   "detail": "1.4 mm thread, holds the back cover to the battery bay",
+   "material": "steel",
+   "assembly": "screw"
+  },
+  {
+   "id": "cans",
+   "name": "Cell cans",
+   "detail": "steel, 14.2 × 50.5 mm",
+   "material": "steel",
+   "assembly": "cells"
+  },
+  {
+   "id": "cathodes",
+   "name": "Cell cathodes",
+   "detail": "rings of manganese dioxide",
+   "material": "alkaline cathode (MnO2)",
+   "assembly": "cells"
+  },
+  {
+   "id": "anodes",
+   "name": "Cell anodes",
+   "detail": "zinc gel round a brass pin",
+   "material": "zinc gel anode",
+   "assembly": "cells"
+  },
+  {
+   "id": "main-board",
+   "name": "Main board",
+   "detail": "phenolic, 78.5 mm wide, with its copper on the back",
+   "material": "paper-phenolic board",
+   "assembly": "main"
+  },
+  {
+   "id": "main-copper",
+   "name": "Main board copper",
+   "detail": "every track of Sony's drawing",
+   "material": "copper",
+   "assembly": "main"
+  },
+  {
+   "id": "main-solder",
+   "name": "Main board solder",
+   "detail": "one joint on every lead",
+   "material": "solder",
+   "assembly": "main"
+  },
+  {
+   "id": "chips",
+   "name": "Amplifier chips",
+   "detail": "two CX182 and two CX184 with eight pins in a row, and two 2SC1364 transistors",
+   "material": "plastic",
+   "assembly": "main"
+  },
+  {
+   "id": "tantalums",
+   "name": "Tantalum capacitors",
+   "detail": "21 dipped drops",
+   "material": "tantalum",
+   "assembly": "main"
+  },
+  {
+   "id": "ceramics",
+   "name": "Ceramic capacitors",
+   "detail": "18 discs and pillows",
+   "material": "barium titanate",
+   "assembly": "main"
+  },
+  {
+   "id": "resistors",
+   "name": "Resistors",
+   "detail": "35 carbon ones of 1/8 W, most of them standing",
+   "material": "carbon",
+   "assembly": "main"
+  },
+  {
+   "id": "tone-switch",
+   "name": "Tone switch S301",
+   "detail": "a two way slide switch",
+   "material": "steel",
+   "assembly": "main"
+  },
+  {
+   "id": "volume",
+   "name": "Volume controls",
+   "detail": "two 20 kΩ slides, one above the other, on their own upright board",
+   "material": "paper-phenolic board",
+   "assembly": "main"
+  },
+  {
+   "id": "board-screws",
+   "name": "Main board screws and nut",
+   "detail": "three",
+   "material": "steel",
+   "assembly": "main"
+  },
+  {
+   "id": "padding",
+   "name": "Tape and felt pad",
+   "detail": "glass tape and black felt that hold the wires down",
+   "material": "polyester",
+   "assembly": "main"
+  },
+  {
+   "id": "harness",
+   "name": "Wires",
+   "detail": "insulated leads between the boards, battery, motor and keys",
+   "material": "copper",
+   "assembly": "main"
+  },
+  {
+   "id": "screened-leads",
+   "name": "Screened leads",
+   "detail": "from the head and from the socket board",
+   "material": "copper",
+   "assembly": "main"
+  },
+  {
+   "id": "servo-board",
+   "name": "Motor control board",
+   "detail": "phenolic, behind the keys, with two screws",
+   "material": "paper-phenolic board",
+   "assembly": "servo"
+  },
+  {
+   "id": "servo-copper",
+   "name": "Motor control board copper",
+   "detail": "every track of Sony's drawing",
+   "material": "copper",
+   "assembly": "servo"
+  },
+  {
+   "id": "servo-solder",
+   "name": "Motor control board solder",
+   "detail": "one joint on every lead",
+   "material": "solder",
+   "assembly": "servo"
+  },
+  {
+   "id": "servo-chip",
+   "name": "Motor control chip CX183",
+   "detail": "eight pins in a row",
+   "material": "plastic",
+   "assembly": "servo"
+  },
+  {
+   "id": "servo-parts",
+   "name": "Motor control parts",
+   "detail": "three transistors, resistors, diodes and seven tantalum capacitors",
+   "material": "carbon",
+   "assembly": "servo"
+  },
+  {
+   "id": "trimmer",
+   "name": "Speed trimmer RV601",
+   "detail": "5 kΩ, set through the board",
+   "material": "plastic",
+   "assembly": "servo"
+  },
+  {
+   "id": "choke",
+   "name": "Choke L601",
+   "detail": "35 µH on a ferrite ring in a clear sleeve",
+   "material": "ferrite",
+   "assembly": "servo"
+  },
+  {
+   "id": "lamp",
+   "name": "Battery lamp D901",
+   "detail": "a red LED at the top edge",
+   "material": "polycarbonate",
+   "assembly": "servo"
+  },
+  {
+   "id": "servo-pads",
+   "name": "Felt pads",
+   "detail": "black felt over the motor control board",
+   "material": "polyester",
+   "assembly": "servo"
+  },
+  {
+   "id": "base",
+   "name": "Control base",
+   "detail": "blue plastic frame across the top, with four screws",
+   "material": "plastic",
+   "assembly": "top"
+  },
+  {
+   "id": "jack-board",
+   "name": "Socket board",
+   "detail": "phenolic, with its copper",
+   "material": "paper-phenolic board",
+   "assembly": "top"
+  },
+  {
+   "id": "jack-copper",
+   "name": "Socket board copper",
+   "detail": "every track of Sony's drawing",
+   "material": "copper",
+   "assembly": "top"
+  },
+  {
+   "id": "jack-parts",
+   "name": "Socket board parts",
+   "detail": "resistors, two capacitors and solder joints",
+   "material": "carbon",
+   "assembly": "top"
+  },
+  {
+   "id": "jacks",
+   "name": "Headphone sockets J801",
+   "detail": "two 3.5 mm sockets in one block",
+   "material": "steel",
+   "assembly": "top"
+  },
+  {
+   "id": "hotline",
+   "name": "Hot line switch S801",
+   "detail": "orange button, spring and push switch",
+   "material": "plastic",
+   "assembly": "top"
+  },
+  {
+   "id": "panel",
+   "name": "Reel panel",
+   "detail": "black embossed sheet, the floor of the cassette well, with four screws",
+   "material": "steel",
+   "assembly": "panel"
+  },
+  {
+   "id": "ornament",
+   "name": "Name plate",
+   "detail": "thin aluminium between the spindles",
+   "material": "aluminium",
+   "assembly": "panel"
+  },
+  {
+   "id": "catch-spring",
+   "name": "Cassette spring",
+   "detail": "a brass leaf that pushes the cassette to the head",
+   "material": "brass",
+   "assembly": "panel"
+  },
+  {
+   "id": "slide",
+   "name": "Head slide",
+   "detail": "steel plate that brings the head to the tape, on two posts with E rings",
+   "material": "steel",
+   "assembly": "slide"
+  },
+  {
+   "id": "head",
+   "name": "Playback head PP181-3602E",
+   "detail": "laminated cores and coils in a metal can, on two screws",
+   "material": "steel",
+   "assembly": "slide"
+  },
+  {
+   "id": "head-shield",
+   "name": "Head shield",
+   "detail": "folded copper sheet",
+   "material": "copper",
+   "assembly": "slide"
+  },
+  {
+   "id": "guides",
+   "name": "Tape guide support",
+   "detail": "black plastic with three posts, on two screws",
+   "material": "plastic",
+   "assembly": "slide"
+  },
+  {
+   "id": "pinch",
+   "name": "Pinch lever",
+   "detail": "steel arm, post, E ring and spring",
+   "material": "steel",
+   "assembly": "slide"
+  },
+  {
+   "id": "roller",
+   "name": "Pinch roller",
+   "detail": "rubber on a nylon bush",
+   "material": "rubber",
+   "assembly": "slide"
+  },
+  {
+   "id": "plate",
+   "name": "Chassis",
+   "detail": "stamped steel plate on two levels, 3.65 mm apart",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "posts",
+   "name": "Chassis posts",
+   "detail": "the turned posts for levers and boards",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "pins",
+   "name": "Locating pins",
+   "detail": "two pointed pins, 28 mm apart, for the cassette",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "gear-plate",
+   "name": "Gear plate",
+   "detail": "steel plate that carries the reel drive, on three screws",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "spindles",
+   "name": "Reel spindles",
+   "detail": "brass bases with black caps, 42.5 mm apart",
+   "material": "brass",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "motor",
+   "name": "Motor MNF-1600B",
+   "detail": "a DC motor with its own speed coil, in a steel strap",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "magnets",
+   "name": "Motor magnets",
+   "detail": "two arcs in the can and a ring for the speed coil",
+   "material": "ferrite",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "armature",
+   "name": "Motor armature",
+   "detail": "iron core, copper windings and commutator",
+   "material": "copper",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "flywheel",
+   "name": "Flywheel",
+   "detail": "turned brass, 25 mm wide, on the capstan",
+   "material": "brass",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "capstan",
+   "name": "Capstan",
+   "detail": "a 2 mm steel shaft that pulls the tape",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "sleeve",
+   "name": "Capstan sleeve",
+   "detail": "brass bearing housing with three screws",
+   "material": "brass",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "thrust",
+   "name": "Thrust plate",
+   "detail": "steel bridge over the flywheel, with its adjusting screw",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "reverse",
+   "name": "Reverse wheel",
+   "detail": "brass, turns the motor belt round",
+   "material": "brass",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "belts",
+   "name": "Belts",
+   "detail": "one from the motor to the flywheel, one from the flywheel to the reel drive",
+   "material": "rubber",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "takeup",
+   "name": "Take-up drive",
+   "detail": "60 tooth gear with a slipping clutch, on the upper spindle",
+   "material": "nylon",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "middle",
+   "name": "Middle pulley",
+   "detail": "belt pulley with a 13 tooth gear",
+   "material": "nylon",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "stop-gears",
+   "name": "Tape end gears",
+   "detail": "30 and 44 teeth, with the lever that feels the tape stop",
+   "material": "nylon",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "idler",
+   "name": "Play idler",
+   "detail": "small rubber wheel on its own lever",
+   "material": "rubber",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "fast-gears",
+   "name": "Fast wind gears",
+   "detail": "26, 32, 60 and 40 teeth",
+   "material": "nylon",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "fast-pulley",
+   "name": "Fast wind pulley",
+   "detail": "nylon wheel with a rubber tyre",
+   "material": "rubber",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "shafts",
+   "name": "Gear shafts",
+   "detail": "steel, with E rings and washers",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "fast-levers",
+   "name": "Fast wind levers",
+   "detail": "two steel levers",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "key-levers",
+   "name": "Key levers",
+   "detail": "black plastic, for FF, REW and FWD",
+   "material": "plastic",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "keys",
+   "name": "Keys",
+   "detail": "FF, REW and FWD, silver plastic with a gripped face",
+   "material": "plastic",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "holder",
+   "name": "Lead holder",
+   "detail": "black plastic frame on the two key posts",
+   "material": "plastic",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "lock",
+   "name": "Key lock",
+   "detail": "plate, shaft and bracket that hold a key down",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "stop-lever",
+   "name": "Stop lever",
+   "detail": "steel plate behind the STOP bar",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "stop-bar",
+   "name": "STOP and EJECT bar",
+   "detail": "silver plastic with fine ribs",
+   "material": "plastic",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "eject-lever",
+   "name": "Eject lever",
+   "detail": "sprung steel plate that opens the lid",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "release-lever",
+   "name": "Release lever",
+   "detail": "turns on a post beside the motor",
+   "material": "nylon",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "springs",
+   "name": "Lever springs",
+   "detail": "seven coil springs",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "power",
+   "name": "Power switch S901",
+   "detail": "a leaf switch worked by the keys",
+   "material": "copper",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "bay",
+   "name": "Battery bay",
+   "detail": "black plastic, open into the chassis",
+   "material": "plastic",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "bay-metal",
+   "name": "Battery contacts",
+   "detail": "two cone springs, two plus plates, a brass strip between them for charging, and the steel retainer of the lid arm",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "ribbon",
+   "name": "Battery ribbon",
+   "detail": "cloth tape to pull the cells out",
+   "material": "polyester",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "dc-jack",
+   "name": "DC IN 3V socket",
+   "detail": "plastic body with a centre pin",
+   "material": "plastic",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "dc-retainer",
+   "name": "DC socket bracket",
+   "detail": "folded steel with four screws",
+   "material": "steel",
+   "assembly": "mechanism"
+  },
+  {
+   "id": "bulk",
+   "name": "Capacitor C901",
+   "detail": "220 µF, 6.3 V, beside the DC socket",
+   "material": "aluminium",
+   "assembly": "mechanism"
+  }
+ ],
+ "views": [
+  "side",
+  "right"
+ ],
+ "kv": 75,
+ "energy": null,
+ "viewBox": [
+  600,
+  720
+ ],
+ "pieces": 3646,
+ "ledger": 184,
+ "size": [
+  89.1,
+  29,
+  133.6
+ ]
+}

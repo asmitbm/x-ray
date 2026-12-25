@@ -1,0 +1,568 @@
+{
+ "slug": "toy-rc-car",
+ "riso": {
+  "paper": "sky",
+  "parts": [
+   "drive-can",
+   "drive-rotor",
+   "drive-gears",
+   "steer-can",
+   "steer-rotor",
+   "steer-gears",
+   "rear-axle"
+  ]
+ },
+ "title": "Toy RC car",
+ "caption": "A toy remote-control car, the 1:24 Corvette Stingray Concept by Jada Toys (model 83022, 49 MHz, board dated 2013). No X-ray of one could be found, so it was measured on photographs. The inside comes from iFixit's teardown: six pictures were solved together, and the screws, posts and corners that could be checked lie within 0.5 mm of their place in them. The body was fitted to the teardown's picture of the whole car and to ten frames of a video of the same toy. Its edges lie 0.3 to 0.8 mm from those pictures on average and up to 4 mm at single spots. Windows, lamps and mirrors are good to 1 or 2 mm. Some things are estimated: the gears between the rear motor and the axle with their number of teeth, the height of the rear motor to about 1.5 mm, the insides of both motors and of the three cells, the copper that lies under the chips, the thickness of the shell, and the path of the wires, which hang loose in the photographs.",
+ "sources": [
+  {
+   "label": "iFixit, Bigtime Muscle Corvette Stingray Concept RC Car Teardown (Jada Toys model 83022, item 96970): nine photographs. Six were solved as cameras in one frame, and the chassis, the motors, the board and the wheels were measured on them. Two show the loose shell from inside, one the whole car",
+   "url": "https://www.ifixit.com/Teardown/Bigtime+Muscle+Corvette+Stingray+Concept+RC+Car+Teardown/74848"
+  },
+  {
+   "label": "Video of the same toy on a carpet: ten frames from all round, used with the product photograph for the shape of the body, the windows, the lamps, the mirrors and the wheels",
+   "url": "https://www.youtube.com/watch?v=3L_QmCQpOCE"
+  },
+  {
+   "label": "FCC ID PWYJT49RX99015: receiver of a 7.5 inch radio-controlled car, 49 MHz, March 2014",
+   "url": "https://fccid.io/PWYJT49RX99015"
+  },
+  {
+   "label": "Mabuchi, FA-130RA: size and inside of a 130 motor, the class both motors belong to",
+   "url": "https://product.mabuchi-motor.com/detail.html?id=9"
+  },
+  {
+   "label": "Energizer, E91 datasheet: size and inside of an alkaline AA cell",
+   "url": "https://data.energizer.com/pdfs/e91.pdf"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "underside",
+   "label": "Bumper plates and the screws under them"
+  },
+  {
+   "id": "shell",
+   "label": "Body shell"
+  },
+  {
+   "id": "receiver",
+   "label": "Receiver board and wires"
+  },
+  {
+   "id": "pod",
+   "label": "Rear drive pod"
+  },
+  {
+   "id": "steering",
+   "label": "Steering module and front wheels"
+  },
+  {
+   "id": "cover",
+   "label": "Battery cover"
+  },
+  {
+   "id": "cells",
+   "label": "Three AA cells"
+  },
+  {
+   "id": "chassis",
+   "label": "Chassis"
+  }
+ ],
+ "parts": [
+  {
+   "id": "bumpers",
+   "name": "Bumper plates",
+   "detail": "black plates under the tail and the nose that hide the body's screws",
+   "material": "plastic",
+   "assembly": "underside"
+  },
+  {
+   "id": "plate-screws",
+   "name": "Bumper plate screws",
+   "detail": "four",
+   "material": "steel",
+   "assembly": "underside"
+  },
+  {
+   "id": "body-screws",
+   "name": "Body screws",
+   "detail": "four, up through the chassis into the posts of the shell",
+   "material": "steel",
+   "assembly": "underside"
+  },
+  {
+   "id": "clamp-screw",
+   "name": "Pod screw",
+   "detail": "one, holds the clamp plate over the rear pod",
+   "material": "steel",
+   "assembly": "underside"
+  },
+  {
+   "id": "shell",
+   "name": "Body shell",
+   "detail": "red plastic, about 1.5 mm, with its screw posts and hooks",
+   "material": "plastic",
+   "assembly": "shell"
+  },
+  {
+   "id": "sides",
+   "name": "Body sides",
+   "detail": "the lower edge of the same shell, which springs over the rails of the chassis",
+   "material": "plastic",
+   "assembly": "shell"
+  },
+  {
+   "id": "moulding",
+   "name": "Window moulding",
+   "detail": "one black part for the windscreen and both rear windows, with ribs under it",
+   "material": "plastic",
+   "assembly": "shell"
+  },
+  {
+   "id": "mould-screws",
+   "name": "Moulding screws",
+   "detail": "four, three in the roof and hood and one at the tail",
+   "material": "steel",
+   "assembly": "shell"
+  },
+  {
+   "id": "lamps",
+   "name": "Lamp lenses",
+   "detail": "clear plastic, each on two melted pins",
+   "material": "polycarbonate",
+   "assembly": "shell"
+  },
+  {
+   "id": "grille",
+   "name": "Grille",
+   "detail": "black strip behind the nose, two rows of cells, on two eyelets and two tabs",
+   "material": "plastic",
+   "assembly": "shell"
+  },
+  {
+   "id": "rear-trim",
+   "name": "Tail trim",
+   "detail": "black strip behind the tail openings, with the badge panel",
+   "material": "plastic",
+   "assembly": "shell"
+  },
+  {
+   "id": "trimmings",
+   "name": "Fuel cap and nose badge",
+   "detail": "raised details of the shell",
+   "material": "plastic",
+   "assembly": "shell"
+  },
+  {
+   "id": "mirrors",
+   "name": "Door mirrors",
+   "detail": "two, black plastic",
+   "material": "plastic",
+   "assembly": "shell"
+  },
+  {
+   "id": "antenna",
+   "name": "Antenna",
+   "detail": "thin black wire from the board round the inside of the shell, held by hot glue",
+   "material": "copper",
+   "assembly": "shell"
+  },
+  {
+   "id": "board",
+   "name": "Receiver board",
+   "detail": "XZ-J9005R Rev 02, 2013, paper-phenolic, 39.8 × 31.6 mm, parts side up",
+   "material": "paper-phenolic board",
+   "assembly": "receiver"
+  },
+  {
+   "id": "copper",
+   "name": "Board copper",
+   "detail": "tracks on the underside only",
+   "material": "copper",
+   "assembly": "receiver"
+  },
+  {
+   "id": "solder",
+   "name": "Board solder",
+   "detail": "one joint on every lead and pad",
+   "material": "solder",
+   "assembly": "receiver"
+  },
+  {
+   "id": "chips",
+   "name": "Chips",
+   "detail": "16-pin decoder U1, two 8-pin motor drivers U2 and U3, transistor Q2",
+   "material": "plastic",
+   "assembly": "receiver"
+  },
+  {
+   "id": "passives",
+   "name": "Small parts",
+   "detail": "26 resistors, capacitors and a diode under the board",
+   "material": "ceramic",
+   "assembly": "receiver"
+  },
+  {
+   "id": "electrolytics",
+   "name": "Electrolytic capacitors",
+   "detail": "three, lying down",
+   "material": "aluminium",
+   "assembly": "receiver"
+  },
+  {
+   "id": "coil",
+   "name": "Tuning coil T1",
+   "detail": "red former with four and a half turns and a screw core",
+   "material": "nylon",
+   "assembly": "receiver"
+  },
+  {
+   "id": "choke",
+   "name": "Antenna choke L1",
+   "detail": "green, standing, with the antenna soldered to its top lead",
+   "material": "ferrite",
+   "assembly": "receiver"
+  },
+  {
+   "id": "board-screw",
+   "name": "Board screw",
+   "detail": "one, into the post on the battery box",
+   "material": "steel",
+   "assembly": "receiver"
+  },
+  {
+   "id": "wires",
+   "name": "Wires",
+   "detail": "two red, one black, one white and one teal",
+   "material": "copper",
+   "assembly": "receiver"
+  },
+  {
+   "id": "pod-case",
+   "name": "Pod housing",
+   "detail": "black, gear case on the car's right, motor box above the axle",
+   "material": "plastic",
+   "assembly": "pod"
+  },
+  {
+   "id": "pod-arms",
+   "name": "Pod arms",
+   "detail": "two, hooked under the back of the battery box",
+   "material": "plastic",
+   "assembly": "pod"
+  },
+  {
+   "id": "clamp-plate",
+   "name": "Clamp plate",
+   "detail": "black, between the pod and its screw",
+   "material": "plastic",
+   "assembly": "pod"
+  },
+  {
+   "id": "pod-lid",
+   "name": "Motor cover",
+   "detail": "black, with a D-shaped hole and three lugs",
+   "material": "plastic",
+   "assembly": "pod"
+  },
+  {
+   "id": "drive-can",
+   "name": "Drive motor",
+   "detail": "K130SA-19110-38 of 2014, a flattened steel can across the car",
+   "material": "steel",
+   "assembly": "pod"
+  },
+  {
+   "id": "drive-magnets",
+   "name": "Drive motor magnets",
+   "detail": "two ferrite arcs",
+   "material": "ferrite",
+   "assembly": "pod"
+  },
+  {
+   "id": "drive-rotor",
+   "name": "Drive motor armature",
+   "detail": "three iron poles, copper windings, commutator and shaft",
+   "material": "copper",
+   "assembly": "pod"
+  },
+  {
+   "id": "drive-ends",
+   "name": "Drive motor end cap",
+   "detail": "white plastic with bushes, brushes and terminals",
+   "material": "nylon",
+   "assembly": "pod"
+  },
+  {
+   "id": "drive-gears",
+   "name": "Drive gears",
+   "detail": "10 teeth on the motor, 24 and 10 between, 24 on the axle",
+   "material": "nylon",
+   "assembly": "pod"
+  },
+  {
+   "id": "gear-pin",
+   "name": "Gear pin",
+   "detail": "steel, carries the middle gear",
+   "material": "steel",
+   "assembly": "pod"
+  },
+  {
+   "id": "rear-axle",
+   "name": "Rear axle",
+   "detail": "steel, with two chromed sleeves and a white spacer",
+   "material": "steel",
+   "assembly": "pod"
+  },
+  {
+   "id": "rear-tyres",
+   "name": "Rear tyres",
+   "detail": "rubber, 31.1 mm, with an arrow tread",
+   "material": "rubber",
+   "assembly": "pod"
+  },
+  {
+   "id": "rear-rims",
+   "name": "Rear rims",
+   "detail": "chromed plastic with five forked spokes, pressed on the axle",
+   "material": "plastic",
+   "assembly": "pod"
+  },
+  {
+   "id": "drive-parts",
+   "name": "Drive motor filter",
+   "detail": "two green chokes, a 104 disc capacitor and solder",
+   "material": "ferrite",
+   "assembly": "pod"
+  },
+  {
+   "id": "drive-leads",
+   "name": "Drive wires",
+   "detail": "yellow and blue, from the board to the chokes",
+   "material": "copper",
+   "assembly": "pod"
+  },
+  {
+   "id": "steer-cover",
+   "name": "Steering cover",
+   "detail": "black, with a bar over both pivots and a tongue to its screw",
+   "material": "plastic",
+   "assembly": "steering"
+  },
+  {
+   "id": "steer-screw",
+   "name": "Steering screw",
+   "detail": "one, at the end of the tongue",
+   "material": "steel",
+   "assembly": "steering"
+  },
+  {
+   "id": "steer-can",
+   "name": "Steering motor",
+   "detail": "FRK130RA-12270-36, along the car, shaft to the rear",
+   "material": "steel",
+   "assembly": "steering"
+  },
+  {
+   "id": "steer-magnets",
+   "name": "Steering motor magnets",
+   "detail": "two ferrite arcs",
+   "material": "ferrite",
+   "assembly": "steering"
+  },
+  {
+   "id": "steer-rotor",
+   "name": "Steering motor armature",
+   "detail": "three iron poles, copper windings, commutator and shaft",
+   "material": "copper",
+   "assembly": "steering"
+  },
+  {
+   "id": "steer-ends",
+   "name": "Steering motor end cap",
+   "detail": "white plastic with bushes, brushes and terminals",
+   "material": "nylon",
+   "assembly": "steering"
+  },
+  {
+   "id": "steer-gears",
+   "name": "Steering gears",
+   "detail": "10 teeth on the motor, 24 and 10 on the middle gear",
+   "material": "nylon",
+   "assembly": "steering"
+  },
+  {
+   "id": "steer-pin",
+   "name": "Middle gear pin",
+   "detail": "steel",
+   "material": "steel",
+   "assembly": "steering"
+  },
+  {
+   "id": "tie-bar",
+   "name": "Tie bar",
+   "detail": "white, with the rack that the small gear drives",
+   "material": "nylon",
+   "assembly": "steering"
+  },
+  {
+   "id": "knuckles",
+   "name": "Steering knuckles",
+   "detail": "two white arms on cross-shaped pivots",
+   "material": "nylon",
+   "assembly": "steering"
+  },
+  {
+   "id": "king-spring",
+   "name": "Pivot spring",
+   "detail": "a coil spring round the right-hand pivot",
+   "material": "steel",
+   "assembly": "steering"
+  },
+  {
+   "id": "stubs",
+   "name": "Front axles",
+   "detail": "steel pins in chromed sleeves",
+   "material": "steel",
+   "assembly": "steering"
+  },
+  {
+   "id": "front-tyres",
+   "name": "Front tyres",
+   "detail": "rubber, 30.7 mm, with an arrow tread",
+   "material": "rubber",
+   "assembly": "steering"
+  },
+  {
+   "id": "front-rims",
+   "name": "Front rims",
+   "detail": "chromed plastic with five forked spokes, free on their pins",
+   "material": "plastic",
+   "assembly": "steering"
+  },
+  {
+   "id": "steer-parts",
+   "name": "Steering motor filter",
+   "detail": "a 104 disc capacitor, its leads and solder",
+   "material": "copper",
+   "assembly": "steering"
+  },
+  {
+   "id": "cover",
+   "name": "Battery cover",
+   "detail": "60.7 × 53 mm, with a grid of ribs and two hinge tabs",
+   "material": "plastic",
+   "assembly": "cover"
+  },
+  {
+   "id": "cover-tabs",
+   "name": "Hinge tabs",
+   "detail": "two, at the front edge of the battery cover",
+   "material": "plastic",
+   "assembly": "cover"
+  },
+  {
+   "id": "cover-screw",
+   "name": "Cover screw",
+   "detail": "one, stays in the cover",
+   "material": "steel",
+   "assembly": "cover"
+  },
+  {
+   "id": "cans",
+   "name": "Cell cans",
+   "detail": "steel, 14.1 × 50.5 mm",
+   "material": "steel",
+   "assembly": "cells"
+  },
+  {
+   "id": "cathodes",
+   "name": "Cell cathodes",
+   "detail": "rings of manganese dioxide",
+   "material": "alkaline cathode (MnO2)",
+   "assembly": "cells"
+  },
+  {
+   "id": "anodes",
+   "name": "Cell anodes",
+   "detail": "zinc gel round a brass pin",
+   "material": "zinc gel anode",
+   "assembly": "cells"
+  },
+  {
+   "id": "tub",
+   "name": "Chassis tub",
+   "detail": "black plastic floor with its rails, posts, slots and lettering",
+   "material": "plastic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "box",
+   "name": "Battery box",
+   "detail": "top and walls over the cells, with the post for the board",
+   "material": "plastic",
+   "assembly": "chassis"
+  },
+  {
+   "id": "nut",
+   "name": "Brass nut",
+   "detail": "takes the cover screw",
+   "material": "brass",
+   "assembly": "chassis"
+  },
+  {
+   "id": "contacts",
+   "name": "Battery contacts",
+   "detail": "four plated steel plates with three springs",
+   "material": "nickel silver",
+   "assembly": "chassis"
+  },
+  {
+   "id": "switch",
+   "name": "Power switch",
+   "detail": "a slide switch with three tags and a red knob",
+   "material": "brass",
+   "assembly": "chassis"
+  },
+  {
+   "id": "switch-screws",
+   "name": "Switch screws",
+   "detail": "two, 15 mm apart",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "trim",
+   "name": "Trim lever",
+   "detail": "white, under the floor, sets the wheels straight",
+   "material": "nylon",
+   "assembly": "chassis"
+  },
+  {
+   "id": "hairpin",
+   "name": "Centring spring",
+   "detail": "a hairpin round the trim lever's hub",
+   "material": "steel",
+   "assembly": "chassis"
+  }
+ ],
+ "views": [
+  "above",
+  "side"
+ ],
+ "kv": 45,
+ "energy": null,
+ "viewBox": [
+  600,
+  520
+ ],
+ "pieces": 2463,
+ "ledger": 51,
+ "size": [
+  188.1,
+  87.6,
+  49.8
+ ]
+}

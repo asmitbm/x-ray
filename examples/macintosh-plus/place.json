@@ -1,0 +1,103 @@
+{
+  "logic": [
+    -42.49,
+    -108.46,
+    15.07
+  ],
+  "analog": [
+    -22.05,
+    -113.96,
+    53.42
+  ],
+  "drive": [
+    -14.7,
+    -3.46,
+    94.0
+  ],
+  "tilt": {
+    "logic": 0,
+    "analog": 6.07,
+    "drive": 5.71
+  },
+  "axes": {
+    "what": "each unit's own directions in the machine's frame. The case front leans back 5.7 degrees and so do the tube and the drive; the power board leans 6.07, so that its sloped rear edge stands vertical; only the logic board lies level. at(u, v, w) = corner + u * back + v * across + w * up",
+    "logic": {
+      "back": [
+        -1,
+        0,
+        0
+      ],
+      "across": [
+        0,
+        1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ]
+    },
+    "analog": {
+      "back": [
+        -0.994393,
+        0.0,
+        -0.105743
+      ],
+      "across": [
+        0,
+        1,
+        0
+      ],
+      "up": [
+        -0.105743,
+        0.0,
+        0.994393
+      ]
+    },
+    "drive": {
+      "back": [
+        -0.99503,
+        0,
+        -0.099573
+      ],
+      "across": [
+        0,
+        1,
+        0
+      ],
+      "up": [
+        -0.099573,
+        0,
+        0.99503
+      ]
+    }
+  },
+  "corners": {
+    "logic": "front left corner of the board, underside. The board is 226.0 deep and 223.5 wide",
+    "analog": "the point where the straight front edge (Gerber X 8.41) would meet the bottom edge (Gerber Y -192.47), on the solder side; the real corner is cut off. Parts face +y. The sloped rear edge of the board stands vertical in the machine because of the tilt",
+    "drive": "front left bottom corner of the drive's own side plates (u = 0, v = 0, w = 0)"
+  },
+  "status": "solved from sixteen photographs together; every unit good to about 0.5 mm. Drive: its carrier fitted to fourteen points in three photographs of the open Plus; the drive hangs 0.73 mm lower in it than first drawn, so that the disk goes through the slot and the flange lies on the floor",
+  "case": {
+    "bottom": 5.4,
+    "front": 0,
+    "rear": -277.1,
+    "half width": 122.9,
+    "slot": {
+      "what": "disk slot in the bezel, inner opening",
+      "left": 0,
+      "right": 92,
+      "middle": [
+        -4.6,
+        46,
+        114.7
+      ]
+    },
+    "eject hole": [
+      -4.9,
+      96.9,
+      109.2
+    ]
+  }
+}

@@ -1,0 +1,3704 @@
+{
+ "frame": "Millimetres in the scan's own frame: x runs from the bracket to the tail, y toward the 12V edge, z from the fan side to the back; the zero of x and y is 1.5 mm inside the bracket's end of the body and level with the fan axes, the zero of z is the front face. The frame is left-handed; the build shifts and mirrors it, and the gate undoes both before it measures.",
+ "sources": {
+  "scan": "Lumafield Voyager, CT scan of an RTX 5090 Founders Edition by Linus Tech Tips (voyager.lumafield.com/project/68751aae-be68-46b6-8266-b78a6174b189): slices of 0.095 mm between X 29 and 237. Its millimetres are 2.8 percent short; the scale was set on the hole pattern of the drawing (0.1 percent spread) and checked on the 3.00 mm pitch of the 12V-2x6 pins and the 1.00 mm pitch of the PCIe contacts",
+  "radiographs": "the same scan: 150 of its 900 radiographs, every one solved as a camera (source 527 mm away). They are the only X-ray evidence for the two ends of the card. After frame 775 the card slipped by about 3 mm in its holder, so the last 21 are not used",
+  "drawing": "Alphacool 5100182 manual, vector drawings of main board, PCIe board and retention frame",
+  "weight": "Tom's Hardware review: 1826 g on a scale"
+ },
+ "entries": [
+  {
+   "key": "body.length",
+   "value": 304.2,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: both end walls, triangulated in the oblique radiographs; NVIDIA gives 304",
+   "check": {
+    "part": "chassis",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "body.width",
+   "value": 123.4,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: long walls at 62.0 and -61.4; the published 137 runs from the top edge to the PCIe finger",
+   "check": {
+    "part": "chassis",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "body.depth",
+   "value": 40.1,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: front face at 0, back face at 40.1; NVIDIA gives two slots, LanOC reads 40 on a ruler",
+   "check": {
+    "part": "back-trim",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "body.front",
+   "value": 0,
+   "unit": "mm",
+   "tol": 0.1,
+   "source": "scan: the zero of the depth scale",
+   "check": {
+    "part": "chassis",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "card.bottom",
+   "value": -74.9,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "drawing: lower edge of the PCIe finger, moved onto the scan; with the top edge at 62.1 it makes the published 137",
+   "check": {
+    "part": "pcie-board",
+    "what": "min",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "cover.top",
+   "value": 62.1,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "radiographs: half-way point of the top edge between X 100 and 180",
+   "check": {
+    "part": "top-cover",
+    "what": "max",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "cover.back",
+   "value": 40.1,
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "scan: outer face of the back skin",
+   "check": {
+    "part": "top-cover",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "slotcover.front",
+   "value": 0,
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "scan",
+   "check": {
+    "part": "slot-cover",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "trim.under",
+   "value": 34.97,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: joint between casting and trim",
+   "check": {
+    "part": "back-trim",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     100,
+     -30,
+     35.2,
+     200,
+     30,
+     41
+    ]
+   }
+  },
+  {
+   "key": "panel.back",
+   "value": 3.9,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: back of the two front triangles",
+   "check": {
+    "part": "front-panels",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "fan.left.axis",
+   "value": [
+    59.61,
+    0.36,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.35,
+   "source": "scan: centre of ring, magnet and stator",
+   "check": {
+    "part": "fan-bearings",
+    "what": "centre",
+    "within": [
+     51.61,
+     -8,
+     3,
+     67.61,
+     8,
+     20
+    ]
+   }
+  },
+  {
+   "key": "fan.right.axis",
+   "value": [
+    241.69,
+    0.36,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.35,
+   "source": "scan: centre of ring, magnet and stator",
+   "check": {
+    "part": "fan-bearings",
+    "what": "centre",
+    "within": [
+     233.69,
+     -8,
+     3,
+     249.69,
+     8,
+     20
+    ]
+   }
+  },
+  {
+   "key": "fan.ring",
+   "value": 116.0,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan: ring 113.3 inside, 116.0 outside; LanOC reads 115 on a ruler",
+   "check": {
+    "part": "fan-rotors",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "fan.ring.back",
+   "value": 15.5,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: thin lip behind the hub",
+   "check": {
+    "part": "fan-rotors",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "fan.cap",
+   "value": 0.95,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: front of the aluminium cap",
+   "check": {
+    "part": "fan-rotors",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "fan.magnet.cup",
+   "value": 23.4,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: 23.4 mm across",
+   "check": {
+    "part": "fan-magnets",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "fan.cup.floor",
+   "value": 4.6,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan",
+   "check": {
+    "part": "fan-magnets",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "fan.stator",
+   "value": 18.8,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: twelve teeth, 18.8 mm across",
+   "check": {
+    "part": "fan-stators",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "fan.base",
+   "value": 49.3,
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "scan: outer edges of the ears at X 34.9 and 84.2",
+   "check": {
+    "part": "fan-bases",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     30,
+     -30,
+     10,
+     92,
+     30,
+     18.9
+    ]
+   }
+  },
+  {
+   "key": "fan.plate.back",
+   "value": 18.3,
+   "unit": "mm",
+   "tol": 0.45,
+   "source": "scan",
+   "check": {
+    "part": "fan-plates",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     30,
+     -16,
+     16,
+     92,
+     16,
+     18.35
+    ]
+   }
+  },
+  {
+   "key": "fan.screw.1",
+   "value": [
+    38.21,
+    -9.64,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the screw head",
+   "check": {
+    "part": "fan-screws",
+    "what": "centre",
+    "within": [
+     35.81,
+     -12.040000000000001,
+     12.5,
+     40.61,
+     -7.24,
+     20.5
+    ]
+   }
+  },
+  {
+   "key": "fan.screw.2",
+   "value": [
+    38.21,
+    10.36,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the screw head",
+   "check": {
+    "part": "fan-screws",
+    "what": "centre",
+    "within": [
+     35.81,
+     7.959999999999999,
+     12.5,
+     40.61,
+     12.76,
+     20.5
+    ]
+   }
+  },
+  {
+   "key": "fan.screw.3",
+   "value": [
+    81.00999999999999,
+    -9.64,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the screw head",
+   "check": {
+    "part": "fan-screws",
+    "what": "centre",
+    "within": [
+     78.60999999999999,
+     -12.040000000000001,
+     12.5,
+     83.41,
+     -7.24,
+     20.5
+    ]
+   }
+  },
+  {
+   "key": "fan.screw.4",
+   "value": [
+    81.00999999999999,
+    10.36,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the screw head",
+   "check": {
+    "part": "fan-screws",
+    "what": "centre",
+    "within": [
+     78.60999999999999,
+     7.959999999999999,
+     12.5,
+     83.41,
+     12.76,
+     20.5
+    ]
+   }
+  },
+  {
+   "key": "chamber.front",
+   "value": 16.45,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: outer face toward the fans",
+   "check": {
+    "part": "vapour-chamber",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "chamber.back",
+   "value": 25.45,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: outer face toward the board, beside the step",
+   "check": {
+    "part": "vapour-chamber",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "chamber.width",
+   "value": 100.1,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: 51.8 to -48.3",
+   "check": {
+    "part": "vapour-chamber",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "chamber.tabs.left",
+   "value": 92.0,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: ends of the four tabs",
+   "check": {
+    "part": "vapour-chamber",
+    "what": "min",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "chamber.tabs.right",
+   "value": 205.6,
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "scan: ends of the three tabs",
+   "check": {
+    "part": "vapour-chamber",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "post.A",
+   "value": [
+    128.63,
+    42.35,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: circle fitted to the post",
+   "check": {
+    "part": "chamber-posts",
+    "what": "centre",
+    "within": [
+     126.72999999999999,
+     40.45,
+     14.5,
+     130.53,
+     44.25,
+     26.5
+    ]
+   }
+  },
+  {
+   "key": "post.B",
+   "value": [
+    185.9,
+    -28.99,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: circle fitted to the post",
+   "check": {
+    "part": "chamber-posts",
+    "what": "centre",
+    "within": [
+     184.0,
+     -30.889999999999997,
+     14.5,
+     187.8,
+     -27.09,
+     26.5
+    ]
+   }
+  },
+  {
+   "key": "post.C",
+   "value": [
+    110.06,
+    5.35,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: circle fitted to the post",
+   "check": {
+    "part": "chamber-posts",
+    "what": "centre",
+    "within": [
+     108.16,
+     3.4499999999999997,
+     14.5,
+     111.96000000000001,
+     7.25,
+     26.5
+    ]
+   }
+  },
+  {
+   "key": "post.D",
+   "value": [
+    158.72,
+    -41.7,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: circle fitted to the post",
+   "check": {
+    "part": "chamber-posts",
+    "what": "centre",
+    "within": [
+     156.82,
+     -43.6,
+     14.5,
+     160.62,
+     -39.800000000000004,
+     26.5
+    ]
+   }
+  },
+  {
+   "key": "post.sleeved",
+   "value": 6.1,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: outside of the sintered sleeve",
+   "check": {
+    "part": "chamber-posts",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     145.41,
+     19.5,
+     14.5,
+     152.01000000000002,
+     26.1,
+     26.5
+    ]
+   }
+  },
+  {
+   "key": "posts",
+   "value": {
+    "all": 81,
+    "sleeved": 24
+   },
+   "unit": "",
+   "source": "scan: counted in the slice half-way through the chamber"
+  },
+  {
+   "key": "pipe.tip.left",
+   "value": 4.5,
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "radiographs: tip of the top pipe",
+   "check": {
+    "part": "heat-pipes",
+    "what": "min",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "pipe.tip.right",
+   "value": 299.0,
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "radiographs: tips of the right pipes",
+   "check": {
+    "part": "heat-pipes",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "pipe.left.1",
+   "value": [
+    null,
+    36.5,
+    23.3
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the round part",
+   "check": {
+    "part": "heat-pipes",
+    "what": "centre",
+    "within": [
+     21,
+     31.9,
+     18,
+     82.05,
+     41.1,
+     28
+    ]
+   }
+  },
+  {
+   "key": "pipe.left.2",
+   "value": [
+    null,
+    18.5,
+    23.3
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the round part",
+   "check": {
+    "part": "heat-pipes",
+    "what": "centre",
+    "within": [
+     21,
+     13.9,
+     18,
+     82.05,
+     23.1,
+     28
+    ]
+   }
+  },
+  {
+   "key": "pipe.left.3",
+   "value": [
+    null,
+    0.55,
+    23.3
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the round part",
+   "check": {
+    "part": "heat-pipes",
+    "what": "centre",
+    "within": [
+     21,
+     -4.05,
+     18,
+     82.05,
+     5.1499999999999995,
+     28
+    ]
+   }
+  },
+  {
+   "key": "pipe.left.4",
+   "value": [
+    null,
+    -17.45,
+    23.3
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the round part",
+   "check": {
+    "part": "heat-pipes",
+    "what": "centre",
+    "within": [
+     21,
+     -22.049999999999997,
+     18,
+     82.05,
+     -12.85,
+     28
+    ]
+   }
+  },
+  {
+   "key": "pipe.left.5",
+   "value": [
+    null,
+    -35.3,
+    23.3
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the round part",
+   "check": {
+    "part": "heat-pipes",
+    "what": "centre",
+    "within": [
+     21,
+     -39.9,
+     18,
+     82.05,
+     -30.699999999999996,
+     28
+    ]
+   }
+  },
+  {
+   "key": "pipe.right.1",
+   "value": [
+    null,
+    36.5,
+    23.3
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the round part",
+   "check": {
+    "part": "heat-pipes",
+    "what": "centre",
+    "within": [
+     216.95,
+     31.9,
+     18,
+     293,
+     41.1,
+     28
+    ]
+   }
+  },
+  {
+   "key": "pipe.right.2",
+   "value": [
+    null,
+    18.3,
+    23.3
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the round part",
+   "check": {
+    "part": "heat-pipes",
+    "what": "centre",
+    "within": [
+     216.95,
+     13.700000000000001,
+     18,
+     293,
+     22.9,
+     28
+    ]
+   }
+  },
+  {
+   "key": "pipe.right.3",
+   "value": [
+    null,
+    0.3,
+    23.3
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the round part",
+   "check": {
+    "part": "heat-pipes",
+    "what": "centre",
+    "within": [
+     216.95,
+     -4.3,
+     18,
+     293,
+     4.8999999999999995,
+     28
+    ]
+   }
+  },
+  {
+   "key": "pipe.right.4",
+   "value": [
+    null,
+    -17.8,
+    23.3
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the round part",
+   "check": {
+    "part": "heat-pipes",
+    "what": "centre",
+    "within": [
+     216.95,
+     -22.4,
+     18,
+     293,
+     -13.200000000000001,
+     28
+    ]
+   }
+  },
+  {
+   "key": "pipe.right.5",
+   "value": [
+    null,
+    -35.7,
+    23.3
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the round part",
+   "check": {
+    "part": "heat-pipes",
+    "what": "centre",
+    "within": [
+     216.95,
+     -40.300000000000004,
+     18,
+     293,
+     -31.1,
+     28
+    ]
+   }
+  },
+  {
+   "key": "fins.left.first",
+   "value": 8.66,
+   "unit": "mm",
+   "tol": 0.35,
+   "source": "scan: 40.07 less 21 steps of 1.4955",
+   "check": {
+    "part": "fins-bracket",
+    "what": "min",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "fins.left.last",
+   "value": 91.1,
+   "unit": "mm",
+   "tol": 0.35,
+   "source": "scan",
+   "check": {
+    "part": "fins-bracket",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "fins.back",
+   "value": 38.7,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: back edge past the dish",
+   "check": {
+    "part": "fins-bracket",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "fins.right.last",
+   "value": 297.3,
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "59 fins counted on Tom's Hardware's back picture from the first one, which the scan puts at 210.38",
+   "check": {
+    "part": "fins-tail",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "fins.right.first",
+   "value": 210.2,
+   "unit": "mm",
+   "tol": 0.35,
+   "source": "scan",
+   "check": {
+    "part": "fins-tail",
+    "what": "min",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "fins.long",
+   "value": 9.4,
+   "unit": "mm",
+   "tol": 1.0,
+   "source": "NVIDIA's exploded render: the fins outside the clips reach 6.3 mm lower; not visible in the scan",
+   "check": {
+    "part": "fins-bracket",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "fins",
+   "value": {
+    "left": 56,
+    "right": 59,
+    "pitch": 1.4955,
+    "middle, above": 46,
+    "middle, below": 62,
+    "rear": 66
+   },
+   "unit": "",
+   "source": "scan: fitted comb; the count at the tail is off Tom's Hardware's back picture"
+  },
+  {
+   "key": "middle.front",
+   "value": 3.95,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: front edge left of X 141",
+   "check": {
+    "part": "fins-middle",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "middle.top",
+   "value": 56.3,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan",
+   "check": {
+    "part": "fins-middle",
+    "what": "max",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "middle.bottom",
+   "value": -54.0,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan: slices at 4.2 and 6.4 mm",
+   "check": {
+    "part": "fins-middle",
+    "what": "min",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "rod.left",
+   "value": 4.5,
+   "unit": "mm",
+   "tol": 0.8,
+   "source": "radiographs: end of the upper rod",
+   "check": {
+    "part": "tie-rods",
+    "what": "min",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "rod.upper",
+   "value": [
+    null,
+    45.6,
+    23.2
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan",
+   "check": {
+    "part": "tie-rods",
+    "what": "centre",
+    "within": [
+     20,
+     42,
+     20,
+     95,
+     49,
+     26
+    ]
+   }
+  },
+  {
+   "key": "clip.left",
+   "value": [
+    28.6,
+    null,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "scan and radiographs: middle of the 9.6 mm spring",
+   "check": {
+    "part": "heatsink-clips",
+    "what": "centre",
+    "within": [
+     20,
+     45,
+     2,
+     36,
+     62,
+     38
+    ]
+   }
+  },
+  {
+   "key": "clip.right",
+   "value": [
+    272.7,
+    null,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "radiographs",
+   "check": {
+    "part": "heatsink-clips",
+    "what": "centre",
+    "within": [
+     265,
+     45,
+     2,
+     280,
+     62,
+     38
+    ]
+   }
+  },
+  {
+   "key": "clip.inner",
+   "value": 54.15,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "radiograph 360, seen along the card: long leg of the spring",
+   "check": {
+    "part": "heatsink-clips",
+    "what": "min",
+    "axis": "y",
+    "within": [
+     265,
+     45,
+     2,
+     280,
+     62,
+     38
+    ]
+   }
+  },
+  {
+   "key": "standoff",
+   "value": [
+    112.2,
+    38.65,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan",
+   "check": {
+    "part": "standoffs",
+    "what": "centre",
+    "within": [
+     109.8,
+     36.25,
+     14,
+     114.60000000000001,
+     41.05,
+     30
+    ]
+   }
+  },
+  {
+   "key": "standoff.back",
+   "value": 27.55,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: they touch the board",
+   "check": {
+    "part": "standoffs",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "board.width",
+   "value": 116.83,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "drawing: 116.8",
+   "check": {
+    "part": "main-board",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "board.height",
+   "value": 119.58,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "drawing: 119.6",
+   "check": {
+    "part": "main-board",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "board.front",
+   "value": 27.63,
+   "unit": "mm",
+   "tol": 0.1,
+   "source": "scan: centres of 1,436 capacitors of three known heights on both faces",
+   "check": {
+    "part": "main-board",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "board.back",
+   "value": 29.4,
+   "unit": "mm",
+   "tol": 0.1,
+   "source": "scan: the same; it makes the board 1.77 mm thick",
+   "check": {
+    "part": "main-board",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "gpu.package.x",
+   "value": 62.8,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan; nominal 63",
+   "check": {
+    "part": "gpu",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "gpu.package.y",
+   "value": 55.9,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan; nominal 56",
+   "check": {
+    "part": "gpu",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "gpu.package.centre",
+   "value": [
+    143.85,
+    0.45,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan",
+   "check": {
+    "part": "gpu",
+    "what": "centre"
+   }
+  },
+  {
+   "key": "gpu.back",
+   "value": 27.63,
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "scan: solder balls meet the board",
+   "check": {
+    "part": "gpu",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "gpu.balls",
+   "value": 5803,
+   "unit": "",
+   "source": "scan: each one located in the slice through the balls"
+  },
+  {
+   "key": "memory.balls",
+   "value": 4256,
+   "unit": "",
+   "source": "scan: 19 rows of 7 + 7 under each chip, pitch 0.73"
+  },
+  {
+   "key": "memory.1",
+   "value": [
+    123.12,
+    36.35,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     115.818,
+     29.048999999999996,
+     24.8,
+     130.418,
+     43.648999999999994,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.2",
+   "value": [
+    137.06,
+    36.32,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     129.756,
+     29.023,
+     24.8,
+     144.35600000000002,
+     43.623,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.3",
+   "value": [
+    151.0,
+    36.29,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     143.69799999999998,
+     28.99,
+     24.8,
+     158.298,
+     43.589999999999996,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.4",
+   "value": [
+    164.93,
+    36.26,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     157.629,
+     28.958000000000002,
+     24.8,
+     172.229,
+     43.558,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.5",
+   "value": [
+    101.41,
+    28.26,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     94.11,
+     20.96,
+     24.8,
+     108.71,
+     35.56,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.6",
+   "value": [
+    101.38,
+    14.32,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     94.081,
+     7.0200000000000005,
+     24.8,
+     108.681,
+     21.62,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.7",
+   "value": [
+    101.36,
+    0.38,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     94.065,
+     -6.92,
+     24.8,
+     108.66499999999999,
+     7.68,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.8",
+   "value": [
+    101.34,
+    -13.53,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     94.039,
+     -20.83,
+     24.8,
+     108.639,
+     -6.2299999999999995,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.9",
+   "value": [
+    101.31,
+    -27.46,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     94.01,
+     -34.757999999999996,
+     24.8,
+     108.61,
+     -20.157999999999998,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.10",
+   "value": [
+    186.58,
+    28.07,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     179.28,
+     20.773,
+     24.8,
+     193.88000000000002,
+     35.373,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.11",
+   "value": [
+    186.53,
+    14.13,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     179.232,
+     6.832,
+     24.8,
+     193.83200000000002,
+     21.432,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.12",
+   "value": [
+    186.5,
+    0.18,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     179.196,
+     -7.115,
+     24.8,
+     193.79600000000002,
+     7.484999999999999,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.13",
+   "value": [
+    186.45,
+    -13.74,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     179.147,
+     -21.04,
+     24.8,
+     193.747,
+     -6.44,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.14",
+   "value": [
+    186.4,
+    -27.67,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     179.10399999999998,
+     -34.966,
+     24.8,
+     193.704,
+     -20.366,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.15",
+   "value": [
+    124.46,
+    -34.66,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     117.16,
+     -41.959999999999994,
+     24.8,
+     131.76,
+     -27.359999999999996,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "memory.16",
+   "value": [
+    163.23,
+    -34.75,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the 266 balls",
+   "check": {
+    "part": "memory",
+    "what": "centre",
+    "within": [
+     155.92999999999998,
+     -42.05,
+     24.8,
+     170.53,
+     -27.45,
+     28.8
+    ]
+   }
+  },
+  {
+   "key": "inductor.top first",
+   "value": [
+    104.07,
+    55.17,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of the block",
+   "check": {
+    "part": "inductors",
+    "what": "centre",
+    "within": [
+     101.47,
+     52.370000000000005,
+     21.400000000000002,
+     106.66999999999999,
+     57.97,
+     27.8
+    ]
+   }
+  },
+  {
+   "key": "inductor.top last",
+   "value": [
+    173.24,
+    54.97,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of the block",
+   "check": {
+    "part": "inductors",
+    "what": "centre",
+    "within": [
+     170.64000000000001,
+     52.17,
+     21.400000000000002,
+     175.84,
+     57.769999999999996,
+     27.8
+    ]
+   }
+  },
+  {
+   "key": "inductor.slot first",
+   "value": [
+    144.96,
+    -51.98,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of the block",
+   "check": {
+    "part": "inductors",
+    "what": "centre",
+    "within": [
+     142.36,
+     -54.779999999999994,
+     21.400000000000002,
+     147.56,
+     -49.18,
+     27.8
+    ]
+   }
+  },
+  {
+   "key": "inductor.slot last",
+   "value": [
+    192.13,
+    -52.16,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of the block",
+   "check": {
+    "part": "inductors",
+    "what": "centre",
+    "within": [
+     189.53,
+     -54.959999999999994,
+     21.400000000000002,
+     194.73,
+     -49.36,
+     27.8
+    ]
+   }
+  },
+  {
+   "key": "inductor.tail upper",
+   "value": [
+    204.7,
+    9.65,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of the block",
+   "check": {
+    "part": "inductors",
+    "what": "centre",
+    "within": [
+     202.1,
+     6.8500000000000005,
+     21.400000000000002,
+     207.29999999999998,
+     12.45,
+     27.8
+    ]
+   }
+  },
+  {
+   "key": "inductor.tail lower",
+   "value": [
+    199.08,
+    -26.52,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of the block",
+   "check": {
+    "part": "inductors",
+    "what": "centre",
+    "within": [
+     196.48000000000002,
+     -29.32,
+     21.400000000000002,
+     201.68,
+     -23.72,
+     27.8
+    ]
+   }
+  },
+  {
+   "key": "inductor.back left",
+   "value": [
+    147.75,
+    12.65,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of the block",
+   "check": {
+    "part": "inductors",
+    "what": "centre",
+    "within": [
+     145.15,
+     9.850000000000001,
+     28.7,
+     150.35,
+     15.45,
+     35.1
+    ]
+   }
+  },
+  {
+   "key": "inductor.back right",
+   "value": [
+    153.1,
+    -11.87,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of the block",
+   "check": {
+    "part": "inductors",
+    "what": "centre",
+    "within": [
+     150.5,
+     -14.669999999999998,
+     28.7,
+     155.7,
+     -9.07,
+     35.1
+    ]
+   }
+  },
+  {
+   "key": "inductor.height",
+   "value": 21.4,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: 6.2 mm tall, by the fall of its brightness",
+   "check": {
+    "part": "inductors",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "inductors",
+   "value": {
+    "85N": 34,
+    "others": 5
+   },
+   "unit": "",
+   "source": "scan"
+  },
+  {
+   "key": "power stages",
+   "value": {
+    "front": 30,
+    "under the die": 4
+   },
+   "unit": "",
+   "source": "scan: found by their contacts, 0.5 mm apart; as many as there are tall inductors"
+  },
+  {
+   "key": "large capacitors",
+   "value": {
+    "tantalum": 19,
+    "polymer": 40
+   },
+   "unit": "",
+   "source": "scan: slug or foil tells them apart"
+  },
+  {
+   "key": "tantalum.top",
+   "value": [
+    171.45,
+    46.5,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan",
+   "check": {
+    "part": "tantalum-capacitors",
+    "what": "centre",
+    "within": [
+     167.25,
+     44.1,
+     28.8,
+     175.64999999999998,
+     48.9,
+     32.4
+    ]
+   }
+  },
+  {
+   "key": "tantalum.tail",
+   "value": [
+    197.55,
+    18.4,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan",
+   "check": {
+    "part": "tantalum-capacitors",
+    "what": "centre",
+    "within": [
+     195.15,
+     14.2,
+     28.8,
+     199.95000000000002,
+     22.599999999999998,
+     32.4
+    ]
+   }
+  },
+  {
+   "key": "tantalum.slot",
+   "value": [
+    163.35,
+    -44.5,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan",
+   "check": {
+    "part": "tantalum-capacitors",
+    "what": "centre",
+    "within": [
+     159.15,
+     -46.9,
+     28.8,
+     167.54999999999998,
+     -42.1,
+     32.4
+    ]
+   }
+  },
+  {
+   "key": "tantalum.top",
+   "value": 31.95,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: slug centred 1.23 mm above the board, which makes the capacitor about 2.5 mm tall",
+   "check": {
+    "part": "tantalum-capacitors",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "polymer.first",
+   "value": [
+    105.75,
+    53.78,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.35,
+   "source": "scan; that they are the same '470' as the others is off Tom's Hardware's picture",
+   "check": {
+    "part": "polymer-capacitors",
+    "what": "centre",
+    "within": [
+     103.35,
+     49.58,
+     28.8,
+     108.15,
+     57.980000000000004,
+     32.4
+    ]
+   }
+  },
+  {
+   "key": "polymer.last",
+   "value": [
+    174.03,
+    53.78,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.35,
+   "source": "scan; that they are the same '470' as the others is off Tom's Hardware's picture",
+   "check": {
+    "part": "polymer-capacitors",
+    "what": "centre",
+    "within": [
+     171.63,
+     49.58,
+     28.8,
+     176.43,
+     57.980000000000004,
+     32.4
+    ]
+   }
+  },
+  {
+   "key": "stage.first",
+   "value": [
+    104.73,
+    49.13,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: its contacts, 0.5 mm apart",
+   "check": {
+    "part": "power-stages",
+    "what": "centre",
+    "within": [
+     101.93,
+     45.830000000000005,
+     25.8,
+     107.53,
+     52.43,
+     28.2
+    ]
+   }
+  },
+  {
+   "key": "stage.last",
+   "value": [
+    172.04,
+    48.97,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: its contacts, 0.5 mm apart",
+   "check": {
+    "part": "power-stages",
+    "what": "centre",
+    "within": [
+     169.23999999999998,
+     45.67,
+     25.8,
+     174.84,
+     52.269999999999996,
+     28.2
+    ]
+   }
+  },
+  {
+   "key": "stage.slot",
+   "value": [
+    143.65,
+    -46.11,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: its contacts, 0.5 mm apart",
+   "check": {
+    "part": "power-stages",
+    "what": "centre",
+    "within": [
+     140.85,
+     -49.41,
+     25.8,
+     146.45000000000002,
+     -42.81,
+     28.2
+    ]
+   }
+  },
+  {
+   "key": "stage.tail upper",
+   "value": [
+    198.78,
+    16.13,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: its contacts, 0.5 mm apart",
+   "check": {
+    "part": "power-stages",
+    "what": "centre",
+    "within": [
+     195.98,
+     12.829999999999998,
+     25.8,
+     201.58,
+     19.43,
+     28.2
+    ]
+   }
+  },
+  {
+   "key": "stage.tail lower",
+   "value": [
+    197.04,
+    -38.18,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: its contacts, 0.5 mm apart",
+   "check": {
+    "part": "power-stages",
+    "what": "centre",
+    "within": [
+     194.23999999999998,
+     -41.48,
+     25.8,
+     199.84,
+     -34.88,
+     28.2
+    ]
+   }
+  },
+  {
+   "key": "stage.lone",
+   "value": [
+    96.75,
+    -38.17,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: its contacts, 0.5 mm apart",
+   "check": {
+    "part": "power-stages",
+    "what": "centre",
+    "within": [
+     93.95,
+     -41.47,
+     25.8,
+     99.55,
+     -34.870000000000005,
+     28.2
+    ]
+   }
+  },
+  {
+   "key": "controller",
+   "value": [
+    120.15,
+    -46.24,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "scan: middle of its four rows of contacts, found by their 0.4 mm rhythm",
+   "check": {
+    "part": "controllers",
+    "what": "centre",
+    "within": [
+     116.25,
+     -50.14,
+     25.8,
+     124.05000000000001,
+     -42.34,
+     28.2
+    ]
+   }
+  },
+  {
+   "key": "controller.right",
+   "value": [
+    189.07,
+    -38.96,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "scan: middle of its four rows of contacts",
+   "check": {
+    "part": "controllers",
+    "what": "centre",
+    "within": [
+     186.67,
+     -41.36,
+     25.8,
+     191.47,
+     -36.56,
+     28.2
+    ]
+   }
+  },
+  {
+   "key": "controller.back",
+   "value": [
+    200.62,
+    30.13,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "scan: middle of its four rows of contacts",
+   "check": {
+    "part": "controllers",
+    "what": "centre",
+    "within": [
+     198.22,
+     27.73,
+     29.0,
+     203.02,
+     32.53,
+     30.200000000000003
+    ]
+   }
+  },
+  {
+   "key": "small.front",
+   "value": [
+    177.01,
+    55.11,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of the bright spot",
+   "check": {
+    "part": "passives",
+    "what": "centre",
+    "within": [
+     175.76,
+     54.11,
+     25.8,
+     178.26,
+     56.11,
+     28.2
+    ]
+   }
+  },
+  {
+   "key": "small.back",
+   "value": [
+    177.46,
+    49.4,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of the bright spot",
+   "check": {
+    "part": "passives",
+    "what": "centre",
+    "within": [
+     176.51000000000002,
+     47.8,
+     28.5,
+     178.41,
+     51.0,
+     31.1
+    ]
+   }
+  },
+  {
+   "key": "small parts",
+   "value": {
+    "front": 817,
+    "back": 1630
+   },
+   "unit": "",
+   "source": "scan: a box filter over the slices of each face, then every part looked at on enlarged tiles; heights from the middle of each part in depth, 0.1 mm off or less on the three usual sizes"
+  },
+  {
+   "key": "power.pin.first",
+   "value": 12.55,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: six rows 3.0 mm apart",
+   "check": {
+    "part": "power-connector",
+    "what": "centre",
+    "axis": "z",
+    "within": [
+     180,
+     45,
+     11.9,
+     200,
+     62,
+     13.25
+    ]
+   }
+  },
+  {
+   "key": "power.pin.last",
+   "value": 27.5,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan",
+   "check": {
+    "part": "power-connector",
+    "what": "centre",
+    "axis": "z",
+    "within": [
+     184,
+     48,
+     26.95,
+     200,
+     62,
+     28.05
+    ]
+   }
+  },
+  {
+   "key": "power.tabs",
+   "value": 30.0,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: ends of the solder tabs",
+   "check": {
+    "part": "power-connector",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "memory.lower.long",
+   "value": 14,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: the two lower chips lie with nineteen balls along X",
+   "check": {
+    "part": "memory",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     117.16,
+     -41.959999999999994,
+     26.0,
+     131.76,
+     -27.359999999999996,
+     27.200000000000003
+    ]
+   }
+  },
+  {
+   "key": "memory.side.long",
+   "value": 14,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan",
+   "check": {
+    "part": "memory",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     94.11,
+     20.96,
+     26.0,
+     108.71,
+     35.56,
+     27.200000000000003
+    ]
+   }
+  },
+  {
+   "key": "memory.upper.long",
+   "value": 14,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan",
+   "check": {
+    "part": "memory",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     115.82000000000001,
+     29.05,
+     26.0,
+     130.42000000000002,
+     43.65,
+     27.200000000000003
+    ]
+   }
+  },
+  {
+   "key": "fansocket.left",
+   "value": [
+    105.25,
+    44.17,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of its eight contacts",
+   "check": {
+    "part": "board-sockets",
+    "what": "centre",
+    "within": [
+     104.75,
+     41.97,
+     29.38,
+     105.75,
+     46.370000000000005,
+     29.6
+    ]
+   }
+  },
+  {
+   "key": "fansocket.right",
+   "value": [
+    196.35,
+    -43.79,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of its eight contacts",
+   "check": {
+    "part": "board-sockets",
+    "what": "centre",
+    "within": [
+     195.85,
+     -45.99,
+     29.38,
+     196.85,
+     -41.589999999999996,
+     29.6
+    ]
+   }
+  },
+  {
+   "key": "displaysocket.clips",
+   "value": [
+    143.87,
+    -30.2,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of its four corner clips",
+   "check": {
+    "part": "board-sockets",
+    "what": "centre",
+    "within": [
+     132.5,
+     -32.6,
+     29.96,
+     155.3,
+     -27.8,
+     30.03
+    ]
+   }
+  },
+  {
+   "key": "logosocket.upper",
+   "value": [
+    201.48,
+    41.82,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: soldered corner of the plug",
+   "check": {
+    "part": "board-sockets",
+    "what": "centre",
+    "within": [
+     200.95,
+     41.52,
+     30.05,
+     202,
+     42.12,
+     30.25
+    ]
+   }
+  },
+  {
+   "key": "logosocket.lower",
+   "value": [
+    201.48,
+    38.32,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: soldered corner of the plug",
+   "check": {
+    "part": "board-sockets",
+    "what": "centre",
+    "within": [
+     200.95,
+     38.02,
+     30.05,
+     202,
+     38.62,
+     30.25
+    ]
+   }
+  },
+  {
+   "key": "logolead.notch",
+   "value": [
+    209.6,
+    37.65,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: the two wires at Z 27 to 28.5, where they pass the board",
+   "check": {
+    "part": "logo-lead",
+    "what": "centre",
+    "within": [
+     208.6,
+     36.6,
+     26.8,
+     210.1,
+     38.3,
+     28.6
+    ]
+   }
+  },
+  {
+   "key": "stud.upper",
+   "value": [
+    146.55,
+    1.38,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "scan: round studs under the die, 2 mm across",
+   "check": {
+    "part": "controllers",
+    "what": "centre",
+    "within": [
+     145.45000000000002,
+     0.2799999999999998,
+     29.099999999999998,
+     147.65,
+     2.48,
+     31.7
+    ]
+   }
+  },
+  {
+   "key": "stud.lower",
+   "value": [
+    146.55,
+    -1.33,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "scan: round studs under the die, 2 mm across",
+   "check": {
+    "part": "controllers",
+    "what": "centre",
+    "within": [
+     145.45000000000002,
+     -2.43,
+     29.099999999999998,
+     147.65,
+     -0.22999999999999998,
+     31.7
+    ]
+   }
+  },
+  {
+   "key": "trimclip.width",
+   "value": 2.05,
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: outside of its two legs",
+   "check": {
+    "part": "back-trim",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     149,
+     -2.5,
+     34.5,
+     152.5,
+     2.5,
+     35.3
+    ]
+   }
+  },
+  {
+   "key": "trimclip",
+   "value": [
+    150.9,
+    0.15,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan: middle of its two legs",
+   "check": {
+    "part": "back-trim",
+    "what": "centre",
+    "within": [
+     149,
+     -2.5,
+     34.5,
+     152.5,
+     2.5,
+     35.3
+    ]
+   }
+  },
+  {
+   "key": "centreboard.clips",
+   "value": [
+    150.45,
+    0.27,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the two steel clips, 13.1 mm apart",
+   "check": {
+    "part": "centre-board",
+    "what": "centre",
+    "within": [
+     142,
+     -2,
+     14.75,
+     159,
+     2.5,
+     14.85
+    ]
+   }
+  },
+  {
+   "key": "centreboard.socket",
+   "value": [
+    153.0,
+    0.9,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.35,
+   "source": "scan: middle of its eight contacts, 0.5 mm apart",
+   "check": {
+    "part": "centre-board",
+    "what": "centre",
+    "within": [
+     150,
+     -2,
+     14.1,
+     156,
+     3.8,
+     14.27
+    ]
+   }
+  },
+  {
+   "key": "chamber.stem",
+   "value": -47.6,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan, slices at 18 to 19.5 mm: lower edge of the pinched stem",
+   "check": {
+    "part": "vapour-chamber",
+    "what": "min",
+    "axis": "y",
+    "within": [
+     113,
+     -49,
+     16.5,
+     130,
+     -43.8,
+     21
+    ]
+   }
+  },
+  {
+   "key": "chamber.stem.width",
+   "value": 13.8,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan",
+   "check": {
+    "part": "vapour-chamber",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     113,
+     -49,
+     16.5,
+     130,
+     -43.8,
+     21
+    ]
+   }
+  },
+  {
+   "key": "arm.rib",
+   "value": 14.0,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan, section at X 163.5: the ribs on one arm stand 3 mm above the others",
+   "check": {
+    "part": "chassis",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     160,
+     8,
+     11.5,
+     170,
+     17.5,
+     14.2
+    ]
+   }
+  },
+  {
+   "key": "fan.weight",
+   "value": [
+    69.9,
+    14.95,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: clip on the hub ring of the left fan",
+   "check": {
+    "part": "fan-rotors",
+    "what": "centre",
+    "within": [
+     68,
+     13.5,
+     3,
+     72.5,
+     16.5,
+     7
+    ]
+   }
+  },
+  {
+   "key": "notch.block",
+   "value": -53.16,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan, slice at X 148: inner end of the thick lower lip",
+   "check": {
+    "part": "slot-cover",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     139,
+     -59,
+     2.5,
+     157.5,
+     -52,
+     6
+    ]
+   }
+  },
+  {
+   "key": "sockets.pogo",
+   "value": 14.4,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: tips of the two spring pins",
+   "check": {
+    "part": "board-sockets",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "frame.z",
+   "value": 29.95,
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "scan",
+   "check": {
+    "part": "retention-frame",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     108,
+     -42,
+     29.9,
+     180,
+     43,
+     31
+    ]
+   }
+  },
+  {
+   "key": "frame.height",
+   "value": 83.5,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "drawing: 83.5 over the legs",
+   "check": {
+    "part": "retention-frame",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "gpuscrew",
+   "value": [
+    175.1,
+    38.65,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan",
+   "check": {
+    "part": "gpu-screws",
+    "what": "centre",
+    "within": [
+     172.5,
+     36.05,
+     22,
+     177.7,
+     41.25,
+     34
+    ]
+   }
+  },
+  {
+   "key": "gpuscrew.tip",
+   "value": 22.75,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan: tip of the screw in the standoff",
+   "check": {
+    "part": "gpu-screws",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "plate.width",
+   "value": 116.6,
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "scan: 92.3 to 208.95",
+   "check": {
+    "part": "rear-plate",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "platescrew.1",
+   "value": [
+    98.73,
+    50.46,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the shank at five depths",
+   "check": {
+    "part": "plate-screws",
+    "what": "centre",
+    "within": [
+     96.43,
+     48.160000000000004,
+     20,
+     101.03,
+     52.76,
+     36
+    ]
+   }
+  },
+  {
+   "key": "platescrew.2",
+   "value": [
+    202.94,
+    50.24,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the shank at five depths",
+   "check": {
+    "part": "plate-screws",
+    "what": "centre",
+    "within": [
+     200.64,
+     47.940000000000005,
+     20,
+     205.24,
+     52.54,
+     36
+    ]
+   }
+  },
+  {
+   "key": "platescrew.3",
+   "value": [
+    98.64,
+    -50.07,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the shank at five depths",
+   "check": {
+    "part": "plate-screws",
+    "what": "centre",
+    "within": [
+     96.34,
+     -52.37,
+     20,
+     100.94,
+     -47.77,
+     36
+    ]
+   }
+  },
+  {
+   "key": "platescrew.4",
+   "value": [
+    202.73,
+    -50.15,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the shank at five depths",
+   "check": {
+    "part": "plate-screws",
+    "what": "centre",
+    "within": [
+     200.42999999999998,
+     -52.449999999999996,
+     20,
+     205.03,
+     -47.85,
+     36
+    ]
+   }
+  },
+  {
+   "key": "platescrew.tip",
+   "value": 24.8,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan",
+   "check": {
+    "part": "plate-screws",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "rearfins.back",
+   "value": 38.95,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan",
+   "check": {
+    "part": "rear-fins",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "rearfins.first",
+   "value": 92.67,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan",
+   "check": {
+    "part": "rear-fins",
+    "what": "min",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "rearfins.last",
+   "value": 209.1,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan",
+   "check": {
+    "part": "rear-fins",
+    "what": "max",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "trimscrew",
+   "value": [
+    129.3,
+    20.3,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "scan",
+   "check": {
+    "part": "trim-screws",
+    "what": "centre",
+    "within": [
+     127.30000000000001,
+     18.3,
+     31,
+     131.3,
+     22.3,
+     39
+    ]
+   }
+  },
+  {
+   "key": "pcie.screw.1",
+   "value": [
+    46.44,
+    -59.09,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan; the drawing has the same pattern",
+   "check": {
+    "part": "pcie-screws",
+    "what": "centre",
+    "within": [
+     43.739999999999995,
+     -61.790000000000006,
+     30.5,
+     49.14,
+     -56.39,
+     39.5
+    ]
+   }
+  },
+  {
+   "key": "pcie.screw.2",
+   "value": [
+    81.24,
+    -59.08,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan; the drawing has the same pattern",
+   "check": {
+    "part": "pcie-screws",
+    "what": "centre",
+    "within": [
+     78.53999999999999,
+     -61.78,
+     30.5,
+     83.94,
+     -56.379999999999995,
+     39.5
+    ]
+   }
+  },
+  {
+   "key": "pcie.screw.3",
+   "value": [
+    103.24,
+    -53.52,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan; the drawing has the same pattern",
+   "check": {
+    "part": "pcie-screws",
+    "what": "centre",
+    "within": [
+     100.53999999999999,
+     -56.220000000000006,
+     30.5,
+     105.94,
+     -50.82,
+     39.5
+    ]
+   }
+  },
+  {
+   "key": "pcie.screw.4",
+   "value": [
+    134.89,
+    -53.64,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan; the drawing has the same pattern",
+   "check": {
+    "part": "pcie-screws",
+    "what": "centre",
+    "within": [
+     132.19,
+     -56.34,
+     30.5,
+     137.58999999999997,
+     -50.94,
+     39.5
+    ]
+   }
+  },
+  {
+   "key": "pcie.screw.5",
+   "value": [
+    134.79,
+    -42.21,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan; the drawing has the same pattern",
+   "check": {
+    "part": "pcie-screws",
+    "what": "centre",
+    "within": [
+     132.09,
+     -44.910000000000004,
+     30.5,
+     137.48999999999998,
+     -39.51,
+     39.5
+    ]
+   }
+  },
+  {
+   "key": "pcie.screw.6",
+   "value": [
+    115.3,
+    -42.14,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan; the drawing has the same pattern",
+   "check": {
+    "part": "pcie-screws",
+    "what": "centre",
+    "within": [
+     112.6,
+     -44.84,
+     30.5,
+     118.0,
+     -39.44,
+     39.5
+    ]
+   }
+  },
+  {
+   "key": "pcie.finger.left",
+   "value": 43.44,
+   "unit": "mm",
+   "tol": 0.25,
+   "source": "drawing, moved onto the scan",
+   "check": {
+    "part": "pcie-board",
+    "what": "min",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "pcie.thickness",
+   "value": 36.5,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan: parts on the back face",
+   "check": {
+    "part": "pcie-board",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     118,
+     -46,
+     34,
+     130,
+     -43.5,
+     36.6
+    ]
+   }
+  },
+  {
+   "key": "pcie.contacts",
+   "value": {
+    "per side": 82,
+    "pitch": 1.0,
+    "pairs": 17
+   },
+   "unit": "",
+   "source": "scan: counted; the scan stops 2 mm short of the lower edge"
+  },
+  {
+   "key": "stiffener",
+   "value": 36.62,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan",
+   "check": {
+    "part": "pcie-stiffeners",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "dp1.y",
+   "value": [
+    null,
+    15.45,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "radiographs: side walls of the shell",
+   "check": {
+    "part": "displayport",
+    "what": "centre",
+    "within": [
+     -2.8,
+     6.8,
+     22,
+     10.95,
+     24.099999999999998,
+     28.9
+    ]
+   }
+  },
+  {
+   "key": "dp1.w",
+   "value": 16.9,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "radiographs",
+   "check": {
+    "part": "displayport",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     -2.8,
+     6.8,
+     22,
+     10.95,
+     24.099999999999998,
+     28.9
+    ]
+   }
+  },
+  {
+   "key": "dp2.y",
+   "value": [
+    null,
+    -5.55,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "radiographs: side walls of the shell",
+   "check": {
+    "part": "displayport",
+    "what": "centre",
+    "within": [
+     -2.8,
+     -14.2,
+     22,
+     10.95,
+     3.0999999999999996,
+     28.9
+    ]
+   }
+  },
+  {
+   "key": "dp2.w",
+   "value": 16.9,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "radiographs",
+   "check": {
+    "part": "displayport",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     -2.8,
+     -14.2,
+     22,
+     10.95,
+     3.0999999999999996,
+     28.9
+    ]
+   }
+  },
+  {
+   "key": "dp3.y",
+   "value": [
+    null,
+    -27.0,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "radiographs: side walls of the shell",
+   "check": {
+    "part": "displayport",
+    "what": "centre",
+    "within": [
+     -2.8,
+     -35.650000000000006,
+     22,
+     10.95,
+     -18.35,
+     28.9
+    ]
+   }
+  },
+  {
+   "key": "dp3.w",
+   "value": 16.9,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "radiographs",
+   "check": {
+    "part": "displayport",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     -2.8,
+     -35.650000000000006,
+     22,
+     10.95,
+     -18.35,
+     28.9
+    ]
+   }
+  },
+  {
+   "key": "hdmi.y",
+   "value": [
+    null,
+    -49.0,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "radiographs: side walls of the shell",
+   "check": {
+    "part": "hdmi",
+    "what": "centre",
+    "within": [
+     -2.8,
+     -56.7,
+     22,
+     10.95,
+     -41.3,
+     28.9
+    ]
+   }
+  },
+  {
+   "key": "hdmi.w",
+   "value": 15.0,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "radiographs",
+   "check": {
+    "part": "hdmi",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     -2.8,
+     -56.7,
+     22,
+     10.95,
+     -41.3,
+     28.9
+    ]
+   }
+  },
+  {
+   "key": "bracket.sheet",
+   "value": -3.2,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "radiographs: middle of the sheet",
+   "check": {
+    "part": "bracket",
+    "what": "centre",
+    "axis": "x",
+    "within": [
+     -3.8,
+     -95,
+     -1,
+     -2.6,
+     36,
+     41
+    ]
+   }
+  },
+  {
+   "key": "bracket.bottom",
+   "value": -90.2,
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "radiographs: end of the prongs",
+   "check": {
+    "part": "bracket",
+    "what": "min",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "bracketscrew",
+   "value": [
+    null,
+    24,
+    33.6
+   ],
+   "unit": "mm",
+   "tol": 0.8,
+   "source": "radiographs",
+   "check": {
+    "part": "bracket-screws",
+    "what": "centre",
+    "within": [
+     -5,
+     21,
+     31,
+     4,
+     27,
+     36.2
+    ]
+   }
+  },
+  {
+   "key": "display.board",
+   "value": 12.5,
+   "unit": "mm",
+   "tol": 0.8,
+   "source": "radiographs",
+   "check": {
+    "part": "display-board",
+    "what": "centre",
+    "axis": "x",
+    "within": [
+     11.8,
+     -60,
+     14,
+     13.15,
+     25,
+     34
+    ]
+   }
+  },
+  {
+   "key": "flex.inner",
+   "value": -56.6,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: top of its bend at X 91 to 94",
+   "check": {
+    "part": "display-flex",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     90.9,
+     -60,
+     20,
+     94.6,
+     -50,
+     30
+    ]
+   }
+  },
+  {
+   "key": "frontbracket",
+   "value": 4.2,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan",
+   "check": {
+    "part": "front-brackets",
+    "what": "centre",
+    "axis": "z",
+    "within": [
+     110,
+     -26,
+     3.9,
+     142,
+     26,
+     4.5
+    ]
+   }
+  },
+  {
+   "key": "frontbracket.flange",
+   "value": 10.65,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan",
+   "check": {
+    "part": "front-brackets",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     116,
+     10,
+     4.2,
+     130,
+     25,
+     10.7
+    ]
+   }
+  },
+  {
+   "key": "frontscrew",
+   "value": [
+    124.6,
+    10.05,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan",
+   "check": {
+    "part": "front-screws",
+    "what": "centre",
+    "within": [
+     123.0,
+     8.450000000000001,
+     0.5,
+     126.19999999999999,
+     11.65,
+     6.5
+    ]
+   }
+  },
+  {
+   "key": "bar.top.left",
+   "value": [
+    62.8,
+    59.15,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan and radiographs",
+   "check": {
+    "part": "edge-bars",
+    "what": "centre",
+    "within": [
+     50,
+     55,
+     20,
+     76,
+     64,
+     40
+    ]
+   }
+  },
+  {
+   "key": "bar.top.right",
+   "value": [
+    238.9,
+    59.15,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.8,
+   "source": "radiographs",
+   "check": {
+    "part": "edge-bars",
+    "what": "centre",
+    "within": [
+     225,
+     55,
+     20,
+     253,
+     64,
+     40
+    ]
+   }
+  },
+  {
+   "key": "bar.slot.left",
+   "value": [
+    42.2,
+    -58.8,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.8,
+   "source": "scan and radiographs",
+   "check": {
+    "part": "edge-bars",
+    "what": "centre",
+    "within": [
+     36,
+     -64,
+     20,
+     48,
+     -54,
+     40
+    ]
+   }
+  },
+  {
+   "key": "bar.slot.right",
+   "value": [
+    240.6,
+    -58.8,
+    null
+   ],
+   "unit": "mm",
+   "tol": 1.0,
+   "source": "radiographs",
+   "check": {
+    "part": "edge-bars",
+    "what": "centre",
+    "within": [
+     225,
+     -64,
+     20,
+     254,
+     -54,
+     40
+    ]
+   }
+  },
+  {
+   "key": "tail.plate.length",
+   "value": 37.4,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "radiographs 312 to 348",
+   "check": {
+    "part": "tail-plate",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "tail.plate.height",
+   "value": 6.6,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "radiographs 318 to 336: 6.5 to 6.9",
+   "check": {
+    "part": "tail-plate",
+    "what": "size",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "tail.plate.x",
+   "value": 300,
+   "unit": "mm",
+   "tol": 1.2,
+   "source": "radiographs: parallax between frames 300 and 420",
+   "check": {
+    "part": "tail-plate",
+    "what": "centre",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "tail.screw",
+   "value": [
+    null,
+    22,
+    30
+   ],
+   "unit": "mm",
+   "tol": 0.7,
+   "source": "radiographs: 22 above and below the middle",
+   "check": {
+    "part": "tail-screws",
+    "what": "centre",
+    "within": [
+     296,
+     19,
+     27,
+     304.5,
+     25,
+     33
+    ]
+   }
+  },
+  {
+   "key": "logo.board",
+   "value": 58.55,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan: slices at X 222 and 230",
+   "check": {
+    "part": "logo-light",
+    "what": "centre",
+    "axis": "y",
+    "within": [
+     219,
+     57.9,
+     15,
+     287,
+     59,
+     26
+    ]
+   }
+  },
+  {
+   "key": "lights.socket.top",
+   "value": [
+    160.1,
+    16.4,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan",
+   "check": {
+    "part": "lights-top",
+    "what": "centre",
+    "within": [
+     155.5,
+     11.5,
+     35.9,
+     164.7,
+     21.3,
+     39.1
+    ]
+   }
+  },
+  {
+   "key": "lights.socket.slot",
+   "value": [
+    141.4,
+    -15.9,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan",
+   "check": {
+    "part": "lights-slot",
+    "what": "centre",
+    "within": [
+     136.8,
+     -20.8,
+     35.9,
+     146,
+     -11,
+     39.1
+    ]
+   }
+  },
+  {
+   "key": "fanflex.run",
+   "value": [
+    95.4,
+    null,
+    15.7
+   ],
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan: middle of the 5 mm strip that runs along the fins",
+   "check": {
+    "part": "fan-flexes",
+    "what": "centre",
+    "within": [
+     92.9,
+     5,
+     15.4,
+     98.1,
+     42,
+     16.2
+    ]
+   }
+  }
+ ],
+ "inferred": {
+  "wick": {
+   "basis": "mechanism",
+   "from": "the sintered layer that NVIDIA and Gamers Nexus show in the opened chamber, and that every heat pipe needs",
+   "source": "NVIDIA, Designing the Founders Edition; its thickness was set so that pipes and chamber absorb as much as in the radiographs"
+  },
+  "liquid-metal": {
+   "basis": "mechanism",
+   "from": "the gap of 0.1 mm between die and chamber; the bead at the die's two long edges is measured in the scan",
+   "source": "Gamers Nexus, tear-down, which shows the metal and its barrier"
+  },
+  "barrier": {
+   "basis": "mechanism",
+   "from": "the black gasket round the die in the tear-down",
+   "source": "Gamers Nexus, tear-down; too light to show in the scan"
+  },
+  "thermal-pads": {
+   "basis": "mechanism",
+   "from": "the white pads of the tear-down, filled to the gaps the scan gives",
+   "source": "Gamers Nexus, tear-down; too light to show in the scan"
+  },
+  "fan-flex-ends": {
+   "basis": "mechanism",
+   "from": "the last part of each flex, which the scan shows going through the notch in the board; the way over to its socket is the shortest one",
+   "source": "scan; Tom's Hardware's picture of the board's back shows the two sockets"
+  }
+ },
+ "unmeasured": {}
+}

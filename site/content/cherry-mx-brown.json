@@ -1,0 +1,140 @@
+{
+ "slug": "cherry-mx-brown",
+ "riso": {
+  "paper": "rose",
+  "parts": [
+   "stem"
+  ]
+ },
+ "title": "Cherry MX Brown",
+ "caption": "One Cherry MX Brown, the version that clips into a metal plate, at rest under a home row keycap. The outside follows Cherry's own drawings, read to 0.01 mm: the housing is 15.63 mm wide, its deck stands 11.05 mm above the circuit board, and the pins reach 3.2 mm below it. The walls inside follow sections in Cherry's patents, which were drawn from its CAD. The contacts, the spring and the undersides were measured on photographs of opened switches. The spring and the contacts show best, because metal stops far more of the beam than plastic. At rest, two legs on the stem hold the thin leaf away from the thicker contact, and 0.45 mm of air separates the two gold bars. Press the key and a small bump on each leg passes the leaf after 1.2 mm. That is the bump you feel. At about 2 mm the legs let go, the gold bars touch and the key registers. We found no X-ray of this switch, so the photographs were the judge. Most of the inside was photographed on a switch from 2013, the stem on one from 2021. Four things are estimated: the thickness of the spring wire, how far the leaf leans, the small ribs under the lamp recess and the plastics. The keycap is Keychron's. Tap to take it apart.",
+ "sources": [
+  {
+   "label": "Cherry, vector drawings of the MX module (front, side and plan) from its archived developer page, read line by line to 0.01 mm: housing, plate clips, latch arms, stem opening, cross, centre post and pins",
+   "url": "https://web.archive.org/web/20200510192007/https://www.cherrymx.de/en/dev.html"
+  },
+  {
+   "label": "Cherry, patent EP 2 979 289 B1, sections drawn from the maker's CAD: spring tube, spring space, stem hollow, stem guides, walls and leaf chamber",
+   "url": "https://patents.google.com/patent/EP2979289B1/en"
+  },
+  {
+   "label": "Cherry, patent DE 10 2013 205 577 A1, a section through both contacts and a level cut 9.93 mm up",
+   "url": "https://patents.google.com/patent/DE102013205577A1/en"
+  },
+  {
+   "label": "Cherry, MX brochure of 1994: travel, operating point, gold and silver contacts, stainless spring, height of the keycaps",
+   "url": "https://deskthority.net/wiki/images/d/de/Keymodule_MX.pdf"
+  },
+  {
+   "label": "Deskthority wiki, photographs of an MX Brown taken apart and of whole MX switches, each solved as a camera: contacts, spring, stem, latch arms and the insides of both housings",
+   "url": "https://deskthority.net/wiki/Cherry_MX_Brown"
+  },
+  {
+   "label": "Daniel Beardsmore, telcontar.net, flat outlines of the MX contacts and photographs of the gold bars",
+   "url": "https://telcontar.net/KBK/Cherry/MX/contacts"
+  },
+  {
+   "label": "ThereminGoat, MX Brown review and force curve: the stem's legs from the side and the underside of a switch of 2021; most force at 1.2 mm, least at 2.0 mm, end of travel at 4.0 mm",
+   "url": "https://www.theremingoat.com/blog/cherry-mx-brown-switch-review"
+  },
+  {
+   "label": "Keychron, published CAD of its Cherry profile keycaps, the one-unit home row cap",
+   "url": "https://github.com/Keychron/Keychron-Keyboards-Hardware-Design"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "keycap",
+   "label": "Keycap"
+  },
+  {
+   "id": "top-housing",
+   "label": "Top housing"
+  },
+  {
+   "id": "stem",
+   "label": "Stem"
+  },
+  {
+   "id": "spring",
+   "label": "Spring"
+  },
+  {
+   "id": "contacts",
+   "label": "Contacts"
+  },
+  {
+   "id": "bottom-housing",
+   "label": "Bottom housing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "keycap",
+   "name": "Keycap",
+   "detail": "Cherry profile, home row, one unit, two-shot plastic with a dished top, three ribs and a round socket",
+   "material": "plastic",
+   "assembly": "keycap"
+  },
+  {
+   "id": "top-housing",
+   "name": "Top housing",
+   "detail": "black nylon, the stem opening, the leaf chamber, two posts that hold the leaf down, the lamp recess with its lens slot, and four latch arms",
+   "material": "nylon",
+   "assembly": "top-housing"
+  },
+  {
+   "id": "stem",
+   "name": "Stem",
+   "detail": "brown acetal, the cross, the collar, two side rails, the hollow for the spring, the guide pin and the two legs with the bump",
+   "material": "plastic",
+   "assembly": "stem"
+  },
+  {
+   "id": "spring",
+   "name": "Spring",
+   "detail": "stainless steel, 3.85 mm across, 0.25 mm wire, 13 open turns and about three closed ones at each end",
+   "material": "steel",
+   "assembly": "spring"
+  },
+  {
+   "id": "moving-leaf",
+   "name": "Moving leaf",
+   "detail": "0.12 mm bronze sheet folded over at the top, with two side tabs, a gold bar and its flat pin",
+   "material": "copper",
+   "assembly": "contacts"
+  },
+  {
+   "id": "stationary-contact",
+   "name": "Stationary contact",
+   "detail": "0.5 mm copper alloy, a plate with an upright gold bar and its pin",
+   "material": "copper",
+   "assembly": "contacts"
+  },
+  {
+   "id": "bottom-housing",
+   "name": "Bottom housing",
+   "detail": "black nylon, the centre post and spring tube, the stem guides, the contact slots, the plate clips and the holes for a lamp and a diode",
+   "material": "nylon",
+   "assembly": "bottom-housing"
+  }
+ ],
+ "views": [
+  "right",
+  "side",
+  "above"
+ ],
+ "kv": 40,
+ "energy": null,
+ "viewBox": [
+  520,
+  520
+ ],
+ "pieces": 1020,
+ "ledger": 82,
+ "size": [
+  13.8,
+  15.6,
+  18.8
+ ]
+}

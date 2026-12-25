@@ -1,0 +1,8 @@
+{
+  "name": "xray-beam-gpu",
+  "private": true,
+  "type": "module",
+  "description": "Builds kit/gpu/beam-gpu.js, the vgpu renderer every figure inlines. Only needed to change a shader.",
+  "scripts": { "build": "node ../../scripts/build-gpu.mjs" },
+  "devDependencies": { "esbuild": "^0.28.0", "vgpu": "0.7.1" }
+}

@@ -1,0 +1,503 @@
+{
+ "slug": "fujifilm-x-t5",
+ "riso": {
+  "paper": "cream",
+  "parts": [
+   "lens-elements",
+   "sensor"
+  ]
+ },
+ "title": "Fujifilm X-T5",
+ "caption": "A Fujifilm X-T5 with the XF 35 mm f/2 lens, seen from the top: the lens points right and the grip is at the bottom. The outside follows six of Fujifilm's press pictures and one photograph of the back, to about 0.15 mm on average and 0.6 mm at the worst place. The inside follows two things: photographs of an X-T5 taken apart, for the shape, width and height of each part, and a real X-ray of an X-T5 with another lens, seen from above, for how deep each part sits. The battery cells, the steel plates, the screws and the gaps between them lie where that X-ray shows them, most to within half a millimetre. The main board carries 1,093 parts placed one by one. The lens is the design in Fujifilm's patent, each element in its own glass. Some things no picture shows clearly, so they are estimated: the stabiliser's coils and magnets, the shutter's blades and tower, the inside of the lens barrel, the glass in the viewfinder, what lies under the black film on the main board, the folds of the flexes, what the small board in the grip does, and the height of a few parts that only the X-ray shows. The kV scale counts the beam's average energy, so 80 here is a harder beam than a tube set to 80 kV. Tap to take the camera apart in the order a repairer would.",
+ "sources": [
+  {
+   "label": "X-ray of an X-T5 with a zoom lens, on film, seen from above. It has no public address and who took it is not known. The place of its tube was solved from 40 places on the outline, five symmetric pairs and both battery cells, with a middle error of 0.08 mm; the depth of most parts inside comes from it"
+  },
+  {
+   "label": "Fujifilm press pictures of the X-T5: both sides and two three-quarter views. Every picture was solved as its own camera and 1,883 points were traced on the outline, those of the back included; the figure's outline lies about 0.15 mm from them on average, 0.6 mm at the worst place",
+   "url": "https://www.photoscala.de/2022/11/02/fujifilm-x-t5/"
+  },
+  {
+   "label": "Fujifilm press pictures of the X-T5 without a lens, straight from the front and straight from above, at 12 pixels to the millimetre",
+   "url": "https://www.cined.com/fujifilm-x-t5-announced/"
+  },
+  {
+   "label": "Tom's Guide, photograph of the back, camera solved from 23 edges to 0.1 mm: the eyecup, the screen in its pocket, every rear button and key",
+   "url": "https://www.tomsguide.com/reviews/fujifilm-xt5"
+  },
+  {
+   "label": "Fujifilm, X-T5 specifications: 129.5 × 91 × 63.8 mm, 37.9 mm at the thinnest part, 557 g with battery and card, 23.5 × 15.7 mm X-Trans CMOS 5 HR sensor, five-axis stabiliser, 0.5-inch OLED viewfinder, 3-inch screen, NP-W235 battery, two card slots",
+   "url": "https://www.fujifilm-x.com/en-us/products/cameras/x-t5/specifications/"
+  },
+  {
+   "label": "Fujifilm, X-T5 product page: the view from straight above, and the stabiliser drawn apart with its three coils and three sets of magnets",
+   "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/"
+  },
+  {
+   "label": "IRreCams, X-T5 taken apart, 25 photographs. Measured on them: both boards, the card slots, the jack board, the stabiliser from both sides, the open body from behind and the top cover from below, with every dial, flex, socket and screw that shows",
+   "url": "https://irrecams.de/en/blog/2025/insider-fujifilm-x-t5-disassembly-and-teardown/"
+  },
+  {
+   "label": "Link-222, X-T5 taken apart and repaired, film in 4K: the back of the main board part by part, the heat plate, the screen's hinge",
+   "url": "https://www.youtube.com/watch?v=24Yv9Jpdiw8"
+  },
+  {
+   "label": "X-T5 taken apart, film on Bilibili: the inside of the base cover with its seal, and the grip from below",
+   "url": "https://www.bilibili.com/video/BV1Nb421e7F8/"
+  },
+  {
+   "label": "IRreCams, X-H2 taken apart (same generation): the shutter in the front casting on its sprung pins, and the stabiliser's layers",
+   "url": "https://irrecams.de/en/blog/2023/insider-fujifilm-x-h2-teardown-and-disassembly/"
+  },
+  {
+   "label": "Kolari Vision, X-T3 taken apart: the shutter's drive tower from the side, with its two electromagnets, cams and springs",
+   "url": "https://kolarivision.com/fujifilm-x-t3-disassembly-teardown/"
+  },
+  {
+   "label": "Fujifilm, X-T5 owner's manual, parts of the camera: how the screen tilts, which way round the battery goes in, the speaker's two slots, the microphones on the sloping sides",
+   "url": "https://fujifilm-dsc.com/en/manual/x-t5/about_this_camera/parts/index.html"
+  },
+  {
+   "label": "NP-W235 battery, label and end photographed: code 2INR19/50, two round cells side by side in one pack, contacts on the flat side",
+   "url": "https://domvarney.com/2020/04/29/fuji-np-w235-battery/"
+  },
+  {
+   "label": "US 2017/0010441 A1, Example 1, which the Optical Bench identifies as the XF 35 mm f/2 R WR: every curve, thickness, glass and clear diameter, the stop, and the one element that moves to focus",
+   "url": "https://patents.google.com/patent/US20170010441A1/en"
+  },
+  {
+   "label": "Fujifilm, XF 35 mm f/2 R WR: 45.9 mm long, 60 mm across, 170 g, nine elements in six groups, nine blades, eight seals",
+   "url": "https://www.fujifilm-x.com/global/products/lenses/xf35mmf2-r-wr/"
+  },
+  {
+   "label": "XF 27 mm f/2.8 and XF 35 mm f/1.4 taken apart: how these small Fujifilm lenses are put together inside",
+   "url": "https://www.yukosteel.com/2016/05/disassembly-fujinon-xf-27mm-f28-lens.html"
+  },
+  {
+   "label": "Ohara, glass data and safety sheets: what each optical glass is made of, and how heavy it is",
+   "url": "https://oharacorp.com/optical-glass/"
+  },
+  {
+   "label": "Kent Krugh, Speciation: radiographs of a Nikon D300, a Canon AE-1 and a Leica IIIc, used to judge the tone, not the layout",
+   "url": "https://emulsive.org/featured/the-evolution-of-the-camera-as-seen-through-x-ray-imaging"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "lens",
+   "label": "XF 35 mm f/2 R WR"
+  },
+  {
+   "id": "base",
+   "label": "Bottom cover and battery door"
+  },
+  {
+   "id": "battery-pack",
+   "label": "Battery"
+  },
+  {
+   "id": "eyecup",
+   "label": "Eyecup, which slides off first"
+  },
+  {
+   "id": "rear",
+   "label": "Rear cover with the LCD"
+  },
+  {
+   "id": "top",
+   "label": "Top cover with dials, viewfinder and shoe"
+  },
+  {
+   "id": "boards",
+   "label": "Main board, jack board and heat plate"
+  },
+  {
+   "id": "cards",
+   "label": "Card board"
+  },
+  {
+   "id": "stabiliser",
+   "label": "Stabiliser with the sensor"
+  },
+  {
+   "id": "front",
+   "label": "Front casting with the shutter, mount and battery chamber"
+  }
+ ],
+ "parts": [
+  {
+   "id": "front-casting",
+   "name": "Front casting",
+   "detail": "the magnesium face with its mount collar, throat, grip shell, port wall, pillars, ribs, screw posts and base shelf",
+   "material": "magnesium alloy",
+   "assembly": "front"
+  },
+  {
+   "id": "leatherette",
+   "name": "Leatherette",
+   "detail": "textured rubber, 0.8 mm, glued over the front casting and the grip",
+   "material": "rubber",
+   "assembly": "front"
+  },
+  {
+   "id": "grip-board",
+   "name": "Grip board",
+   "detail": "a small circuit board standing in the grip on two screws; the X-ray shows its place, what it does is not known",
+   "material": "FR4 board",
+   "assembly": "front"
+  },
+  {
+   "id": "side-walls",
+   "name": "Side walls",
+   "detail": "the port frame with its two doors and their plugs, the steel plate of the card bay, the card door with its hinge and springs",
+   "material": "plastic",
+   "assembly": "front"
+  },
+  {
+   "id": "mount",
+   "name": "X mount",
+   "detail": "54.5 mm stainless ring with three claws and six screws, lock pin, ten sprung contacts, light-trap ridges",
+   "material": "steel",
+   "assembly": "front"
+  },
+  {
+   "id": "front-controls",
+   "name": "Front controls",
+   "detail": "lens release with its long shaft, spring and lever, focus-mode switch in its steel frame, Fn2, sync terminal on its brass nut",
+   "material": "aluminium",
+   "assembly": "front"
+  },
+  {
+   "id": "shutter",
+   "name": "Focal-plane shutter",
+   "detail": "base and cover with the 25 × 18 mm gate, two curtains of four leaves between two steel plates, and the drive tower with two electromagnets, cam levers and springs",
+   "material": "copper",
+   "assembly": "front"
+  },
+  {
+   "id": "shutter-charge",
+   "name": "Shutter charge motor",
+   "detail": "11.4 mm across, with its copper wrap, end plate, gearbox, gear train and front gear block",
+   "material": "steel",
+   "assembly": "front"
+  },
+  {
+   "id": "jack-board",
+   "name": "Jack board",
+   "detail": "3.5 mm microphone and 2.5 mm remote sockets, two flex connectors, tapped brackets, its two screws, four leads, the black frame round the sockets, and the speaker behind its two slots",
+   "material": "FR4 board",
+   "assembly": "boards"
+  },
+  {
+   "id": "battery-chamber",
+   "name": "Battery chamber",
+   "detail": "black plastic with two windows, a ribbed valley between the two cells, the ejector with its spring, contact block, steel sheet and foam",
+   "material": "plastic",
+   "assembly": "front"
+  },
+  {
+   "id": "stabiliser",
+   "name": "Five-axis stabiliser",
+   "detail": "C-shaped front plate on three pillars, dimpled rear plate, three posts, three flat coils facing pairs of magnets on the rear plate, set so that the gaps in the X-ray stay open, balls, guide pins, thermal bracket",
+   "material": "neodymium-iron-boron",
+   "assembly": "stabiliser"
+  },
+  {
+   "id": "sensor",
+   "name": "Sensor",
+   "detail": "X-Trans CMOS 5 HR, 23.5 × 15.7 mm, 18.6 mm behind the mount under its cover glass, infrared filter and dust-shaker glass, with clamps, sensor board and copper spreader",
+   "material": "silicon",
+   "assembly": "stabiliser"
+  },
+  {
+   "id": "heat-plate",
+   "name": "Heat plate",
+   "detail": "pressed aluminium with its raised step, thermal pad and the two tapped posts that pass through the board",
+   "material": "aluminium",
+   "assembly": "boards"
+  },
+  {
+   "id": "main-board",
+   "name": "Main board PWB_MAIN",
+   "detail": "processor under two memory chips, shield can, inductors, power stages, eleven connectors, and every small part seen on both faces",
+   "material": "FR4 board",
+   "assembly": "boards"
+  },
+  {
+   "id": "ports",
+   "name": "USB-C and micro HDMI sockets",
+   "detail": "on the main board's port edge, in their black shroud, with a steel shield behind",
+   "material": "steel",
+   "assembly": "boards"
+  },
+  {
+   "id": "card-board",
+   "name": "Card board",
+   "detail": "two stacked UHS-II sockets with their contacts, eject springs and sliders, copper clip, rolled flex, one SD card, and the steel bracket that a rear cover screw goes into",
+   "material": "steel",
+   "assembly": "cards"
+  },
+  {
+   "id": "battery",
+   "name": "NP-W235 battery",
+   "detail": "two round 18500-class cells side by side in a B-shaped pack, protection board, nickel straps, four contacts",
+   "material": "lithium cell",
+   "assembly": "battery-pack"
+  },
+  {
+   "id": "bottom-cover",
+   "name": "Bottom cover",
+   "detail": "a shallow tray of cast magnesium, marked AZ91D, with its raised pad and seal, and the battery door with its latch",
+   "material": "magnesium alloy",
+   "assembly": "base"
+  },
+  {
+   "id": "rear-cover",
+   "name": "Rear cover",
+   "detail": "magnesium frame with the LCD pocket, inner aluminium sheet, steel key plate, screw posts, tripod shelf and thumb rest",
+   "material": "magnesium alloy",
+   "assembly": "rear"
+  },
+  {
+   "id": "tripod",
+   "name": "Tripod socket",
+   "detail": "1/4-20, in its steel plate, screwed to the rear cover's shelf",
+   "material": "steel",
+   "assembly": "rear"
+  },
+  {
+   "id": "rear-controls",
+   "name": "Rear controls",
+   "detail": "AEL, focus stick, selector pad with MENU/OK, DISP, their dome sheet and flex, the indicator lamp",
+   "material": "rubber",
+   "assembly": "rear"
+  },
+  {
+   "id": "lcd",
+   "name": "Touch LCD",
+   "detail": "3.0 inches, 83.8 × 55.5 × 4.5 mm, with glass, panel, light guide, steel tray and driver flex, on two stamped hinge frames for the three-way tilt, with its finger tab and steel catch",
+   "material": "glass",
+   "assembly": "rear"
+  },
+  {
+   "id": "top-cover",
+   "name": "Top cover",
+   "detail": "cast magnesium with the faceted viewfinder hump and its two-screw rear flange, dial wells, ribs, screw tabs, sloping rear band, strap lugs on steel plates, a steel bracket in the grip that only the X-ray shows, AF-assist lamp",
+   "material": "magnesium alloy",
+   "assembly": "top"
+  },
+  {
+   "id": "dial-iso",
+   "name": "Sensitivity dial over the drive-mode ring",
+   "detail": "shaft, detents, wiper rotor on its centre screw, copper-tracked encoder flex on a stamped frame",
+   "material": "aluminium",
+   "assembly": "top"
+  },
+  {
+   "id": "dial-shutter",
+   "name": "Shutter-speed dial over the still and movie ring: shaft, detents, rotor on its centre screw, green encoder board",
+   "detail": "",
+   "material": "aluminium",
+   "assembly": "top"
+  },
+  {
+   "id": "dial-exposure",
+   "name": "Exposure-compensation dial",
+   "detail": "with its shaft, detent, rotor and the board that collects the top cover's flexes",
+   "material": "aluminium",
+   "assembly": "top"
+  },
+  {
+   "id": "release",
+   "name": "Shutter release",
+   "detail": "with its cable thread, brass on and off collar over a steel click plate, spring, two-stage contact, Fn1 button",
+   "material": "brass",
+   "assembly": "top"
+  },
+  {
+   "id": "dial-front",
+   "name": "Front command dial",
+   "detail": "17.9 mm moulded toothed wheel with a three-arm steel click plate on the green release board, on its black carrier",
+   "material": "nylon",
+   "assembly": "top"
+  },
+  {
+   "id": "dial-rear",
+   "name": "Rear command dial",
+   "detail": "a 15 mm moulded toothed wheel, its three-arm steel click plate and bridge, and the four rear-band buttons on their switch carriers",
+   "material": "nylon",
+   "assembly": "top"
+  },
+  {
+   "id": "shoe",
+   "name": "Hot shoe sunk in the hump",
+   "detail": "rails, contacts, spring, four screws",
+   "material": "steel",
+   "assembly": "top"
+  },
+  {
+   "id": "viewfinder",
+   "name": "Viewfinder",
+   "detail": "black optical block with the 0.5-inch OLED, four eyepiece elements (the number is estimated), eyepiece housing, eye sensor, stamped bracket, dioptre gear and knob, VIEW MODE",
+   "material": "glass",
+   "assembly": "top"
+  },
+  {
+   "id": "microphones",
+   "name": "Two microphones",
+   "detail": "on the hump's sloping sides",
+   "material": "steel",
+   "assembly": "top"
+  },
+  {
+   "id": "eyecup",
+   "name": "Eyecup",
+   "detail": "moulded rubber, 48.4 × 28.9 mm, a hollow bowl with a raised ring round the window, on a plastic frame held by two steel spring clips",
+   "material": "rubber",
+   "assembly": "eyecup"
+  },
+  {
+   "id": "flex-top",
+   "name": "Top-cover flexes",
+   "detail": "the trunk between the dial boards, its branches to the release, rear dial and Q, and the viewfinder's own flexes",
+   "material": "copper",
+   "assembly": "top"
+  },
+  {
+   "id": "flex-boards",
+   "name": "Board flexes",
+   "detail": "three sensor strips folding under the board, and the rolled card-board flex",
+   "material": "copper",
+   "assembly": "boards"
+  },
+  {
+   "id": "flex-front",
+   "name": "Front flexes",
+   "detail": "the shutter flex from the tower over the motor to the jack board, the gearbox sensor tail, the battery chamber's flex",
+   "material": "copper",
+   "assembly": "front"
+  },
+  {
+   "id": "flex-rear",
+   "name": "Rear flexes",
+   "detail": "the LCD flex through the pocket's slot and the key flex",
+   "material": "copper",
+   "assembly": "rear"
+  },
+  {
+   "id": "wiring",
+   "name": "Motor wires",
+   "detail": "the red and grey pair from the shutter charge motor to its plug on the main board",
+   "material": "copper",
+   "assembly": "front"
+  },
+  {
+   "id": "wiring-battery",
+   "name": "Battery wires",
+   "detail": "the red and black pair from the main board along the stabiliser's top edge to the battery chamber",
+   "material": "copper",
+   "assembly": "boards"
+  },
+  {
+   "id": "screws-front",
+   "name": "Front screws",
+   "detail": "of the shutter, the battery chamber, the grip board and the grip, and four under the front leather",
+   "material": "steel",
+   "assembly": "front"
+  },
+  {
+   "id": "screws-top",
+   "name": "Screws of the top cover",
+   "detail": "",
+   "material": "steel",
+   "assembly": "top"
+  },
+  {
+   "id": "screws-rear",
+   "name": "Screws of the rear cover and LCD",
+   "detail": "",
+   "material": "steel",
+   "assembly": "rear"
+  },
+  {
+   "id": "screws-boards",
+   "name": "Screws of the boards",
+   "detail": "",
+   "material": "steel",
+   "assembly": "boards"
+  },
+  {
+   "id": "screws-base",
+   "name": "Five base screws",
+   "detail": "",
+   "material": "steel",
+   "assembly": "base"
+  },
+  {
+   "id": "lens-barrel",
+   "name": "Lens barrel",
+   "detail": "brass bayonet, the fixed rear ring, neck and front ring stepping from 58.9 to 46.4 mm, glass-filled inner barrel with its screw posts, filter thread, hood bayonet",
+   "material": "aluminium",
+   "assembly": "lens"
+  },
+  {
+   "id": "lens-elements",
+   "name": "Lens elements",
+   "detail": "nine in six groups from the patent, each in its own glass, seven of them lanthanum, niobium or barium glasses that stop X-rays like metal",
+   "material": "lanthanum crown glass",
+   "assembly": "lens"
+  },
+  {
+   "id": "lens-cells",
+   "name": "Lens cells",
+   "detail": "front cell, rear cell and the last element's cell behind the flange, with their ribs, retaining rings and screws",
+   "material": "plastic",
+   "assembly": "lens"
+  },
+  {
+   "id": "iris",
+   "name": "Aperture",
+   "detail": "nine blades at 22.35 mm in front of the flange, plates, drive motor, and the clicked 60 mm aperture ring with its detent",
+   "material": "steel",
+   "assembly": "lens"
+  },
+  {
+   "id": "focus",
+   "name": "Focus group",
+   "detail": "the single element in front of the aperture on its carrier, two guide rods, lead screw and stepping motor (azimuth estimated), focus ring with its encoder comb",
+   "material": "steel",
+   "assembly": "lens"
+  },
+  {
+   "id": "lens-board",
+   "name": "Lens main board",
+   "detail": "a C-shaped board behind the aperture with its controller, connectors, contact block and flexes",
+   "material": "FR4 board",
+   "assembly": "lens"
+  },
+  {
+   "id": "seals",
+   "name": "Eight weather seals",
+   "detail": "",
+   "material": "rubber",
+   "assembly": "lens"
+  }
+ ],
+ "views": [
+  "above",
+  "rear"
+ ],
+ "kv": 80,
+ "energy": null,
+ "viewBox": [
+  600,
+  470
+ ],
+ "pieces": 12323,
+ "ledger": 105,
+ "size": [
+  97.1,
+  137.8,
+  91.4
+ ]
+}

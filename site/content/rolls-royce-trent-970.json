@@ -1,0 +1,763 @@
+{
+ "slug": "rolls-royce-trent-970",
+ "riso": {
+  "paper": "cream",
+  "parts": [
+   "combustor",
+   "burners",
+   "hp-turbine"
+  ]
+ },
+ "title": "Rolls-Royce Trent 970",
+ "caption": "The Rolls-Royce Trent 970 that hangs four to an A380, in the nacelle of an inboard engine, as a 6 MV linear accelerator would see it. Rolls-Royce has radiographed running engines this way. Every disc, shaft and case is traced from Rolls-Royce's own section in the report on Qantas flight 32. The pipes, looms and units round the outside come from photographs of three bare engines: about half of the 431 m of pipe and wire follows a line on a photograph, a quarter passes through a few measured points, and the last quarter joins two known ends. Lufthansa's training course for this engine gives the counts: 20 fuel nozzles, 52 outlet guide vanes, 14 thermocouples and which accessory sits on which face of the gearbox. Most blade counts inside the compressors and turbines aren't published, so they're estimates. The nacelle's outline is Airbus's; what's inside the inlet and the thrust reverser is standard practice, not measured. The carbon cowls barely show at this energy, and nickel turbine discs burn out white, as they do on real film. Tap to take it apart.",
+ "sources": [
+  {
+   "label": "EASA type certificate E.012, RB211 Trent 900 series, issue 12: 5477.5 mm from the spinner tip to the plug mount flange, 2.95 m fan, 6,246 kg, stage counts, contra-rotating HP spool",
+   "url": "https://www.easa.europa.eu/en/downloads/7779/en"
+  },
+  {
+   "label": "ATSB AO-2010-089, Qantas flight 32: Rolls-Royce's own half-section of the engine and its turbine detail, traced loop by loop for every disc, shaft, case and bearing; the IP turbine disc's weight, the 12 bearing-support struts and the lower crossing that carries the core's services",
+   "url": "https://www.faa.gov/sites/faa.gov/files/QantasA380_Accident_Report.pdf"
+  },
+  {
+   "label": "Universidad de Sevilla, ETSI: photographs of the bare Trent 900 the school was given, solved as cameras and used to trace the pipes, valves and looms",
+   "url": "https://etsi.us.es/noticias/actualidad/instalado-el-motor-de-un-airbus-a380-donado-por-rolls-royce-en-la-escuela-tecnica-superior-de-ingenieria-de-la-us"
+  },
+  {
+   "label": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80: 20 fuel nozzles, 14 gas thermocouples, 52 outlet guide vanes, 14 tail housing vanes, 21 borescope ports, which accessory sits on which face of the gearbox, 18 pylon connectors, 17 on the controller, eight bearings, the mounts and the four cowl latches",
+   "url": "https://pdfcoffee.com/a380rr7180b12x1-pdf-free.html"
+  },
+  {
+   "label": "Airbus A380 Aircraft Characteristics, figure 2-12-0: the nacelle's lengths and 3.88 m diameter",
+   "url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2021-11/Airbus-Commercial-Aircraft-AC-A380.pdf"
+  },
+  {
+   "label": "Rolls-Royce, Trent 900 poster: the fan case profile, tip shrouds and 24 fan blades",
+   "url": "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/civil-aerospace-downloads/High-Res-posters/High-Res-poster_Trent-900.pdf"
+  },
+  {
+   "label": "A380 level I powerplant guide: the electric thrust reverser, with two upper, two centre and two lower actuators, a power drive unit, flexible shafts, and locks in the upper pair",
+   "url": "https://www.scribd.com/document/349573225/Level-i-Ata-70-Power-Plant-Rr"
+  },
+  {
+   "label": "Avio, Trent 900 accessory drive train and oil system: the radial drive, step-aside gearbox, transfer gearbox and accessory gearbox",
+   "url": "https://webapi.partcommunity.com/23d-libs/tpa/avio/pdf/trent900_2010.pdf"
+  },
+  {
+   "label": "Kawasaki Technical Review 179: the Trent 1000's shafts, bearings and IP compressor, borrowed where the Trent 900's are not published",
+   "url": "https://global.kawasaki.com/en/corp/rd/magazine/179/pdf/n179en04.pdf"
+  },
+  {
+   "label": "Rolls-Royce live-engine radiography (US 3,992,627, 8 MeV linac) and NIST XCOM: attenuation at 6 MV",
+   "url": "https://patents.google.com/patent/US3992627A"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "inlet",
+   "label": "Inlet: the anti-iced lip, the acoustic barrel and its probe"
+  },
+  {
+   "id": "exhaust",
+   "label": "Exhaust: primary nozzle and plug"
+  },
+  {
+   "id": "reverser-left",
+   "label": "Left thrust reverser: sleeve, cascades, blocker doors, drive and core cowl"
+  },
+  {
+   "id": "reverser-right",
+   "label": "Right thrust reverser"
+  },
+  {
+   "id": "fan-cowl-left",
+   "label": "Left fan cowl"
+  },
+  {
+   "id": "fan-cowl-right",
+   "label": "Right fan cowl"
+  },
+  {
+   "id": "fan-rotor",
+   "label": "Fan rotor: spinner, 24 blades and the fan disc"
+  },
+  {
+   "id": "fan-case",
+   "label": "Fan case with its controllers, looms, oil tank, pylon panels and the gearbox with everything it drives"
+  },
+  {
+   "id": "core",
+   "label": "Core: compressors, combustor, turbines, shafts, bearings and everything bolted round them"
+  }
+ ],
+ "parts": [
+  {
+   "id": "spinner",
+   "name": "Spinner",
+   "detail": "composite cone on its titanium support ring",
+   "material": "carbon",
+   "assembly": "fan-rotor"
+  },
+  {
+   "id": "fan-blades",
+   "name": "Fan blades",
+   "detail": "24 swept hollow titanium blades, two skins over a corrugated core, dovetailed into the disc with a carbon filler between each pair",
+   "material": "titanium",
+   "assembly": "fan-rotor"
+  },
+  {
+   "id": "fan-disc",
+   "name": "Fan disc",
+   "detail": "titanium, bolted to the front of the LP shaft",
+   "material": "titanium",
+   "assembly": "fan-rotor"
+  },
+  {
+   "id": "fan-case",
+   "name": "Fan case",
+   "detail": "titanium containment barrel with its ribs, front flange, blade-track and acoustic liners, the aluminium rear barrel and the V-groove that locates the reverser",
+   "material": "titanium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "eec",
+   "name": "Engine electronic controller",
+   "detail": "two channels, four boards, 17 connectors, on four anti-vibration mounts at 10 o'clock, with the data entry plug",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "monitoring-unit",
+   "name": "Engine monitoring unit",
+   "detail": "watches vibration and health, with the power and junction boxes beside it",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "pylon-panels",
+   "name": "Disconnect panels",
+   "detail": "18 electrical connectors and the fuel, hydraulic and feeder couplings to the pylon, the inlet connectors and the titanium panel where the core services cross",
+   "material": "titanium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "fan-looms",
+   "name": "Fan-case looms",
+   "detail": "the left and right rafts between the controller, the pylon, the gearbox and the core, each clipped every hand's width",
+   "material": "copper",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "generator-feeders",
+   "name": "Generator feeders",
+   "detail": "four copper cables from the generator up the rear of the case to the pylon",
+   "material": "copper",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "ignition-units",
+   "name": "Ignition units A and B",
+   "detail": "on the lower left of the case",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "ignition-leads-fan",
+   "name": "Ignition leads, fan case",
+   "detail": "from the units to the lower crossing",
+   "material": "copper",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "fan-fire-loops",
+   "name": "Fan-zone fire protection",
+   "detail": "two detector loops, their leads and the extinguishing nozzle",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "brackets",
+   "name": "Rungs and brackets",
+   "detail": "carry the looms and pipes off the case",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "cowl-openers",
+   "name": "Cowl actuators and hold-open rods",
+   "detail": "one of each per side",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "oil-tank",
+   "name": "Oil tank on the right of the case",
+   "detail": "baffles, sight glass, filler, quantity probe, about two thirds full",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "scavenge-filter",
+   "name": "Oil scavenge filter",
+   "detail": "the yellow canister beside the tank",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "oil-pump",
+   "name": "Oil pump pack",
+   "detail": "one feed and five scavenge elements with their magnetic chip detectors",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "oil-pipes",
+   "name": "Oil pipes on the case",
+   "detail": "tank, pump, filter, coolers and the core crossing",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "fuel-oil-heat-exchanger",
+   "name": "Fuel/oil heat exchanger",
+   "detail": "tube bundle and baffles in an aluminium shell",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "fuel-pump",
+   "name": "LP and HP fuel pumps on the back of the gearbox",
+   "detail": "",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "fuel-filter",
+   "name": "LP fuel filter and its bypass valve",
+   "detail": "",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "hydro-mechanical-unit",
+   "name": "Hydro-mechanical unit",
+   "detail": "meters the fuel and powers the vane actuators",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "fuel-flowmeter",
+   "name": "Fuel flow transmitter",
+   "detail": "a turbine in the line to the nozzles",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "fuel-pipes",
+   "name": "Fuel pipes on the case",
+   "detail": "pylon to pump, exchanger, filter, metering unit and the core crossing",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "drains-tank",
+   "name": "Drains tank",
+   "detail": "between the heat exchanger and the metering unit, with a float valve inside",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "drains-mast",
+   "name": "Drains",
+   "detail": "the collector, the mast that pokes out between the cowls and the pipes that feed it",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "gearbox",
+   "name": "Accessory gearbox",
+   "detail": "the curved casting under the case with its gear train, the hand turning point and the transfer gearbox that drives it",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "generator",
+   "name": "Variable-frequency generator",
+   "detail": "150 kVA, 115 V, with its windings, rotor and exciter",
+   "material": "copper",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "generator-cooler",
+   "name": "Generator oil cooler",
+   "detail": "air-cooled fins that blow out through the left of the case",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "hydraulic-pumps",
+   "name": "Hydraulic pumps",
+   "detail": "two, 5,000 psi, nine pistons each, on the front of the gearbox",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "hydraulic-filters",
+   "name": "Hydraulic filters",
+   "detail": "with their manifold, the suction branch and two pulsation dampers",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "hydraulic-pipes",
+   "name": "Hydraulic pipes",
+   "detail": "suction, pressure and return between the pylon and the pumps",
+   "material": "titanium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "starter",
+   "name": "Air turbine starter",
+   "detail": "turbine wheel, planetary reduction and clutch",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "starter-air",
+   "name": "Starter air duct",
+   "detail": "from the pylon round the front of the case, with its start valve",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "alternator",
+   "name": "Dedicated alternator that powers the controller",
+   "detail": "",
+   "material": "neodymium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "breather",
+   "name": "Centrifugal breather",
+   "detail": "spins oil out of the vented air",
+   "material": "aluminium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "anti-ice-duct",
+   "name": "Nacelle anti-ice duct",
+   "detail": "along the bottom of the case, with its valve",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "pressure-lines",
+   "name": "Small air lines",
+   "detail": "pressure sensing, buffer air and vents",
+   "material": "steel",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "outlet-guide-vanes",
+   "name": "Fan outlet guide vanes",
+   "detail": "52, carrying the fan case on the core",
+   "material": "titanium",
+   "assembly": "fan-case"
+  },
+  {
+   "id": "front-bearing-housing",
+   "name": "Front bearing housing",
+   "detail": "the splitter, the inlet stators, and the chambers for the LP and IP front bearings",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "core-fairings",
+   "name": "Core fairings",
+   "detail": "the inner wall of the bypass duct round the IP compressor",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "bypass-splitters",
+   "name": "Splitter fairings",
+   "detail": "across the bypass duct, above and below; the lower one hides the radial drive",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "lp-shaft",
+   "name": "LP shaft",
+   "detail": "fan to LP turbine, down the middle of everything",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "bearings",
+   "name": "Main bearings",
+   "detail": "eight, three location ball bearings in the middle and five roller bearings",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "inlet-vanes",
+   "name": "Variable inlet guide vanes",
+   "detail": "34",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "vane-actuation",
+   "name": "Variable vane drive",
+   "detail": "three unison rings, a lever for every vane, two fuel-powered actuators and their bell cranks",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "ip-compressor",
+   "name": "IP compressor rotor",
+   "detail": "8 stages of blades on separate discs welded into one drum",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "ip-compressor-case",
+   "name": "IP compressor case",
+   "detail": "with its 8 rows of vanes, the first two variable",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "ip-shaft",
+   "name": "IP shaft",
+   "detail": "IP turbine to IP compressor",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "intermediate-case",
+   "name": "Intermediate case",
+   "detail": "ten hollow struts, the location bearings, the front mount and the thrust link lugs",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "radial-drive",
+   "name": "Radial drive",
+   "detail": "bevels off the HP shaft, down a hollow strut and out to the gearbox",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "step-aside-gearbox",
+   "name": "Step-aside gearbox under the intermediate case",
+   "detail": "",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "hp-compressor",
+   "name": "HP compressor rotor",
+   "detail": "6 stages, titanium in front, nickel behind",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "hp-compressor-case",
+   "name": "HP compressor case",
+   "detail": "with its 6 rows of vanes",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "hp-shaft",
+   "name": "HP shaft",
+   "detail": "stub shafts and rear cone, turning the other way from the LP and IP shafts",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "combustion-case",
+   "name": "Combustion case and diffuser",
+   "detail": "",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "combustor",
+   "name": "Combustor",
+   "detail": "one tiled ring",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "burners",
+   "name": "Burners",
+   "detail": "20 fuel spray nozzles with their swirlers",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "fuel-manifold",
+   "name": "Fuel manifold",
+   "detail": "two sleeved hose rings feeding alternate nozzles, and the servo lines to the vane actuators",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "igniters",
+   "name": "Igniter plugs",
+   "detail": "two",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "ignition-leads",
+   "name": "Ignition leads, core",
+   "detail": "across the lower crossing to the plugs",
+   "material": "copper",
+   "assembly": "core"
+  },
+  {
+   "id": "hp-turbine",
+   "name": "HP turbine",
+   "detail": "single-crystal blades on a nickel disc behind 40 nozzle vanes",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "ip-turbine",
+   "name": "IP turbine",
+   "detail": "128 blades on the disc whose failure ATSB weighed at about 160 kg",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "turbine-bearing-support",
+   "name": "HP/IP turbine bearing support",
+   "detail": "12 struts, the chamber, its seals and the oil pipes through them",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "lp-turbine",
+   "name": "LP turbine",
+   "detail": "five discs of shrouded blades and their vanes",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "turbine-cases",
+   "name": "IP and LP turbine cases",
+   "detail": "with their honeycomb seals",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "case-cooling",
+   "name": "Turbine case cooling",
+   "detail": "the fan-air scoop and valve, the cover over the LP turbine and the spray tubes round the IP turbine",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "tail-bearing-housing",
+   "name": "Tail bearing housing",
+   "detail": "14 hollow vanes, the rear LP bearing and the nozzle and plug flanges",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "flanges",
+   "name": "Case flanges and their bolts",
+   "detail": "90, 102, 168 and 66 in the four joints counted on photographs",
+   "material": "nickel silver",
+   "assembly": "core"
+  },
+  {
+   "id": "mounts",
+   "name": "Engine mounts",
+   "detail": "six-bolt front mount, two thrust links and the rear mount beam",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "support-struts",
+   "name": "A-frame struts",
+   "detail": "from the core to the fan case, with the racks that comb the pipes through the lower crossing",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "handling-bleed-valves",
+   "name": "Handling bleed valves",
+   "detail": "three HP3 and three IP8 mushrooms with their solenoid banks",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "cabin-bleed",
+   "name": "Cabin air bleed",
+   "detail": "IP8 and HP6 offtakes, the shut-off valve and the duct to the pylon",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "hot-air-duct",
+   "name": "Hot air for the inlet",
+   "detail": "from HP3 down through the lower crossing",
+   "material": "titanium",
+   "assembly": "core"
+  },
+  {
+   "id": "bearing-oil-pipes",
+   "name": "Bearing oil pipes",
+   "detail": "feed, scavenge and vent, to the bearing chambers",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "sealing-air",
+   "name": "IP8 sealing air to the bearing chambers",
+   "detail": "",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "core-air-lines",
+   "name": "Core air lines",
+   "detail": "servo air, pressure sensing and vents",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "core-drains",
+   "name": "Core drains and their pipes to the mast",
+   "detail": "",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "sensors",
+   "name": "Sensors",
+   "detail": "14 gas thermocouples, shaft speed probes, pressure and temperature probes, accelerometers",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "core-fire-loops",
+   "name": "Core fire detectors",
+   "detail": "loops round the turbine and under the compressor",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "borescope-ports",
+   "name": "Borescope ports",
+   "detail": "21 plugs for looking inside without taking it apart",
+   "material": "steel",
+   "assembly": "core"
+  },
+  {
+   "id": "core-looms",
+   "name": "Core looms",
+   "detail": "from the crossing to every probe, valve and thermocouple",
+   "material": "copper",
+   "assembly": "core"
+  },
+  {
+   "id": "inlet",
+   "name": "Inlet",
+   "detail": "aluminium lip, carbon outer barrel on three frames, a one-piece acoustic liner, two titanium bulkheads and the P20/T20 probe",
+   "material": "aluminium",
+   "assembly": "inlet"
+  },
+  {
+   "id": "anti-ice-ring",
+   "name": "Lip anti-icing",
+   "detail": "a ring of drilled tube that sprays hot air inside the lip",
+   "material": "titanium",
+   "assembly": "inlet"
+  },
+  {
+   "id": "inlet-wiring",
+   "name": "Inlet wiring",
+   "detail": "probe heater, temperature sensor, pressure switch and cowl switches",
+   "material": "copper",
+   "assembly": "inlet"
+  },
+  {
+   "id": "fan-cowl-left",
+   "name": "Left fan cowl",
+   "detail": "carbon skin on nine frames, four latches along the bottom, the start valve door and the generator cooler outlet",
+   "material": "carbon",
+   "assembly": "fan-cowl-left"
+  },
+  {
+   "id": "fan-cowl-right",
+   "name": "Right fan cowl, with the oil tank door",
+   "detail": "",
+   "material": "carbon",
+   "assembly": "fan-cowl-right"
+  },
+  {
+   "id": "reverser-left",
+   "name": "Left thrust reverser",
+   "detail": "sliding sleeve, cascades, seven blocker doors with drag links, three ball-screw actuators, the drive unit and the core cowl",
+   "material": "carbon",
+   "assembly": "reverser-left"
+  },
+  {
+   "id": "reverser-right",
+   "name": "Right thrust reverser",
+   "detail": "driven through a flexible shaft over the top",
+   "material": "carbon",
+   "assembly": "reverser-right"
+  },
+  {
+   "id": "reverser-wiring-left",
+   "name": "Left reverser wiring",
+   "detail": "drive unit, locks and position sensor",
+   "material": "copper",
+   "assembly": "reverser-left"
+  },
+  {
+   "id": "reverser-wiring-right",
+   "name": "Right reverser wiring",
+   "detail": "",
+   "material": "copper",
+   "assembly": "reverser-right"
+  },
+  {
+   "id": "exhaust",
+   "name": "Exhaust",
+   "detail": "the primary nozzle and the two-piece plug",
+   "material": "titanium",
+   "assembly": "exhaust"
+  }
+ ],
+ "views": [
+  "side",
+  "above",
+  "intake"
+ ],
+ "kv": 60,
+ "energy": {
+  "unit": "MV",
+  "ref": 6,
+  "exponent": 0.5,
+  "min": 2,
+  "max": 9
+ },
+ "viewBox": [
+  600,
+  420
+ ],
+ "pieces": 87503,
+ "ledger": 93,
+ "size": [
+  8390.1,
+  3880.8,
+  3975.1
+ ]
+}

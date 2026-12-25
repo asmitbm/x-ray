@@ -1,0 +1,579 @@
+{
+ "slug": "nvidia-rtx-5090",
+ "riso": {
+  "paper": "rose",
+  "parts": [
+   "heat-pipes"
+  ]
+ },
+ "title": "NVIDIA GeForce RTX 5090 Founders Edition",
+ "caption": "The Founders Edition seen from the fan side, slot down and bracket on the left, and from the slot edge with the fans up. It is drawn from a real CT scan of this card, which Linus Tech Tips made with Lumafield. Everything between the two fan axes was measured in the scan's slices, and both ends of the card in its radiographs. Laid over 129 of those radiographs, 95 of every 100 patches agree. The 81 posts in the vapour chamber, the solder balls, the fins between the fan axes and the small parts on both faces of the board stand at their real places. The scan's millimetres were 2.8 percent short, so the scale comes from the hole pattern in Alphacool's drawing. Added up part by part the figure weighs 1,855 g; Tom's Hardware's scale says 1,826 g. Estimated, because a scan this strong cannot show thin or light things: the wick, the thermal pads, the gasket round the liquid metal, the dies inside the chips, the light strips, and the edge of the small board behind the front X. The longer fins at the two ends follow NVIDIA's exploded picture, and the count of 59 at the tail comes off a photograph. Four bars in the long walls and one plate at the tail are drawn where the scan shows them, but nobody says what they are for. The voltage scale is the beam's average energy: 92 kV here is about a 160 kV tube with a copper filter, what it takes to see through this much copper.",
+ "sources": [
+  {
+   "label": "Lumafield Voyager, CT scan of an RTX 5090 Founders Edition by Linus Tech Tips, January 2025: 900 radiographs at 120 kV and slices of 0.095 mm. Everything between the two fan axes was measured off it, and the figure is scored against its radiographs",
+   "url": "https://voyager.lumafield.com/project/68751aae-be68-46b6-8266-b78a6174b189"
+  },
+  {
+   "label": "NVIDIA, GeForce RTX 5090 product page: 304 × 137 mm, two slots, 575 W. Its straight front render gives the outline's corners (it shows the RTX 5080, which shares the body)",
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/"
+  },
+  {
+   "label": "Alphacool, installation manual 5100182: vector drawings of the main board with its holes, the PCIe board and the retention frame. The scan's scale was checked against this hole pattern",
+   "url": "https://download.alphacool.com/manual/5100182_Alphacool_ES_RTX_6000_Pro_Workstation-RTX_5090_Founders_Edition_Manual.pdf"
+  },
+  {
+   "label": "NVIDIA, Designing the Founders Edition: a section through one fan, the open vapour chamber, every part laid out, and the longer fins at the card's two ends",
+   "url": "https://www.youtube.com/watch?v=RDr1pr_c6ts"
+  },
+  {
+   "label": "Tom's Hardware, RTX 5090 Founders Edition review: the card photographed from every side, and on a scale at 1826 g",
+   "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-geforce-rtx-5090-review"
+  },
+  {
+   "label": "Tom's Hardware, the board from behind: which capacitor is which, and the parts under the die",
+   "url": "https://www.tomshardware.com/pc-components/gpus/more-geforce-rtx-5090-founders-edition-mysteries-revealed-backside-of-the-pcb"
+  },
+  {
+   "label": "Tom's Hardware, the board from the front: GB202 in its frame, sixteen memory chips, inductors and power stages",
+   "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-shows-off-geforce-rtx-5090-fe-pcb-30-phases-of-stable-575w-power"
+  },
+  {
+   "label": "Gamers Nexus, tear-down: order of assembly, thermal pads, liquid metal and its barrier, the rear plate with its window",
+   "url": "https://www.youtube.com/watch?v=IyeoVe_8T3A"
+  },
+  {
+   "label": "Gamers Nexus with NVIDIA's thermal engineer: the vapour chamber cut open, the bare cooler, the empty chassis",
+   "url": "https://www.youtube.com/watch?v=-p0MEy8BvYY"
+  },
+  {
+   "label": "Linus Tech Tips, the video the scan was made for: the 12V-2x6 header with all supply pins on one plate and all grounds on another",
+   "url": "https://www.youtube.com/watch?v=WzwrLLg1RR4"
+  },
+  {
+   "label": "LanOC, review with a ruler against the card: 40 mm thick, seven blades, the bracket and every edge",
+   "url": "https://lanoc.org/review/video-cards/nvidia-rtx-5090-founders-edition?start=2"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "tail-screws",
+   "label": "Two tail screws"
+  },
+  {
+   "id": "bracket",
+   "label": "Slot bracket with its screws"
+  },
+  {
+   "id": "trim",
+   "label": "Back trim: one ring with the X"
+  },
+  {
+   "id": "trim-screws",
+   "label": "Four screws under the back trim"
+  },
+  {
+   "id": "top-cover",
+   "label": "Top cover, on the power connector's edge"
+  },
+  {
+   "id": "slot-cover",
+   "label": "Slot cover, on the PCIe edge"
+  },
+  {
+   "id": "pcie",
+   "label": "PCIe board"
+  },
+  {
+   "id": "rear-plate",
+   "label": "Rear plate with its fins"
+  },
+  {
+   "id": "display-flex",
+   "label": "Flexes unplugged from the board"
+  },
+  {
+   "id": "retention",
+   "label": "Retention frame and its four screws"
+  },
+  {
+   "id": "main-board",
+   "label": "Main board"
+  },
+  {
+   "id": "heatsink",
+   "label": "Heatsink: vapour chamber, ten pipes, four fin fields"
+  },
+  {
+   "id": "fans",
+   "label": "Two fans"
+  },
+  {
+   "id": "display",
+   "label": "Display board with its four sockets"
+  },
+  {
+   "id": "chassis",
+   "label": "Chassis with the front X"
+  }
+ ],
+ "parts": [
+  {
+   "id": "chassis",
+   "name": "Chassis",
+   "detail": "one aluminium casting, two fan frames joined by the front X, walls 3.6 mm thick",
+   "material": "aluminium",
+   "assembly": "chassis"
+  },
+  {
+   "id": "front-panels",
+   "name": "Front panels",
+   "detail": "two inner triangles and the corners round the fans",
+   "material": "aluminium",
+   "assembly": "chassis"
+  },
+  {
+   "id": "front-brackets",
+   "name": "Front brackets",
+   "detail": "two stamped steel plates behind the triangles, bent up along the X, with four tabs",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "front-screws",
+   "name": "Front screws",
+   "detail": "eight in the brackets, two through the centre board",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "centre-board",
+   "name": "Centre board",
+   "detail": "a small one behind the front X, with a ribbon socket of eight contacts and two steel clips (its edge does not show in the scan)",
+   "material": "FR4 board",
+   "assembly": "chassis"
+  },
+  {
+   "id": "edge-bars",
+   "name": "Edge bars",
+   "detail": "four bars let into the long walls, three about 21 mm long and one of 7 mm, as dense as ferrite (use not known)",
+   "material": "steel",
+   "assembly": "chassis"
+  },
+  {
+   "id": "logo-light",
+   "name": "Logo light",
+   "detail": "the board behind GEFORCE RTX on the top edge",
+   "material": "FR4 board",
+   "assembly": "chassis"
+  },
+  {
+   "id": "logo-lead",
+   "name": "Logo light's lead",
+   "detail": "two wires, down past the fins and through the notch in the board to a plug on its back",
+   "material": "copper",
+   "assembly": "chassis"
+  },
+  {
+   "id": "lights-top",
+   "name": "Lights in the top cover",
+   "detail": "two strips in pockets on the front, a contact plate, and a steel socket on the back (their feed is not traced)",
+   "material": "FR4 board",
+   "assembly": "top-cover"
+  },
+  {
+   "id": "lights-slot",
+   "name": "Lights in the slot cover",
+   "detail": "the same set, turned over",
+   "material": "FR4 board",
+   "assembly": "slot-cover"
+  },
+  {
+   "id": "top-cover",
+   "name": "Top cover",
+   "detail": "front and back triangle and the slotted edge with the connector pocket, in one piece",
+   "material": "aluminium",
+   "assembly": "top-cover"
+  },
+  {
+   "id": "slot-cover",
+   "name": "Slot cover",
+   "detail": "the same shape, with a saddle for the slot's latch",
+   "material": "aluminium",
+   "assembly": "slot-cover"
+  },
+  {
+   "id": "trim-screws",
+   "name": "Trim screws",
+   "detail": "four, round the X",
+   "material": "steel",
+   "assembly": "trim-screws"
+  },
+  {
+   "id": "back-trim",
+   "name": "Back trim",
+   "detail": "ring and X, 5 mm deep, with a small steel clip under its middle",
+   "material": "aluminium",
+   "assembly": "trim"
+  },
+  {
+   "id": "bracket",
+   "name": "Slot bracket",
+   "detail": "0.95 mm steel, two slots, with its flange",
+   "material": "steel",
+   "assembly": "bracket"
+  },
+  {
+   "id": "bracket-screws",
+   "name": "Bracket screws",
+   "detail": "four, plus two beside each display socket",
+   "material": "steel",
+   "assembly": "bracket"
+  },
+  {
+   "id": "tail-screws",
+   "name": "Tail screws",
+   "detail": "two, into the plate behind the tail wall",
+   "material": "steel",
+   "assembly": "tail-screws"
+  },
+  {
+   "id": "vapour-chamber",
+   "name": "Vapour chamber",
+   "detail": "a copper box 95 × 100 × 9 mm with a brazed rim, a step for the GPU, seven cooling tabs and the pinched stem it was filled through",
+   "material": "copper",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "chamber-posts",
+   "name": "Chamber posts",
+   "detail": "81 copper pillars between the walls, 24 of them in a sintered sleeve",
+   "material": "copper",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "wick",
+   "name": "Wick",
+   "detail": "a sintered copper layer on both walls and in the pipes",
+   "material": "copper",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "heat-pipes",
+   "name": "Heat pipes",
+   "detail": "ten, 8 mm, pressed to 10 × 6.6 mm where they enter the chamber, closed by a crimped tip",
+   "material": "copper",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "fins-bracket",
+   "name": "Fin stack, bracket side",
+   "detail": "56 fins at 1.50 mm, dished behind, each with an S-bend",
+   "material": "aluminium",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "fins-tail",
+   "name": "Fin stack, tail side",
+   "detail": "59 fins, the mirror image",
+   "material": "aluminium",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "fins-middle",
+   "name": "Middle fins",
+   "detail": "46 above and 62 below the X, standing on the chamber",
+   "material": "aluminium",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "tie-rods",
+   "name": "Tie rods",
+   "detail": "four through the fin stacks, threaded at both ends",
+   "material": "steel",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "fan-plates",
+   "name": "Fan plates",
+   "detail": "two steel plates let into the fins, soldered along two strips, with four ears each",
+   "material": "steel",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "heatsink-clips",
+   "name": "Heatsink clips",
+   "detail": "four steel springs that hook into the long walls, one of them on a foot with two screws",
+   "material": "steel",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "tail-plate",
+   "name": "Tail plate",
+   "detail": "a dense bar, 37 × 6.6 × 3.3 mm, inside the tail wall between the two tail screws (its metal and its use are not known)",
+   "material": "copper",
+   "assembly": "chassis"
+  },
+  {
+   "id": "standoffs",
+   "name": "Standoffs",
+   "detail": "four threaded sleeves in the chamber's bosses",
+   "material": "steel",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "liquid-metal",
+   "name": "Liquid metal on the die",
+   "detail": "a gallium alloy, with the bead squeezed out round its edge",
+   "material": "gallium alloy",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "barrier",
+   "name": "Barrier",
+   "detail": "the gasket that holds the liquid metal in",
+   "material": "rubber",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "thermal-pads",
+   "name": "Thermal pads",
+   "detail": "on the memory, the power stages and the inductors",
+   "material": "ceramic",
+   "assembly": "heatsink"
+  },
+  {
+   "id": "main-board",
+   "name": "Main board PG144",
+   "detail": "117 × 120 mm, 1.7 mm thick, with four of its copper layers",
+   "material": "FR4 board",
+   "assembly": "main-board"
+  },
+  {
+   "id": "gpu",
+   "name": "GB202",
+   "detail": "750 mm² die on a 63 × 56 mm package, a nickel frame and 5,803 solder balls",
+   "material": "silicon",
+   "assembly": "main-board"
+  },
+  {
+   "id": "memory",
+   "name": "GDDR7 memory",
+   "detail": "sixteen Samsung chips, 266 solder balls each",
+   "material": "silicon",
+   "assembly": "main-board"
+  },
+  {
+   "id": "inductors",
+   "name": "Power inductors",
+   "detail": "34 tall ones marked 85N and five flat ones",
+   "material": "ferrite",
+   "assembly": "main-board"
+  },
+  {
+   "id": "tantalum-capacitors",
+   "name": "Tantalum capacitors",
+   "detail": "nineteen with a sintered slug",
+   "material": "tantalum",
+   "assembly": "main-board"
+  },
+  {
+   "id": "polymer-capacitors",
+   "name": "Polymer capacitors",
+   "detail": "40, as long as those but 1.9 mm tall, of stacked foil",
+   "material": "aluminium",
+   "assembly": "main-board"
+  },
+  {
+   "id": "power-stages",
+   "name": "Power stages",
+   "detail": "34, one for each tall inductor, 30 in front and four under the die",
+   "material": "copper",
+   "assembly": "main-board"
+  },
+  {
+   "id": "controllers",
+   "name": "Controllers",
+   "detail": "the regulator controller, six smaller chips, a crystal, and two round studs under the die",
+   "material": "copper",
+   "assembly": "main-board"
+  },
+  {
+   "id": "passives",
+   "name": "Small parts",
+   "detail": "2,447 capacitors and resistors and the current shunt, each placed off the scan",
+   "material": "barium titanate",
+   "assembly": "main-board"
+  },
+  {
+   "id": "board-sockets",
+   "name": "Board sockets",
+   "detail": "the four-row plug to the PCIe board, the display socket, two fan sockets, a plug for the logo light, two spring pins and two posts",
+   "material": "copper",
+   "assembly": "main-board"
+  },
+  {
+   "id": "power-connector",
+   "name": "12V-2x6 connector",
+   "detail": "set at 45°, twelve pins on two copper plates, four sense pins",
+   "material": "copper",
+   "assembly": "main-board"
+  },
+  {
+   "id": "retention-frame",
+   "name": "Retention frame",
+   "detail": "a 1 mm steel plate with four legs and a window",
+   "material": "steel",
+   "assembly": "retention"
+  },
+  {
+   "id": "gpu-screws",
+   "name": "GPU screws",
+   "detail": "four, through the frame and the board into the chamber",
+   "material": "steel",
+   "assembly": "retention"
+  },
+  {
+   "id": "rear-plate",
+   "name": "Rear plate",
+   "detail": "aluminium, with a window behind the GPU",
+   "material": "aluminium",
+   "assembly": "rear-plate"
+  },
+  {
+   "id": "rear-fins",
+   "name": "Rear fins",
+   "detail": "two triangles of 33 fins on the rear plate",
+   "material": "aluminium",
+   "assembly": "rear-plate"
+  },
+  {
+   "id": "plate-screws",
+   "name": "Corner screws",
+   "detail": "four, through the board into the chassis",
+   "material": "steel",
+   "assembly": "rear-plate"
+  },
+  {
+   "id": "pcie-board",
+   "name": "PCIe board",
+   "detail": "x16 finger with 82 contacts a side, seventeen pairs of tracks on each face",
+   "material": "FR4 board",
+   "assembly": "pcie"
+  },
+  {
+   "id": "pcie-stiffeners",
+   "name": "PCIe stiffeners",
+   "detail": "two steel strips on the board, screwed to the rear plate",
+   "material": "steel",
+   "assembly": "pcie"
+  },
+  {
+   "id": "pcie-screws",
+   "name": "PCIe screws",
+   "detail": "six, and two pins",
+   "material": "steel",
+   "assembly": "pcie"
+  },
+  {
+   "id": "fan-flex-ends",
+   "name": "Fan flex ends",
+   "detail": "the last two centimetres of the two fan flexes, in their sockets on the board",
+   "material": "copper",
+   "assembly": "display-flex"
+  },
+  {
+   "id": "display-flex",
+   "name": "Display flex",
+   "detail": "over the board's edge, then on edge along the slot side to the display board",
+   "material": "copper",
+   "assembly": "display-flex"
+  },
+  {
+   "id": "fan-rotors",
+   "name": "Fan rotors",
+   "detail": "116 mm ring, seven blades, seven ribs in the hub, and two balancing weights in the left one",
+   "material": "plastic",
+   "assembly": "fans"
+  },
+  {
+   "id": "fan-magnets",
+   "name": "Magnet ring",
+   "detail": "ferrite in a steel cup, 23 mm across",
+   "material": "neodymium",
+   "assembly": "fans"
+  },
+  {
+   "id": "fan-stators",
+   "name": "Stators",
+   "detail": "twelve wound teeth",
+   "material": "copper",
+   "assembly": "fans"
+  },
+  {
+   "id": "fan-bearings",
+   "name": "Bearings",
+   "detail": "shaft and sleeve, 9 mm across",
+   "material": "brass",
+   "assembly": "fans"
+  },
+  {
+   "id": "fan-bases",
+   "name": "Fan bases",
+   "detail": "motor board and base plate",
+   "material": "FR4 board",
+   "assembly": "fans"
+  },
+  {
+   "id": "fan-flexes",
+   "name": "Fan flexes",
+   "detail": "two, along the inner end of each fin stack to the board's edge",
+   "material": "copper",
+   "assembly": "fans"
+  },
+  {
+   "id": "fan-screws",
+   "name": "Fan screws",
+   "detail": "eight, with eight pins",
+   "material": "steel",
+   "assembly": "fans"
+  },
+  {
+   "id": "display-board",
+   "name": "Display board",
+   "detail": "upright behind the bracket, with the eight small parts the scan shows",
+   "material": "FR4 board",
+   "assembly": "display"
+  },
+  {
+   "id": "displayport",
+   "name": "DisplayPort",
+   "detail": "three sockets, twenty contacts each",
+   "material": "steel",
+   "assembly": "display"
+  },
+  {
+   "id": "hdmi",
+   "name": "HDMI",
+   "detail": "one socket, nineteen contacts, nearest the slot",
+   "material": "steel",
+   "assembly": "display"
+  }
+ ],
+ "views": [
+  "above",
+  "side"
+ ],
+ "kv": 92,
+ "energy": null,
+ "viewBox": [
+  600,
+  330
+ ],
+ "pieces": 20150,
+ "ledger": 196,
+ "size": [
+  308.3,
+  136.3,
+  38.1
+ ]
+}

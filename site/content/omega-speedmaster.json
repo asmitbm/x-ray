@@ -1,0 +1,746 @@
+{
+ "slug": "omega-speedmaster",
+ "riso": {
+  "paper": "sky",
+  "parts": [
+   "balance-1327",
+   "hairspring",
+   "balance-cock-1030"
+  ]
+ },
+ "title": "Omega Speedmaster",
+ "caption": "This is an Omega Speedmaster Professional, reference 3570.50.00, with its hand-wound calibre 1861. The bracelet is cut off after three rows of links on each side. Every lever, bridge and spring of the movement was traced from Omega's own service drawing. We then laid the model over straight photographs of both sides, and nearly all the parts we could compare lie within 0.2 mm of their place. The teeth of most wheels were counted on photographs. The outside was fitted to seven photographs of the same case and lies 0.1 to 0.4 mm from them on average. We found no radiograph of a 1861. Omega has published CT slices of its older sister, the calibre 321; cut at the same heights, six wheels that both share lie within 0.25 mm of where the scan shows them. Some things are estimated: the heights of the wheels between the bridges, to about 0.2 mm; the number of turns in the mainspring and the hairspring; the teeth of the fourth wheel, the chronograph runner and the hour-counter drive, worked out from the gearing; the thickness of the dial and the crystal; the inside of the push-buttons and the links; and how the bracelet hangs. The watch shows 10:08 and the chronograph is stopped at 37 seconds. Below shows it from the back, with 12 o'clock at the foot.",
+ "sources": [
+  {
+   "label": "Omega, Technical Guide calibre 1861A (TG-19-C-041-FDE, 2006): the labelled map of both sides of the movement, a vector drawing with every lever and bridge drawn in full; the parts plates and parts list; the exploded drawings; 27 mm, 6.87 mm high, 18 jewels, 21,600 beats an hour, 48 hours",
+   "url": "https://www.watchdoctor.biz/wp-content/uploads/2018/04/1861.pdf"
+  },
+  {
+   "label": "Omega, product sheet and front picture of the Speedmaster Professional 3570.50.00: 42 mm, 48.20 mm lug to lug, 20 mm between the lugs, 13.80 mm thick, 150 g on its bracelet, Hesalite crystal, calibre 1861",
+   "url": "https://www.omegawatches.com/media/pdf/watches/product-sheet/ch/en-gb/35705000-en-gb.pdf"
+  },
+  {
+   "label": "Omega, product sheet of the same watch on a leather strap, 311.33.42.30.01.001: 83 g, used to check the weight",
+   "url": "https://www.omegawatches.com/media/pdf/watches/product-sheet/dk/en-gb/31133423001001-en-gb.pdf"
+  },
+  {
+   "label": "The Naked Watchmaker, a Speedmaster 3570.40 with the same case, movement and bracelet, taken apart: the parts lit from behind, the open back straight on, the movement edge on, the case from seven sides",
+   "url": "https://thenakedwatchmaker.com/land-omega-speedmaster-professional"
+  },
+  {
+   "label": "Omega's CT scan of Eugene Cernan's Speedmaster ST 105.003, four slices through the older calibre 321, in FinanzNews",
+   "url": "https://www.finews.com/news/english-news/68329-omega-speedmaster-reference-105003-1965-nasa-rolex-daytona-cosmograph"
+  },
+  {
+   "label": "The Watch Guy, service photographs of a calibre 861: the dial side straight on, the setting works with their cover off, the barrel and its clover spring",
+   "url": "https://watchguy.co.uk/?p=2830"
+  },
+  {
+   "label": "Wikimedia Commons, Speedmaster from the side: heights of the crystal, bezel, crown and push-buttons",
+   "url": "https://commons.wikimedia.org/wiki/File:Side_view_on_Omega_Speedmaster_(cropped).jpg"
+  },
+  {
+   "label": "Chuck Maddox, case sizes measured on many Speedmasters: 43.5 mm across with the crown",
+   "url": "https://www.chronomaddox.com/dimensions_of_selected_ome.html"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "bracelet",
+   "label": "Bracelet and spring bars"
+  },
+  {
+   "id": "crown",
+   "label": "Crown and winding stem"
+  },
+  {
+   "id": "crystal",
+   "label": "Crystal"
+  },
+  {
+   "id": "hands",
+   "label": "Hands"
+  },
+  {
+   "id": "dial",
+   "label": "Dial"
+  },
+  {
+   "id": "dial-works",
+   "label": "Motion works, setting works and hour counter, under the dial"
+  },
+  {
+   "id": "caseback",
+   "label": "Case back and inner cover"
+  },
+  {
+   "id": "chronograph",
+   "label": "Chronograph works, on the back of the movement"
+  },
+  {
+   "id": "bridges",
+   "label": "Bridges, balance and escapement"
+  },
+  {
+   "id": "going-train",
+   "label": "Barrel and going train"
+  },
+  {
+   "id": "mainplate",
+   "label": "Mainplate and movement ring"
+  },
+  {
+   "id": "case",
+   "label": "Case, bezel and push-buttons"
+  }
+ ],
+ "parts": [
+  {
+   "id": "case-middle",
+   "name": "Case middle",
+   "detail": "stainless steel, with twisted lyre lugs and the shoulders that guard the crown",
+   "material": "steel",
+   "assembly": "case"
+  },
+  {
+   "id": "bezel",
+   "name": "Bezel",
+   "detail": "a polished steel ring pressed onto the case",
+   "material": "steel",
+   "assembly": "case"
+  },
+  {
+   "id": "tachymeter",
+   "name": "Tachymeter scale",
+   "detail": "a black anodised aluminium ring",
+   "material": "aluminium",
+   "assembly": "case"
+  },
+  {
+   "id": "case-tubes",
+   "name": "Tubes",
+   "detail": "guide the crown and the push-buttons through the case wall",
+   "material": "steel",
+   "assembly": "case"
+  },
+  {
+   "id": "push-buttons",
+   "name": "Push-buttons",
+   "detail": "start and stop at 2 o'clock, reset at 4, each with its return spring",
+   "material": "steel",
+   "assembly": "case"
+  },
+  {
+   "id": "seals",
+   "name": "Seals",
+   "detail": "rubber rings in the crown, the push-buttons and the back",
+   "material": "rubber",
+   "assembly": "case"
+  },
+  {
+   "id": "crystal",
+   "name": "Crystal",
+   "detail": "domed Hesalite, an acrylic that does not splinter",
+   "material": "plastic",
+   "assembly": "crystal"
+  },
+  {
+   "id": "tension-ring",
+   "name": "Tension ring",
+   "detail": "springs the crystal's wall outward against the case",
+   "material": "steel",
+   "assembly": "crystal"
+  },
+  {
+   "id": "case-back",
+   "name": "Case back",
+   "detail": "screwed steel, with six key slots round its bevel and the seahorse medallion",
+   "material": "steel",
+   "assembly": "caseback"
+  },
+  {
+   "id": "iron-cover",
+   "name": "Inner cover",
+   "detail": "soft iron, keeps magnetism from the movement and presses it into the case",
+   "material": "steel",
+   "assembly": "caseback"
+  },
+  {
+   "id": "movement-ring",
+   "name": "Movement ring",
+   "detail": "brass, fills the case round the movement, notched for the stem and the push-buttons",
+   "material": "brass",
+   "assembly": "mainplate"
+  },
+  {
+   "id": "dial",
+   "name": "Dial",
+   "detail": "brass, thinned behind its middle, with three sunken registers and two feet",
+   "material": "brass",
+   "assembly": "dial"
+  },
+  {
+   "id": "hour-hand",
+   "name": "Hour hand",
+   "detail": "brass, painted white, with a strip of luminous paint",
+   "material": "brass",
+   "assembly": "hands"
+  },
+  {
+   "id": "minute-hand",
+   "name": "Minute hand",
+   "detail": "",
+   "material": "brass",
+   "assembly": "hands"
+  },
+  {
+   "id": "chronograph-hand",
+   "name": "Chronograph seconds hand",
+   "detail": "pressed on the runner's arbor, stopped here at 37 seconds",
+   "material": "brass",
+   "assembly": "hands"
+  },
+  {
+   "id": "register-hands",
+   "name": "Register hands",
+   "detail": "running seconds at 9, 30-minute counter at 3, 12-hour counter at 6",
+   "material": "brass",
+   "assembly": "hands"
+  },
+  {
+   "id": "crown",
+   "name": "Crown",
+   "detail": "steel, 24 flutes, turned over the tube in the case",
+   "material": "steel",
+   "assembly": "crown"
+  },
+  {
+   "id": "stem-1106",
+   "name": "1106 Winding stem",
+   "detail": "1 mm thick, grooved for the setting lever",
+   "material": "steel",
+   "assembly": "crown"
+  },
+  {
+   "id": "end-links",
+   "name": "849 End links",
+   "detail": "solid steel, curved to the case",
+   "material": "steel",
+   "assembly": "bracelet"
+  },
+  {
+   "id": "outer-links",
+   "name": "Outer links",
+   "detail": "brushed, oval in section, from the 1998 bracelet",
+   "material": "steel",
+   "assembly": "bracelet"
+  },
+  {
+   "id": "centre-links",
+   "name": "Centre links",
+   "detail": "each with a polished strip on either side",
+   "material": "steel",
+   "assembly": "bracelet"
+  },
+  {
+   "id": "bracelet-pins",
+   "name": "Link pins",
+   "detail": "",
+   "material": "steel",
+   "assembly": "bracelet"
+  },
+  {
+   "id": "spring-bars",
+   "name": "Spring bars",
+   "detail": "a tube with a sprung pin in each end, held in the lugs",
+   "material": "steel",
+   "assembly": "bracelet"
+  },
+  {
+   "id": "plate-1000",
+   "name": "1000 Mainplate",
+   "detail": "27 mm of rhodium-plated brass, sunk for every wheel, with its jewels",
+   "material": "brass",
+   "assembly": "mainplate"
+  },
+  {
+   "id": "dial-screws-2372",
+   "name": "2372 Dial-foot screws",
+   "detail": "two, in from the edge of the plate",
+   "material": "steel",
+   "assembly": "mainplate"
+  },
+  {
+   "id": "push-pieces",
+   "name": "093ST Push pieces",
+   "detail": "two short plungers in the edge of the plate, they pass each push on to its lever",
+   "material": "steel",
+   "assembly": "mainplate"
+  },
+  {
+   "id": "sliding-pinion-1107",
+   "name": "1107 Sliding pinion",
+   "detail": "moves along the stem's square to set the hands",
+   "material": "steel",
+   "assembly": "mainplate"
+  },
+  {
+   "id": "winding-pinion-1108",
+   "name": "1108 Winding pinion",
+   "detail": "turns the crown wheel",
+   "material": "steel",
+   "assembly": "mainplate"
+  },
+  {
+   "id": "barrel-1200",
+   "name": "1200 Barrel",
+   "detail": "the toothed drum, 86 teeth, and its lid",
+   "material": "brass",
+   "assembly": "going-train"
+  },
+  {
+   "id": "barrel-arbor-1204",
+   "name": "1204 Barrel arbor",
+   "detail": "the hub the mainspring winds round",
+   "material": "steel",
+   "assembly": "going-train"
+  },
+  {
+   "id": "mainspring-1208",
+   "name": "1208 Mainspring",
+   "detail": "half wound, 48 hours when full",
+   "material": "steel",
+   "assembly": "going-train"
+  },
+  {
+   "id": "hour-drive-1791",
+   "name": "1791 and 1792 Hour-counter drive",
+   "detail": "a pinion under a clover spring on the barrel",
+   "material": "brass",
+   "assembly": "going-train"
+  },
+  {
+   "id": "centre-wheel-1224",
+   "name": "1224 Centre wheel",
+   "detail": "75 teeth, on a hollow arbor",
+   "material": "brass",
+   "assembly": "going-train"
+  },
+  {
+   "id": "third-wheel-1240",
+   "name": "1240 Third wheel",
+   "detail": "72 teeth",
+   "material": "brass",
+   "assembly": "going-train"
+  },
+  {
+   "id": "fourth-wheel-1243",
+   "name": "1243 Fourth wheel",
+   "detail": "one turn a minute, its arbor carries the small seconds",
+   "material": "brass",
+   "assembly": "going-train"
+  },
+  {
+   "id": "escape-wheel-1305",
+   "name": "1305 Escape wheel",
+   "detail": "fifteen club teeth",
+   "material": "steel",
+   "assembly": "going-train"
+  },
+  {
+   "id": "bridge-1002",
+   "name": "1002 Barrel and train bridge",
+   "detail": "the three-quarter plate, hollow underneath for the wheels",
+   "material": "brass",
+   "assembly": "bridges"
+  },
+  {
+   "id": "ratchet-1100",
+   "name": "1100 Ratchet wheel",
+   "detail": "winds the mainspring, under the bridge",
+   "material": "steel",
+   "assembly": "bridges"
+  },
+  {
+   "id": "crown-wheel-1101",
+   "name": "1101 and 1102 Crown wheel and its core",
+   "detail": "pass the turn of the crown on to the ratchet",
+   "material": "steel",
+   "assembly": "bridges"
+  },
+  {
+   "id": "click-1104",
+   "name": "1104 and 1105 Click and its hairpin spring",
+   "detail": "keep the ratchet from turning back",
+   "material": "steel",
+   "assembly": "bridges"
+  },
+  {
+   "id": "bridge-1004",
+   "name": "1004 Escape-wheel bridge",
+   "detail": "",
+   "material": "brass",
+   "assembly": "bridges"
+  },
+  {
+   "id": "bridge-1005",
+   "name": "1005 Pallet bridge",
+   "detail": "",
+   "material": "brass",
+   "assembly": "bridges"
+  },
+  {
+   "id": "pallet-fork-1316",
+   "name": "1316 Pallet fork",
+   "detail": "its two ruby pallets stop and release the escape wheel",
+   "material": "steel",
+   "assembly": "bridges"
+  },
+  {
+   "id": "balance-cock-1030",
+   "name": "1030 Balance cock",
+   "detail": "",
+   "material": "brass",
+   "assembly": "bridges"
+  },
+  {
+   "id": "balance-1327",
+   "name": "1327 Balance",
+   "detail": "10.4 mm across, 21,600 beats an hour, with staff and roller",
+   "material": "brass",
+   "assembly": "bridges"
+  },
+  {
+   "id": "hairspring",
+   "name": "Hairspring",
+   "detail": "thirteen coils, pinned at the stud",
+   "material": "steel",
+   "assembly": "bridges"
+  },
+  {
+   "id": "index-1332",
+   "name": "1331, 1332 and 1363 Regulator",
+   "detail": "with its pointer and the stud holder",
+   "material": "steel",
+   "assembly": "bridges"
+  },
+  {
+   "id": "shock-1347",
+   "name": "1346 and 1347 Incabloc shock settings",
+   "detail": "one at each end of the balance staff",
+   "material": "brass",
+   "assembly": "bridges"
+  },
+  {
+   "id": "bridge-screws",
+   "name": "Bridge screws",
+   "detail": "2033, 2224, 2237, 2345, 2417, 2510 and the two casing screws 2553",
+   "material": "steel",
+   "assembly": "bridges"
+  },
+  {
+   "id": "driving-wheel-1710",
+   "name": "1710 Driving wheel",
+   "detail": "80 teeth, pressed on the fourth wheel's arbor",
+   "material": "brass",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "coupling-wheel-1712",
+   "name": "1712 Coupling wheel",
+   "detail": "60 teeth, joins the train to the chronograph",
+   "material": "brass",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "coupling-bridge-1716",
+   "name": "1716 Coupling-wheel bridge",
+   "detail": "",
+   "material": "brass",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "coupling-yoke-1724",
+   "name": "1724 Coupling yoke",
+   "detail": "swings the coupling wheel in and out",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "runner-1705",
+   "name": "1705 Chronograph runner",
+   "detail": "160 fine teeth, its heart and the long arbor of the centre hand",
+   "material": "brass",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "intermediate-1714",
+   "name": "1714 Intermediate wheel",
+   "detail": "steps the minute counter once a turn",
+   "material": "brass",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "minute-runner-1708",
+   "name": "1708 Minute-counter runner",
+   "detail": "30 teeth and its heart",
+   "material": "brass",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "minute-jumper-1766",
+   "name": "1766 and 1767 Minute jumper and its blade spring",
+   "detail": "",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "chronograph-bridge-1037",
+   "name": "1037 Chronograph bridge",
+   "detail": "its two jewels carry the runner and the minute counter",
+   "material": "brass",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "hammer-1728",
+   "name": "1728 Hammer",
+   "detail": "strikes both hearts to send the hands to zero",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "hammer-spring-1734",
+   "name": "1734 Hammer spring",
+   "detail": "",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "blocking-lever-1726",
+   "name": "1726 Blocking lever",
+   "detail": "the brake on the runner, moulded in Delrin plastic",
+   "material": "plastic",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "blocking-spring-1733",
+   "name": "1733 Blocking-lever spring",
+   "detail": "a steel hairpin in its slot",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "cams-1843",
+   "name": "1843 and 1844 Cams",
+   "detail": "this chronograph's switch, in place of a column wheel",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "cam-jumper-1845",
+   "name": "1845 Cam jumper",
+   "detail": "holds the cams at start or at stop",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "operating-lever-1720",
+   "name": "1720 Operating lever",
+   "detail": "carries the push of the start button",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "connecting-lever-1840",
+   "name": "1840 Connecting lever",
+   "detail": "passes the push to the cams",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "operating-yoke-1841",
+   "name": "1841 Operating-lever yoke",
+   "detail": "",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "yoke-spring-1842",
+   "name": "1842 Operating-lever yoke spring",
+   "detail": "",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "hour-lever-1774",
+   "name": "1774 Hour-counter operating lever",
+   "detail": "its foot reaches through to the dial side",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "coupling-spring-1731",
+   "name": "1731 Coupling-yoke spring",
+   "detail": "",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "friction-spring-1735",
+   "name": "1735 Friction spring",
+   "detail": "steadies the runner",
+   "material": "steel",
+   "assembly": "bridges"
+  },
+  {
+   "id": "stem-bolt-1759",
+   "name": "1759 and 1752 Stem bolt and its hairpin spring",
+   "detail": "cock the hammer",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "eccentrics-1701",
+   "name": "1701 and 1702 Eccentrics",
+   "detail": "set how deep the coupling wheel meshes",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "chronograph-screws",
+   "name": "Chronograph screws",
+   "detail": "2033, 2243, 2354, 2355, 2544, 2545, 2548 and 2549",
+   "material": "steel",
+   "assembly": "chronograph"
+  },
+  {
+   "id": "bridge-1776",
+   "name": "1776 Dial-support bridge",
+   "detail": "",
+   "material": "brass",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "bridge-1775",
+   "name": "1775 Hour-counter bridge",
+   "detail": "",
+   "material": "brass",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "hour-runner-1788",
+   "name": "1788 Hour-counter runner",
+   "detail": "one turn in twelve hours",
+   "material": "brass",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "hour-hammer-1783",
+   "name": "1783 and 1784 Hour hammer and its lever",
+   "detail": "the reset button sends the hour counter to zero",
+   "material": "steel",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "hour-spring-1794",
+   "name": "1794 Hour-hammer spring",
+   "detail": "",
+   "material": "steel",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "stop-lever-1750",
+   "name": "1750 Stop lever",
+   "detail": "holds the hour counter when the chronograph is stopped",
+   "material": "steel",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "stop-spring-1793",
+   "name": "1793 Stop-lever spring",
+   "detail": "",
+   "material": "steel",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "switch-1779",
+   "name": "1779 Switch",
+   "detail": "passes the stroke of lever 1774 to the stop lever",
+   "material": "steel",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "hour-wheel-1231",
+   "name": "1231 and 1298 Hour wheel and its foil washer",
+   "detail": "48 teeth, carries the hour hand",
+   "material": "brass",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "cannon-pinion-1218",
+   "name": "1218 Cannon pinion",
+   "detail": "carries the minute hand",
+   "material": "steel",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "minute-wheel-1246",
+   "name": "1246 Minute wheel",
+   "detail": "36 teeth and a pinion of 12",
+   "material": "brass",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "setting-wheels-1113",
+   "name": "1113 Setting wheels",
+   "detail": "two, between the stem and the minute wheel",
+   "material": "steel",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "setting-lever-1109",
+   "name": "1109 Setting lever",
+   "detail": "locks into the stem's groove",
+   "material": "steel",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "yoke-1111",
+   "name": "1111 and 1112 Yoke and its hairpin spring",
+   "detail": "slide the pinion",
+   "material": "steel",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "setting-spring-1110",
+   "name": "1110 Setting-lever spring",
+   "detail": "a cover plate with the two clicks of the crown",
+   "material": "steel",
+   "assembly": "dial-works"
+  },
+  {
+   "id": "dial-side-screws",
+   "name": "Dial-side screws",
+   "detail": "2350, 2351, 2353, 2357 and 2504",
+   "material": "steel",
+   "assembly": "dial-works"
+  }
+ ],
+ "views": [
+  "above",
+  "below"
+ ],
+ "kv": 96,
+ "energy": null,
+ "viewBox": [
+  560,
+  640
+ ],
+ "pieces": 3942,
+ "ledger": 154,
+ "size": [
+  42.7,
+  81.3,
+  27.9
+ ]
+}

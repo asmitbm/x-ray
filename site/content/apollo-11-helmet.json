@@ -1,0 +1,779 @@
+{
+ "slug": "apollo-11-helmet",
+ "riso": {
+  "paper": "cream",
+  "parts": [
+   "earcups",
+   "earphones",
+   "microphones",
+   "amplifiers",
+   "boom-roots",
+   "booms",
+   "boom-tips",
+   "splice-block",
+   "resistors",
+   "strain-relief",
+   "carrier-wiring",
+   "nape-harness",
+   "pigtail",
+   "connector"
+  ]
+ },
+ "title": "Armstrong's Apollo 11 helmet",
+ "caption": "Neil Armstrong's Apollo 11 helmet as he wore it on the Moon: the pressure bubble, the visor assembly over it, the communications cap inside, and the suit's half of the neck ring. It is seen from his left, tipped six degrees toward you so the ring opens. The ear cups were traced from radiographs of two flown headsets with the same assembly number as his. The neck ring's pins, spring and vent connector come from a radiograph of Alan Shepard's suit, turned to the place they have on Armstrong's own ring. The bubble was measured from six views of John Young's helmet, the same type, solved together from marks they share, and its outline agrees to half a millimetre or better on average and 2.3 mm at worst. The pad behind his head, its air duct, the tabs and the feed port's place come from five photographs of Armstrong's own helmet and are good to about 4 mm. The visor assembly was measured from five views of his own. Its outline agrees to 1.6 mm or better on average and 5 at worst, because the cover is loose cloth. The collar hangs differently every time. His is the early pattern, with two visors, two side shades and no centre eyeshade. The microphones are in the ear cups: the booms are tubes that carry the voice to them. Estimated, because no picture shows them: how thick the red shell and the insulation are, the gap between the two visors, the inside of the lock, the slots that move the pins, the walls of the duct's inlet, how deep each part lies inside the ear cups, and the foam inside the pad. Tap to take it apart.",
+ "sources": [
+  {
+   "label": "space1.com, radiographs of two flown Apollo headsets, assembly 16536G, the number sewn into Armstrong's own cap: every part inside both ear cups",
+   "url": "https://space1.com/Artifacts/Apollo_Artifacts/FLOWN_Headset/flown_headset.html"
+  },
+  {
+   "label": "Smithsonian radiograph of Alan Shepard's Apollo 14 suit (Mark Avino and Roland Cunningham): the neck ring's locking pins, return spring, screws and vent connector",
+   "url": "https://airandspace.si.edu/multimedia-gallery/web11568-2010hjpg"
+  },
+  {
+   "label": "Smithsonian radiograph of an Apollo Phase I bubble helmet: how the dome, port and neck ring look on film, used for tone and not for layout",
+   "url": "https://airandspace.si.edu/multimedia-gallery/4856hjpg"
+  },
+  {
+   "label": "Smithsonian, Armstrong's pressure helmet, A19730040006",
+   "url": "https://airandspace.si.edu/collection-objects/helmet-pressure-bubble-armstrong-apollo-11-flown/nasm_A19730040006"
+  },
+  {
+   "label": "Smithsonian, John Young's Apollo 10 pressure helmet, A19731287001, the same type as Armstrong's: six turntable views solved together for the shape of the bubble",
+   "url": "https://airandspace.si.edu/collection-objects/helmet-pressure-bubble-young-apollo-10/nasm_A19731287001"
+  },
+  {
+   "label": "Smithsonian, Armstrong's lunar extravehicular visor assembly, A19730040001: five turntable views for the cover, seams, visors and shades",
+   "url": "https://airandspace.si.edu/collection-objects/visor-extravehicular-apollo-a7-l-apollo-11-armstrong-flown/nasm_A19730040001"
+  },
+  {
+   "label": "Smithsonian 3D, Neil Armstrong's space suit (© Smithsonian Institution): a few dozen measurements of the visor's arc, the cover and the suit ring; the curves here are our own and no scan data is included",
+   "url": "https://3d.si.edu/object/3d/armstrong-space-suit:d8c63ba6-4ebc-11ea-b77f-2e728ce88125"
+  },
+  {
+   "label": "Smithsonian, Armstrong's communications carrier, A19791774000 (CC0): cap panels, webbing, harness, booms, pigtail and connector",
+   "url": "https://airandspace.si.edu/collection-objects/headset-communications-carrier-armstrong-apollo-11/nasm_A19791774000"
+  },
+  {
+   "label": "Apollo Lunar Surface Journal, photographs of Armstrong's flown suit by Ulrich Lotzmann, Amy Young and Ron Ayrey: hinge, latch, base ring, neck ring, feed port, valsalva device, pad, vent duct and tabs",
+   "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11NAAFlownSuit.html"
+  },
+  {
+   "label": "NASA photograph of Armstrong walking out to the van on launch day, 16 July 1969: where his head and the ear cups sat inside the bubble",
+   "url": "https://commons.wikimedia.org/wiki/File:Neil_waves_to_well_wishers_on_the_way_out_to_the_transfer_van.jpg"
+  },
+  {
+   "label": "NASA photograph of Armstrong at the van on 3 July 1969, seen from his right: the second view that fixes the head and the boom root",
+   "url": "https://commons.wikimedia.org/wiki/File:Armstrong_(leading),_Collins,_and_Aldrin_make_their_way_to_the_transfer_van,_probably_for_a_Countdown_Demonstration_Test.jpg"
+  },
+  {
+   "label": "NASA, Apollo Operations Handbook, Extravehicular Mobility Unit, CSD-A-789: parts, materials, layers of the cover, latching sequence",
+   "url": "https://www.lpi.usra.edu/lunar/documents/NASA%20TM-X-69516.pdf"
+  },
+  {
+   "label": "David Clark Company for NASA, Apollo communications carrier final report, 1970: two microphones and six earphones a cup, amplifiers, splice block, drawings",
+   "url": "https://ntrs.nasa.gov/citations/19710001788"
+  },
+  {
+   "label": "NASA, Optical properties of the Apollo helmet and visors, 1969: bubble wall 1.78 mm on average, gold coating",
+   "url": "https://ntrs.nasa.gov/api/citations/19690013625/downloads/19690013625.pdf"
+  },
+  {
+   "label": "collectSPACE, Mounting the A7L neck ring: owners' measurements of a suit ring (27.9 mm high) and of a bubble with its ring (830 g)",
+   "url": "http://www.collectspace.com/ubb/Forum14/HTML/001947.html"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "front",
+   "label": "Collar flap, latch and front arms, opened first"
+  },
+  {
+   "id": "cover",
+   "label": "Thermal cover and collar"
+  },
+  {
+   "id": "shell",
+   "label": "Visor shell and hinges"
+  },
+  {
+   "id": "visors",
+   "label": "Visors and side shades"
+  },
+  {
+   "id": "helmet",
+   "label": "Pressure helmet"
+  },
+  {
+   "id": "carrier",
+   "label": "Communications carrier"
+  },
+  {
+   "id": "suit-ring",
+   "label": "Suit locking ring"
+  }
+ ],
+ "parts": [
+  {
+   "id": "collar-flap",
+   "name": "Collar flap",
+   "detail": "closes the collar from the wearer's left across to the right",
+   "material": "beta cloth",
+   "assembly": "front"
+  },
+  {
+   "id": "neck-roll",
+   "name": "Neck roll",
+   "detail": "two foam rolls in white twill under the visor, split at the centre",
+   "material": "beta cloth",
+   "assembly": "front"
+  },
+  {
+   "id": "front-arms",
+   "name": "Front arms",
+   "detail": "the red shell's base ring, lapped at the front so it springs apart to pass the bubble",
+   "material": "polycarbonate",
+   "assembly": "front"
+  },
+  {
+   "id": "latch-strap",
+   "name": "Latch strap",
+   "detail": "12 mm stainless band with two rivets and a hook at its end",
+   "material": "steel",
+   "assembly": "front"
+  },
+  {
+   "id": "latch",
+   "name": "Latch",
+   "detail": "over-centre lever on a base plate with three rivets, on the wearer's right",
+   "material": "steel",
+   "assembly": "front"
+  },
+  {
+   "id": "lanyard",
+   "name": "Lanyard",
+   "detail": "blue 4 mm braid from the lever to the flap",
+   "material": "nylon",
+   "assembly": "front"
+  },
+  {
+   "id": "side-boots",
+   "name": "Side boots",
+   "detail": "black rubber over the joint between arm and shell",
+   "material": "rubber",
+   "assembly": "front"
+  },
+  {
+   "id": "cover",
+   "name": "Cover",
+   "detail": "Teflon-coated beta cloth over the crown, sides and back",
+   "material": "beta cloth",
+   "assembly": "cover"
+  },
+  {
+   "id": "cover-insulation",
+   "name": "Insulation",
+   "detail": "seven aluminised films and six Dacron spacers (1.2 mm in all, estimated)",
+   "material": "polyester",
+   "assembly": "cover"
+  },
+  {
+   "id": "cover-liner",
+   "name": "Liner",
+   "detail": "thin white cloth against the shell",
+   "material": "beta cloth",
+   "assembly": "cover"
+  },
+  {
+   "id": "binding",
+   "name": "Binding",
+   "detail": "twill roll round the face opening",
+   "material": "beta cloth",
+   "assembly": "cover"
+  },
+  {
+   "id": "cover-seams",
+   "name": "Seams",
+   "detail": "doubled cloth, 8 to 10 mm wide",
+   "material": "beta cloth",
+   "assembly": "cover"
+  },
+  {
+   "id": "stitching",
+   "name": "Stitching",
+   "detail": "coated glass thread, one or two rows to a seam",
+   "material": "PTFE",
+   "assembly": "cover"
+  },
+  {
+   "id": "collar",
+   "name": "Collar",
+   "detail": "cloth and insulation hanging over the neck ring, open at the front",
+   "material": "beta cloth",
+   "assembly": "cover"
+  },
+  {
+   "id": "velcro",
+   "name": "Velcro",
+   "detail": "patch that holds the flap",
+   "material": "polyester",
+   "assembly": "cover"
+  },
+  {
+   "id": "cover-label",
+   "name": "Cover label",
+   "detail": "sewn inside the collar at the back",
+   "material": "beta cloth",
+   "assembly": "cover"
+  },
+  {
+   "id": "leva-shell",
+   "name": "Shell",
+   "detail": "red polycarbonate over crown, sides and back, with a floor that steps in to the base ring (2.8 mm wall estimated)",
+   "material": "polycarbonate",
+   "assembly": "shell"
+  },
+  {
+   "id": "rim-pads",
+   "name": "Rim pads",
+   "detail": "three black rubber blocks between the base ring and the bubble",
+   "material": "rubber",
+   "assembly": "shell"
+  },
+  {
+   "id": "hub-flange",
+   "name": "Hinge flanges",
+   "detail": "45 mm discs with six notches, against the shell",
+   "material": "aluminium",
+   "assembly": "shell"
+  },
+  {
+   "id": "hub-sleeve",
+   "name": "Hinge sleeves",
+   "detail": "bushings the visors turn on, dished for the bolt",
+   "material": "aluminium",
+   "assembly": "shell"
+  },
+  {
+   "id": "friction-washers",
+   "name": "Friction washers",
+   "detail": "five cork rings a side, one pair split by a metal shim",
+   "material": "cork",
+   "assembly": "shell"
+  },
+  {
+   "id": "slip-washers",
+   "name": "Slip washers",
+   "detail": "five white PTFE rings a side",
+   "material": "PTFE",
+   "assembly": "shell"
+  },
+  {
+   "id": "visor-ears",
+   "name": "Ears",
+   "detail": "the shade, sun visor and protective visor, in that order from outside",
+   "material": "fibreglass",
+   "assembly": "shell"
+  },
+  {
+   "id": "hub-bolts",
+   "name": "Hinge bolts",
+   "detail": "knurled socket heads in the sleeve's dish",
+   "material": "steel",
+   "assembly": "shell"
+  },
+  {
+   "id": "lock-wire",
+   "name": "Lock wire",
+   "detail": "twisted pair from each bolt head to the dish",
+   "material": "steel",
+   "assembly": "shell"
+  },
+  {
+   "id": "hinge-brackets",
+   "name": "Hinge brackets",
+   "detail": "pear-shaped plates that carry the hinges",
+   "material": "aluminium",
+   "assembly": "shell"
+  },
+  {
+   "id": "bracket-pads",
+   "name": "Bracket pads",
+   "detail": "4 mm black foam rubber facing the bubble",
+   "material": "foam",
+   "assembly": "shell"
+  },
+  {
+   "id": "angle-brackets",
+   "name": "Angle brackets",
+   "detail": "folded plates from the hinge out to the shell; the left one is short, to clear the feed port",
+   "material": "aluminium",
+   "assembly": "shell"
+  },
+  {
+   "id": "bracket-screws",
+   "name": "Bracket screws",
+   "detail": "four screws and two brass eyelets a side",
+   "material": "steel",
+   "assembly": "shell"
+  },
+  {
+   "id": "sun-visor",
+   "name": "Sun visor",
+   "detail": "1.6 mm polysulfone; its gold is a tenth of a micron thick and does not show",
+   "material": "polysulfone",
+   "assembly": "visors"
+  },
+  {
+   "id": "sun-visor-lip",
+   "name": "Sun visor lip",
+   "detail": "white fibreglass under the lower edge, with a wide tab in front",
+   "material": "fibreglass",
+   "assembly": "visors"
+  },
+  {
+   "id": "protective-visor",
+   "name": "Protective visor",
+   "detail": "1.7 mm clear polycarbonate between the gold visor and the bubble",
+   "material": "polycarbonate",
+   "assembly": "visors"
+  },
+  {
+   "id": "stiffener",
+   "name": "Protective visor lip",
+   "detail": "fibreglass, with a tab each side",
+   "material": "fibreglass",
+   "assembly": "visors"
+  },
+  {
+   "id": "visor-border",
+   "name": "Black border",
+   "detail": "enamel along the protective visor's lower edge",
+   "material": "plastic",
+   "assembly": "visors"
+  },
+  {
+   "id": "light-seal",
+   "name": "Light seal",
+   "detail": "black strip between the two lips",
+   "material": "silicone rubber",
+   "assembly": "visors"
+  },
+  {
+   "id": "side-shades",
+   "name": "Side shades",
+   "detail": "two fibreglass quarter panels, stowed back under the shell (how far back is estimated)",
+   "material": "fibreglass",
+   "assembly": "visors"
+  },
+  {
+   "id": "shade-tabs",
+   "name": "Shade tabs",
+   "detail": "finger tabs that stand out past the binding",
+   "material": "fibreglass",
+   "assembly": "visors"
+  },
+  {
+   "id": "bubble",
+   "name": "Pressure bubble",
+   "detail": "one piece of 2 mm polycarbonate, 324 mm deep and 257 mm wide",
+   "material": "polycarbonate",
+   "assembly": "helmet"
+  },
+  {
+   "id": "bubble-foot",
+   "name": "Bubble foot",
+   "detail": "thickened base, bonded into the ring",
+   "material": "polycarbonate",
+   "assembly": "helmet"
+  },
+  {
+   "id": "sealant-bead",
+   "name": "Sealant bead",
+   "detail": "white silicone round the foot",
+   "material": "silicone rubber",
+   "assembly": "helmet"
+  },
+  {
+   "id": "helmet-ring",
+   "name": "Helmet ring",
+   "detail": "red aluminium, grooved for the locking pins, with the vent slot at the back left",
+   "material": "aluminium",
+   "assembly": "helmet"
+  },
+  {
+   "id": "feed-gaskets",
+   "name": "Feed port gaskets",
+   "detail": "silicone outside and inside the wall, and the orange lip seal",
+   "material": "silicone rubber",
+   "assembly": "helmet"
+  },
+  {
+   "id": "feed-port",
+   "name": "Feed port",
+   "detail": "outer body with three bayonet slots and the drink probe's cone",
+   "material": "aluminium",
+   "assembly": "helmet"
+  },
+  {
+   "id": "feed-plate",
+   "name": "Feed port plate",
+   "detail": "steel ring under the screws (0.8 mm thickness estimated)",
+   "material": "steel",
+   "assembly": "helmet"
+  },
+  {
+   "id": "feed-dome",
+   "name": "Feed port dome",
+   "detail": "blue inner cover, 30 mm across",
+   "material": "aluminium",
+   "assembly": "helmet"
+  },
+  {
+   "id": "feed-valve",
+   "name": "Feed port flap",
+   "detail": "sprung door that closes behind the probe",
+   "material": "steel",
+   "assembly": "helmet"
+  },
+  {
+   "id": "feed-screws",
+   "name": "Feed port screws",
+   "detail": "six slotted screws and three locating pins",
+   "material": "steel",
+   "assembly": "helmet"
+  },
+  {
+   "id": "port-cap",
+   "name": "Feed port cover",
+   "detail": "48 mm, with three ribbed finger grips and a plug for the hole",
+   "material": "aluminium",
+   "assembly": "helmet"
+  },
+  {
+   "id": "cap-pins",
+   "name": "Cover pins",
+   "detail": "three steel pins for the bayonet",
+   "material": "steel",
+   "assembly": "helmet"
+  },
+  {
+   "id": "cap-velcro",
+   "name": "Cover disc",
+   "detail": "Velcro pile",
+   "material": "polyester",
+   "assembly": "helmet"
+  },
+  {
+   "id": "valsalva",
+   "name": "Valsalva slide",
+   "detail": "curved aluminium rail on the ring, 39 degrees left of centre",
+   "material": "aluminium",
+   "assembly": "helmet"
+  },
+  {
+   "id": "nose-block",
+   "name": "Nose block",
+   "detail": "two silicone lobes he pressed his nose against to clear his ears",
+   "material": "silicone rubber",
+   "assembly": "helmet"
+  },
+  {
+   "id": "valsalva-screws",
+   "name": "Valsalva screws",
+   "detail": "four, slotted",
+   "material": "steel",
+   "assembly": "helmet"
+  },
+  {
+   "id": "valsalva-release",
+   "name": "Valsalva release",
+   "detail": "ribbed red button",
+   "material": "aluminium",
+   "assembly": "helmet"
+  },
+  {
+   "id": "vent-duct",
+   "name": "Vent duct",
+   "detail": "pressed blue horseshoe glued to the bubble; carries oxygen from the ring up over the head",
+   "material": "aluminium",
+   "assembly": "helmet"
+  },
+  {
+   "id": "duct-glue",
+   "name": "Duct glue",
+   "detail": "silicone bead round the window and the right foot",
+   "material": "silicone rubber",
+   "assembly": "helmet"
+  },
+  {
+   "id": "vent-tabs",
+   "name": "Vent tabs",
+   "detail": "13 riveted spacers that hold the slot open where oxygen leaves",
+   "material": "aluminium",
+   "assembly": "helmet"
+  },
+  {
+   "id": "duct-inlet",
+   "name": "Duct inlet",
+   "detail": "funnel over the vent slot (its walls estimated)",
+   "material": "aluminium",
+   "assembly": "helmet"
+  },
+  {
+   "id": "vent-foam",
+   "name": "Pad foam",
+   "detail": "polyurethane behind the head",
+   "material": "foam",
+   "assembly": "helmet"
+  },
+  {
+   "id": "pad-cloth",
+   "name": "Pad cover",
+   "detail": "white beta cloth folded over a thin rim",
+   "material": "beta cloth",
+   "assembly": "helmet"
+  },
+  {
+   "id": "pad-thread",
+   "name": "Pad stitching",
+   "detail": "a tall arched panel and a row along the edge",
+   "material": "polyester",
+   "assembly": "helmet"
+  },
+  {
+   "id": "cap-sides",
+   "name": "Cap sides",
+   "detail": "brown nylon with a pocket over each ear cup",
+   "material": "nylon",
+   "assembly": "carrier"
+  },
+  {
+   "id": "cap-centre",
+   "name": "Cap centre",
+   "detail": "cream mesh from forehead to nape",
+   "material": "polyester",
+   "assembly": "carrier"
+  },
+  {
+   "id": "cap-bands",
+   "name": "Cross bands",
+   "detail": "three of 16 mm brown webbing",
+   "material": "polyester",
+   "assembly": "carrier"
+  },
+  {
+   "id": "cap-seams",
+   "name": "Cap seams",
+   "detail": "bound edges and their thread",
+   "material": "nylon",
+   "assembly": "carrier"
+  },
+  {
+   "id": "zips",
+   "name": "Zips",
+   "detail": "one behind each ear cup, coil teeth and a brass slider",
+   "material": "brass",
+   "assembly": "carrier"
+  },
+  {
+   "id": "earcups",
+   "name": "Ear cups",
+   "detail": "silicone, hollowed for the ear, with a port at the bottom of the hollow",
+   "material": "silicone rubber",
+   "assembly": "carrier"
+  },
+  {
+   "id": "earphones",
+   "name": "Earphones",
+   "detail": "six 8 mm drivers in each cup, in two rows either side of a sound channel",
+   "material": "steel",
+   "assembly": "carrier"
+  },
+  {
+   "id": "microphones",
+   "name": "Microphones",
+   "detail": "two in each cup, at the root of the boom",
+   "material": "steel",
+   "assembly": "carrier"
+  },
+  {
+   "id": "amplifiers",
+   "name": "Amplifiers",
+   "detail": "transformer, capacitors, transistors and terminal strip in each cup",
+   "material": "copper",
+   "assembly": "carrier"
+  },
+  {
+   "id": "boom-roots",
+   "name": "Boom roots",
+   "detail": "silicone blocks with a sound passage to each microphone",
+   "material": "silicone rubber",
+   "assembly": "carrier"
+  },
+  {
+   "id": "booms",
+   "name": "Booms",
+   "detail": "hollow tubes that carry sound, with a wire inside that holds the bend",
+   "material": "nylon",
+   "assembly": "carrier"
+  },
+  {
+   "id": "boom-tips",
+   "name": "Boom tips",
+   "detail": "metal caps with 19 holes, in Velcro sleeves",
+   "material": "aluminium",
+   "assembly": "carrier"
+  },
+  {
+   "id": "splice-block",
+   "name": "Splice block",
+   "detail": "metal-walled box in the right cup where every wire meets",
+   "material": "aluminium",
+   "assembly": "carrier"
+  },
+  {
+   "id": "resistors",
+   "name": "Resistors",
+   "detail": "bridging resistors and the 8 dB attenuator",
+   "material": "plastic",
+   "assembly": "carrier"
+  },
+  {
+   "id": "strain-relief",
+   "name": "Strain relief",
+   "detail": "steel cable loop in a black rubber boot",
+   "material": "rubber",
+   "assembly": "carrier"
+  },
+  {
+   "id": "carrier-wiring",
+   "name": "Carrier wiring",
+   "detail": "eight shielded cables in the right cup, three across the nape to the left, 14 wires down",
+   "material": "copper",
+   "assembly": "carrier"
+  },
+  {
+   "id": "nape-harness",
+   "name": "Nape harness",
+   "detail": "brown cloth sleeve with the three cables to the left cup",
+   "material": "nylon",
+   "assembly": "carrier"
+  },
+  {
+   "id": "pigtail",
+   "name": "Pigtail",
+   "detail": "brown cloth sleeve down to the connector",
+   "material": "nylon",
+   "assembly": "carrier"
+  },
+  {
+   "id": "connector",
+   "name": "Connector",
+   "detail": "21 contacts in two rows, aluminium shell; it mates with the suit's harness",
+   "material": "aluminium",
+   "assembly": "carrier"
+  },
+  {
+   "id": "chin-strap",
+   "name": "Chin strap",
+   "detail": "twin cords, padded cup, two snaps and a cam buckle",
+   "material": "steel",
+   "assembly": "carrier"
+  },
+  {
+   "id": "locking-ring",
+   "name": "Locking ring",
+   "detail": "red aluminium, turns to draw the pins (its slots estimated)",
+   "material": "aluminium",
+   "assembly": "suit-ring"
+  },
+  {
+   "id": "suit-ring",
+   "name": "Suit ring",
+   "detail": "blue aluminium, the fixed half of the joint",
+   "material": "aluminium",
+   "assembly": "suit-ring"
+  },
+  {
+   "id": "locking-pins",
+   "name": "Locking pins",
+   "detail": "eight steel pins, 45 degrees apart, with bevelled tips",
+   "material": "steel",
+   "assembly": "suit-ring"
+  },
+  {
+   "id": "return-spring",
+   "name": "Return spring",
+   "detail": "46 turns at the right rear, held by two screws",
+   "material": "steel",
+   "assembly": "suit-ring"
+  },
+  {
+   "id": "lock-block",
+   "name": "Lock block",
+   "detail": "stands on the front of the ring, with a stop beside it",
+   "material": "aluminium",
+   "assembly": "suit-ring"
+  },
+  {
+   "id": "lock",
+   "name": "Lock",
+   "detail": "gold ribbed button, its spring and catch (inside estimated)",
+   "material": "steel",
+   "assembly": "suit-ring"
+  },
+  {
+   "id": "neck-seal",
+   "name": "Neck seal",
+   "detail": "silicone lip the helmet presses into",
+   "material": "silicone rubber",
+   "assembly": "suit-ring"
+  },
+  {
+   "id": "vent-connector",
+   "name": "Vent connector",
+   "detail": "block with a kidney-shaped port, four screws and a flat tube",
+   "material": "aluminium",
+   "assembly": "suit-ring"
+  },
+  {
+   "id": "vent-gasket",
+   "name": "Vent gasket",
+   "detail": "double silicone lip round the port",
+   "material": "silicone rubber",
+   "assembly": "suit-ring"
+  },
+  {
+   "id": "bladder-edge",
+   "name": "Bladder edge",
+   "detail": "the suit's rubber layer, clamped to the ring",
+   "material": "rubber",
+   "assembly": "suit-ring"
+  },
+  {
+   "id": "clamp",
+   "name": "Clamp",
+   "detail": "stainless band with its screw",
+   "material": "steel",
+   "assembly": "suit-ring"
+  }
+ ],
+ "views": [
+  "profile",
+  "elevation"
+ ],
+ "kv": 50,
+ "energy": null,
+ "viewBox": [
+  600,
+  520
+ ],
+ "pieces": 5136,
+ "ledger": 65,
+ "size": [
+  347.2,
+  401.6,
+  406
+ ]
+}

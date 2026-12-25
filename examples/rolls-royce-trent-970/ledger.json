@@ -1,0 +1,1553 @@
+{
+ "frame": "Millimetres. x = distance aft of the spinner tip, less 790; y to the engine's right; z up. The research files use xe (aft of the spinner tip), degrees clockwise from the top seen from the rear, and radius from the shaft.",
+ "tolerance": {
+  "touch": 4,
+  "sunk": 12,
+  "reason": "The section drawing is good to about 4 mm. The photographs place a pipe to about 16 mm on the core (half of 22 check points; 90% within 32) and about 30 mm on the fan case, so two traced neighbours may sit up to 12 mm into each other before it counts as a clash."
+ },
+ "seated": [
+  {
+   "pair": [
+    "fan-blades",
+    "fan-disc"
+   ],
+   "why": "blade roots sit in the disc's dovetail slots"
+  },
+  {
+   "pair": [
+    "mounts",
+    "intermediate-case"
+   ],
+   "why": "the thrust link lugs are part of the case"
+  },
+  {
+   "pair": [
+    "gearbox",
+    "breather"
+   ],
+   "why": "the breather plugs into the back of the gearbox"
+  },
+  {
+   "pair": [
+    "gearbox",
+    "fan-case"
+   ],
+   "why": "the radial drive shaft passes through its hole in the case"
+  },
+  {
+   "pair": [
+    "fuel-filter",
+    "fuel-pipes"
+   ],
+   "why": "the bypass valve sits in the pipe"
+  },
+  {
+   "pair": [
+    "fan-case",
+    "pylon-panels"
+   ],
+   "why": "three bearing pipes pass through the rear of the case in bulkhead tubes"
+  },
+  {
+   "pair": [
+    "cabin-bleed",
+    "intermediate-case"
+   ],
+   "why": "the IP8 air offtake is a port in the case"
+  },
+  {
+   "pair": [
+    "borescope-ports",
+    "turbine-cases"
+   ],
+   "why": "borescope plugs screw into the case"
+  },
+  {
+   "pair": [
+    "bearing-oil-pipes",
+    "front-bearing-housing"
+   ],
+   "why": "the front bearing pipes run down inside the hollow inlet stators"
+  },
+  {
+   "pair": [
+    "breather",
+    "drains-mast"
+   ],
+   "why": "the breather's outlet pipe ends inside the drains collector"
+  }
+ ],
+ "entries": [
+  {
+   "key": "length",
+   "value": 5477.5,
+   "tol": 1,
+   "source": "EASA type certificate E.012: spinner tip to plug mount flange",
+   "check": {
+    "distance": [
+     "length.tip",
+     "length.flange"
+    ]
+   }
+  },
+  {
+   "key": "fan.diameter",
+   "value": 2950,
+   "tol": 2,
+   "source": "EASA type certificate E.012",
+   "check": {
+    "distance": [
+     "fan.tipTop",
+     "fan.tipBottom"
+    ]
+   },
+   "parts": [
+    "fan-blades"
+   ]
+  },
+  {
+   "key": "nacelle.length",
+   "value": 8390,
+   "tol": 1,
+   "source": "Airbus A380 Aircraft Characteristics, fig. 2-12-0",
+   "check": {
+    "distance": [
+     "nacelle.lip",
+     "nacelle.plug"
+    ]
+   }
+  },
+  {
+   "key": "nacelle.diameter",
+   "value": 3880,
+   "tol": 1,
+   "source": "Airbus A380 Aircraft Characteristics, fig. 2-12-0",
+   "check": {
+    "distance": [
+     "nacelle.top",
+     "nacelle.bottom"
+    ]
+   }
+  },
+  {
+   "key": "inlet.highlight",
+   "value": 3280,
+   "tol": 20,
+   "source": "Airbus A380 Aircraft Characteristics, fig. 2-12-0",
+   "check": {
+    "distance": [
+     "inlet.top",
+     "inlet.bottom"
+    ]
+   }
+  },
+  {
+   "key": "spinner.tip",
+   "value": -790,
+   "tol": 4,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "spinner",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "inlet.front",
+   "value": -1630,
+   "tol": 4,
+   "source": "Airbus A380 Aircraft Characteristics, fig. 2-12-0: nose cowl 1.63 m",
+   "check": {
+    "part": "inlet",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "exhaust.rear",
+   "value": 6760,
+   "tol": 14,
+   "source": "Airbus A380 Aircraft Characteristics, fig. 2-12-0: nozzle and plug 2.19 m aft of the reverser",
+   "check": {
+    "part": "exhaust",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "fan-cowl-left.rear",
+   "value": 2180,
+   "tol": 6,
+   "source": "Airbus A380 Aircraft Characteristics, fig. 2-12-0: fan cowl 2.18 m",
+   "check": {
+    "part": "fan-cowl-left",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "reverser-left.rear",
+   "value": 4570,
+   "tol": 4,
+   "source": "Airbus A380 Aircraft Characteristics, fig. 2-12-0: reverser 2.39 m",
+   "check": {
+    "part": "reverser-left",
+    "within": [
+     4470,
+     -1000,
+     -60,
+     4540,
+     1000,
+     60
+    ],
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "fan-cowl-right.rear",
+   "value": 2180,
+   "tol": 6,
+   "source": "Airbus A380 Aircraft Characteristics, fig. 2-12-0: fan cowl 2.18 m",
+   "check": {
+    "part": "fan-cowl-right",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "reverser-right.rear",
+   "value": 4570,
+   "tol": 4,
+   "source": "Airbus A380 Aircraft Characteristics, fig. 2-12-0: reverser 2.39 m",
+   "check": {
+    "part": "reverser-right",
+    "within": [
+     4470,
+     -1000,
+     -60,
+     4540,
+     1000,
+     60
+    ],
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "bearing.lp-front",
+   "value": 775,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "bearings",
+    "within": [
+     751,
+     -30,
+     -30,
+     799,
+     30,
+     30
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "bearing.ip-front",
+   "value": 989,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "bearings",
+    "within": [
+     965,
+     -30,
+     -30,
+     1013,
+     30,
+     30
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "bearing.lp-location",
+   "value": 1970,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "bearings",
+    "within": [
+     1946,
+     -30,
+     -30,
+     1994,
+     30,
+     30
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "bearing.ip-location",
+   "value": 2077,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "bearings",
+    "within": [
+     2053,
+     -30,
+     -30,
+     2101,
+     30,
+     30
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "bearing.hp-location",
+   "value": 2293,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "bearings",
+    "within": [
+     2269,
+     -30,
+     -30,
+     2317,
+     30,
+     30
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "bearing.hp-rear",
+   "value": 3348,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "bearings",
+    "within": [
+     3324,
+     -30,
+     -30,
+     3372,
+     30,
+     30
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "bearing.ip-rear",
+   "value": 3418,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "bearings",
+    "within": [
+     3394,
+     -30,
+     -30,
+     3442,
+     30,
+     30
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "bearing.lp-rear",
+   "value": 4215,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "bearings",
+    "within": [
+     4191,
+     -30,
+     -30,
+     4239,
+     30,
+     30
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "fan-disc.front",
+   "value": 92,
+   "tol": 6,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "fan-disc",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "fan-disc.diameter",
+   "value": 866,
+   "tol": 12,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "fan-disc",
+    "what": "size",
+    "axis": 2
+   }
+  },
+  {
+   "key": "lp-shaft.rear",
+   "value": 4292,
+   "tol": 8,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "lp-shaft",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "ip-shaft.front",
+   "value": 974,
+   "tol": 6,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "ip-shaft",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "ip-shaft.rear",
+   "value": 3537.5,
+   "tol": 6,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "ip-shaft",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "ip-shaft.diameter",
+   "value": 452,
+   "tol": 12,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "ip-shaft",
+    "what": "size",
+    "axis": 2
+   }
+  },
+  {
+   "key": "hp-shaft.rear",
+   "value": 3046,
+   "tol": 8,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "hp-shaft",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "combustion-case.front",
+   "value": 2649.5,
+   "tol": 12,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "combustion-case",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "combustion-case.rear",
+   "value": 3200,
+   "tol": 12,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "combustion-case",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "combustion-case.diameter",
+   "value": 995.4,
+   "tol": 24,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "combustion-case",
+    "what": "size",
+    "axis": 2
+   }
+  },
+  {
+   "key": "tail-bearing-housing.rear",
+   "value": 4688.4,
+   "tol": 8,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "tail-bearing-housing",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "combustor.front",
+   "value": 2850.1,
+   "tol": 8,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "combustor",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "combustor.rear",
+   "value": 3100.3,
+   "tol": 8,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "combustor",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "intermediate-case.rear",
+   "value": 2390.2,
+   "tol": 26,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "intermediate-case",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "front-bearing-housing.front",
+   "value": 469.1,
+   "tol": 60,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "front-bearing-housing",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "core-fairings.front",
+   "value": 1033.7,
+   "tol": 8,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "core-fairings",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "core-fairings.rear",
+   "value": 1710.2,
+   "tol": 8,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "core-fairings",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "core-fairings.diameter",
+   "value": 1773.6,
+   "tol": 16,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "core-fairings",
+    "what": "size",
+    "axis": 2
+   }
+  },
+  {
+   "key": "ip-compressor-case.rear",
+   "value": 2130.8,
+   "tol": 16,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "ip-compressor-case",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "hp-compressor.rear",
+   "value": 3041,
+   "tol": 8,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "hp-compressor",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "hp-compressor-case.front",
+   "value": 2305.8,
+   "tol": 12,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "hp-compressor-case",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "hp-compressor-case.rear",
+   "value": 2800.3,
+   "tol": 12,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "hp-compressor-case",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "hp-compressor-case.diameter",
+   "value": 940.4,
+   "tol": 24,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "hp-compressor-case",
+    "what": "size",
+    "axis": 2
+   }
+  },
+  {
+   "key": "turbine-bearing-support.front",
+   "value": 3205,
+   "tol": 40,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "turbine-bearing-support",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "turbine-bearing-support.rear",
+   "value": 3517,
+   "tol": 40,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "turbine-bearing-support",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "ip-compressor.blade-tips",
+   "value": 1150,
+   "tol": 20,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "ip-compressor",
+    "what": "size",
+    "axis": 2
+   }
+  },
+  {
+   "key": "outlet-guide-vanes.front",
+   "value": 882,
+   "tol": 12,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "outlet-guide-vanes",
+    "what": "min",
+    "axis": 0
+   },
+   "parts": [
+    "outlet-guide-vanes"
+   ]
+  },
+  {
+   "key": "inlet-vanes.front",
+   "value": 1090,
+   "tol": 40,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "inlet-vanes",
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "vane-actuation.ring-1",
+   "value": 1246,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "vane-actuation",
+    "within": [
+     1234,
+     -20,
+     -20,
+     1258,
+     20,
+     20
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "vane-actuation.ring-2",
+   "value": 1422,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "vane-actuation",
+    "within": [
+     1410,
+     -20,
+     -20,
+     1434,
+     20,
+     20
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "vane-actuation.ring-3",
+   "value": 1472,
+   "tol": 3,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "vane-actuation",
+    "within": [
+     1460,
+     -20,
+     -20,
+     1484,
+     20,
+     20
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "hp-turbine.tip",
+   "value": 848,
+   "tol": 40,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "hp-turbine",
+    "within": [
+     3110,
+     -20,
+     -20,
+     3210,
+     20,
+     20
+    ],
+    "what": "size",
+    "axis": 2
+   }
+  },
+  {
+   "key": "lp-turbine.last-blade",
+   "value": 4246,
+   "tol": 14,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "lp-turbine",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "turbine-cases.diameter",
+   "value": 1902,
+   "tol": 16,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "turbine-cases",
+    "what": "size",
+    "axis": 2
+   }
+  },
+  {
+   "key": "ip-turbine.disc",
+   "value": 3412,
+   "tol": 14,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length; ATSB gives the disc's mass as about 163 kg and the traced shape comes to 162.7",
+   "check": {
+    "part": "ip-turbine",
+    "within": [
+     3390,
+     -20,
+     -20,
+     3435,
+     20,
+     20
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "eec.centre",
+   "value": [
+    1220,
+    -1619,
+    583
+   ],
+   "tol": 60,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras; Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80: 10 o'clock",
+   "check": {
+    "part": "eec",
+    "within": [
+     950,
+     -1889,
+     313,
+     1490,
+     -1349,
+     853
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "monitoring-unit.centre",
+   "value": [
+    486,
+    -1554,
+    775
+   ],
+   "tol": 40,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "monitoring-unit",
+    "within": [
+     343.5,
+     -1696.5,
+     632.5,
+     628.5,
+     -1411.5,
+     917.5
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "scavenge-filter.centre",
+   "value": [
+    1440,
+    1682,
+    -230
+   ],
+   "tol": 60,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "scavenge-filter",
+    "within": [
+     1281,
+     1523,
+     -389,
+     1599,
+     1841,
+     -71
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "fuel-oil-heat-exchanger.centre",
+   "value": [
+    1432,
+    1442,
+    -995
+   ],
+   "tol": 60,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "fuel-oil-heat-exchanger",
+    "within": [
+     1187,
+     1197,
+     -1240,
+     1677,
+     1687,
+     -750
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "generator-cooler.centre",
+   "value": [
+    1720,
+    -1118,
+    -1380
+   ],
+   "tol": 60,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras; Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80: left side of the rear case",
+   "check": {
+    "part": "generator-cooler",
+    "within": [
+     1370,
+     -1468,
+     -1730,
+     2070,
+     -768,
+     -1030
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "fuel-filter.centre",
+   "value": [
+    1058,
+    1428,
+    -1015
+   ],
+   "tol": 60,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "fuel-filter",
+    "within": [
+     835.5,
+     1205.5,
+     -1237.5,
+     1280.5,
+     1650.5,
+     -792.5
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "drains-tank.centre",
+   "value": [
+    1480,
+    996,
+    -1252
+   ],
+   "tol": 40,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras; Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80: lower right, between the heat exchanger and the metering unit",
+   "check": {
+    "part": "drains-tank",
+    "within": [
+     1357.5,
+     873.5,
+     -1374.5,
+     1602.5,
+     1118.5,
+     -1129.5
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "oil-tank.centre",
+   "value": [
+    1200,
+    1647,
+    -380
+   ],
+   "tol": 70,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "oil-tank",
+    "within": [
+     770,
+     1217,
+     -810,
+     1630,
+     2077,
+     50
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "hydraulic-filters.damper",
+   "value": [
+    630,
+    1534,
+    -985
+   ],
+   "tol": 50,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "hydraulic-filters",
+    "within": [
+     561,
+     1465,
+     -1054,
+     699,
+     1603,
+     -916
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "pylon-panels.electrical",
+   "value": [
+    1170,
+    -484,
+    1583
+   ],
+   "tol": 60,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras; Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80: 18 connectors",
+   "check": {
+    "part": "pylon-panels",
+    "within": [
+     820,
+     -834,
+     1233,
+     1520,
+     -134,
+     1933
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "step-aside-gearbox.centre",
+   "value": [
+    2140,
+    0,
+    -680
+   ],
+   "tol": 40,
+   "source": "Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length",
+   "check": {
+    "part": "step-aside-gearbox",
+    "within": [
+     1980,
+     -160,
+     -840,
+     2300,
+     160,
+     -520
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "hydro-mechanical-unit.centre",
+   "value": [
+    1598,
+    648,
+    -1512
+   ],
+   "tol": 40,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "hydro-mechanical-unit",
+    "within": [
+     1418,
+     468,
+     -1692,
+     1778,
+     828,
+     -1332
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "ignition-units.centre",
+   "value": [
+    1410,
+    -1560,
+    -332
+   ],
+   "tol": 40,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "ignition-units",
+    "within": [
+     1285,
+     -1685,
+     -457,
+     1535,
+     -1435,
+     -207
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "hydraulic-pumps.right",
+   "value": [
+    810,
+    405,
+    -1753
+   ],
+   "tol": 40,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "hydraulic-pumps",
+    "within": [
+     615,
+     210,
+     -1948,
+     1005,
+     600,
+     -1558
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "hydraulic-pumps.left",
+   "value": [
+    770,
+    -687,
+    -1659
+   ],
+   "tol": 40,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "hydraulic-pumps",
+    "within": [
+     565,
+     -892,
+     -1864,
+     975,
+     -482,
+     -1454
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "gearbox.front",
+   "value": 1000,
+   "tol": 16,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "gearbox",
+    "within": [
+     1002,
+     -300,
+     -1900,
+     1007,
+     300,
+     -1300
+    ],
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "fan-case.front",
+   "value": 36,
+   "tol": 6,
+   "source": "Rolls-Royce's poster render, solved as a camera; photographs give 789 mm forward of the reference and radius 1573",
+   "check": {
+    "part": "fan-case",
+    "within": [
+     34,
+     -20,
+     -20,
+     110,
+     20,
+     20
+    ],
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "fan-case.rear",
+   "value": 2032,
+   "tol": 6,
+   "source": "photographs of the Le Bourget and Airbus engines, solved as cameras",
+   "check": {
+    "part": "fan-case",
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "handling-bleed-valves.right",
+   "value": [
+    2690,
+    612,
+    253
+   ],
+   "tol": 60,
+   "source": "photographs of the bare engine at the Universidad de Sevilla, solved as cameras",
+   "check": {
+    "part": "handling-bleed-valves",
+    "within": [
+     2506,
+     330,
+     120,
+     2914,
+     1010,
+     520
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "sensors.thermocouple",
+   "value": [
+    3482,
+    696,
+    73
+   ],
+   "tol": 90,
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80: 14 at the first LP vanes; ring at xe 4240 to 4320 on the photographs",
+   "check": {
+    "part": "sensors",
+    "within": [
+     3422,
+     636,
+     13,
+     3542,
+     756,
+     133
+    ],
+    "what": "centre"
+   }
+  },
+  {
+   "key": "flanges.lpt-rear",
+   "value": 4244,
+   "tol": 6,
+   "source": "photographs of the bare engine at the Universidad de Sevilla, solved as cameras, 168 bolts by Fourier count",
+   "check": {
+    "part": "flanges",
+    "within": [
+     4220,
+     -20,
+     -20,
+     4265,
+     20,
+     20
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "flanges.nozzle",
+   "value": 4588,
+   "tol": 8,
+   "source": "photographs of the bare engine at the Universidad de Sevilla, solved as cameras, 66 bolts by Fourier count",
+   "check": {
+    "part": "flanges",
+    "within": [
+     4570,
+     -20,
+     -20,
+     4605,
+     20,
+     20
+    ],
+    "what": "centre",
+    "axis": 0
+   }
+  },
+  {
+   "key": "case-cooling.cover-front",
+   "value": 3539,
+   "tol": 8,
+   "source": "photographs of the bare engine at the Universidad de Sevilla, solved as cameras",
+   "check": {
+    "part": "case-cooling",
+    "within": [
+     3536,
+     -20,
+     -20,
+     3630,
+     20,
+     20
+    ],
+    "what": "min",
+    "axis": 0
+   }
+  },
+  {
+   "key": "case-cooling.cover-rear",
+   "value": 3995,
+   "tol": 8,
+   "source": "photographs of the bare engine at the Universidad de Sevilla, solved as cameras",
+   "check": {
+    "part": "case-cooling",
+    "within": [
+     3910,
+     -20,
+     -20,
+     4010,
+     20,
+     20
+    ],
+    "what": "max",
+    "axis": 0
+   }
+  },
+  {
+   "key": "fuel nozzles",
+   "value": 20,
+   "unit": "",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80; Rolls-Royce's own module drawing fits 18 to 20; hose spacing on the Seville photographs fits 20 to 24"
+  },
+  {
+   "key": "fan outlet guide vanes",
+   "value": 52,
+   "unit": "",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80"
+  },
+  {
+   "key": "gas thermocouples",
+   "value": 14,
+   "unit": "",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80"
+  },
+  {
+   "key": "tail bearing housing vanes",
+   "value": 14,
+   "unit": "",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80"
+  },
+  {
+   "key": "borescope ports",
+   "value": 21,
+   "unit": "",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80"
+  },
+  {
+   "key": "pylon electrical connectors",
+   "value": 18,
+   "unit": "",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80"
+  },
+  {
+   "key": "controller connectors",
+   "value": 17,
+   "unit": "",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80: 9 on channel A, 8 on channel B"
+  },
+  {
+   "key": "fan blades",
+   "value": 24,
+   "unit": "",
+   "source": "Rolls-Royce brochure and poster; Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80"
+  },
+  {
+   "key": "bearings",
+   "value": 8,
+   "unit": "",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80 and Rolls-Royce's half-section in ATSB AO-2010-089, fig. 28, 8.903 mm per pixel over the certified length"
+  },
+  {
+   "key": "fan cowl latches",
+   "value": 4,
+   "unit": "",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80"
+  },
+  {
+   "key": "IP turbine blades",
+   "value": 128,
+   "unit": "",
+   "source": "counted on the photograph of the recovered disc piece, ATSB fig. 38"
+  },
+  {
+   "key": "bearing support struts",
+   "value": 12,
+   "unit": "",
+   "source": "counted on ATSB fig. 29"
+  },
+  {
+   "key": "reverser actuators",
+   "value": 6,
+   "unit": "",
+   "source": "A380 level I powerplant guide: two upper, two centre, two lower"
+  },
+  {
+   "key": "case flange bolts",
+   "value": "90, 102, 168, 66",
+   "unit": "",
+   "source": "Fourier count of the bolts' brightness along each flange, on up to four photographs each"
+  }
+ ],
+ "inferred": {
+  "generator": {
+   "basis": "sibling",
+   "from": "Trent XWB and Trent 1000 gearbox units",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80 puts it on the rear face; its place along the face and its insides are borrowed"
+  },
+  "fuel-pump": {
+   "basis": "sibling",
+   "from": "the same",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80 puts it on the rear face; the rest is borrowed"
+  },
+  "oil-pump": {
+   "basis": "sibling",
+   "from": "the same",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80 puts it on the rear face; one feed and five scavenge elements, one per chamber"
+  },
+  "starter": {
+   "basis": "sibling",
+   "from": "the same",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80 puts it on the front face"
+  },
+  "alternator": {
+   "basis": "sibling",
+   "from": "the same",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80 puts it on the front face, with four windings"
+  },
+  "breather": {
+   "basis": "sibling",
+   "from": "the same",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80 puts it on the rear face"
+  },
+  "fuel-flowmeter": {
+   "basis": "sibling",
+   "from": "the same",
+   "source": "Rolls-Royce Trent 1000 Under Cowl Pocket Guide, 2009, and Trent XWB training notes, 2014"
+  },
+  "burners": {
+   "basis": "sibling",
+   "from": "Rolls-Royce airspray burners",
+   "source": "the count is from Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80; the head and swirlers follow Rolls-Royce's section and family practice"
+  },
+  "igniters": {
+   "basis": "sibling",
+   "from": "Trent 1000 and XWB, one each side",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80 gives two; their clock positions are placed between burners"
+  },
+  "ip-compressor": {
+   "basis": "sibling",
+   "from": "blade counts from chord and spacing on large Trents",
+   "source": "stage count and shapes are from the section; counts per stage are not published"
+  },
+  "hp-compressor": {
+   "basis": "sibling",
+   "from": "the same",
+   "source": "the same"
+  },
+  "ip-compressor-case": {
+   "basis": "sibling",
+   "from": "the same",
+   "source": "vane counts are estimates in whole vanes per lever"
+  },
+  "hp-compressor-case": {
+   "basis": "sibling",
+   "from": "the same",
+   "source": "vane counts are estimates"
+  },
+  "hp-turbine": {
+   "basis": "sibling",
+   "from": "Trent XWB, 68 blades",
+   "source": "Aviation Week, six facts about the Trent XWB; 40 nozzle vanes is two per burner"
+  },
+  "lp-turbine": {
+   "basis": "sibling",
+   "from": "Trent LP turbines",
+   "source": "blade and vane counts are estimates; first-stage vanes come in sets of three (Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80)"
+  },
+  "inlet-vanes": {
+   "basis": "sibling",
+   "from": "RB211-24G, 34 variable inlet guide vanes",
+   "source": "EPRI table in the RB211-24G manual"
+  },
+  "radial-drive": {
+   "basis": "mechanism",
+   "from": "the shaft and its angle are on the section",
+   "source": "bevel gear teeth and bearings are standard practice"
+  },
+  "bypass-splitters": {
+   "basis": "mechanism",
+   "from": "fairings needed round the front mount and the radial drive",
+   "source": "not measured"
+  },
+  "anti-ice-ring": {
+   "basis": "mechanism",
+   "from": "a drilled ring in a D-shaped lip, fed from the fan case",
+   "source": "the feed duct is photographed to the inlet's rear face; the ring is standard practice"
+  },
+  "inlet-wiring": {
+   "basis": "mechanism",
+   "from": "the loom and connectors at 12 degrees are photographed",
+   "source": "Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80: probe at 15 degrees right of the top; beyond the connectors the routes are inferred"
+  },
+  "reverser-left": {
+   "basis": "mechanism",
+   "from": "electric cascade reversers",
+   "source": "A380 level I powerplant guide for the six actuators, drive unit, shafts and locks; cascade, door and frame sizes are inferred from the nacelle's lines"
+  },
+  "reverser-right": {
+   "basis": "mechanism",
+   "from": "the same",
+   "source": "the same"
+  },
+  "reverser-wiring-left": {
+   "basis": "mechanism",
+   "from": "each motor, lock and sensor needs a wire",
+   "source": "routes are inferred"
+  },
+  "reverser-wiring-right": {
+   "basis": "mechanism",
+   "from": "the same",
+   "source": "the same"
+  }
+ },
+ "unmeasured": {
+  "fan-looms": "each line and what it rests on is in fan.json: traced, a few stations, copied from a neighbour, or joined between known ends",
+  "oil-pipes": "each line and what it rests on is in fan.json",
+  "fuel-pipes": "each line and what it rests on is in fan.json",
+  "hydraulic-pipes": "each line and what it rests on is in fan.json",
+  "pressure-lines": "each line and what it rests on is in fan.json",
+  "starter-air": "each line and what it rests on is in fan.json; the duct is measured up to 323 degrees and inferred above",
+  "anti-ice-duct": "each line and what it rests on is in fan.json; the gearbox end is measured, the inlet end inferred",
+  "drains-mast": "each line and what it rests on is in fan.json; the mast is photographed",
+  "generator-feeders": "each line and what it rests on is in fan.json; four cables between photographed clamps",
+  "ignition-leads-fan": "each line and what it rests on is in fan.json",
+  "fan-fire-loops": "each line and what it rests on is in fan.json; detector places are borrowed from the Trent XWB",
+  "brackets": "rungs, beams and brackets read off the photographs one by one; positions are in fan.json",
+  "cowl-openers": "both actuators and both rods are photographed; their insides are not",
+  "fuel-manifold": "each line and what it rests on is in core.json; two sleeved rings are photographed at xe 3530 and 3595",
+  "mounts": "rear lugs are photographed at 23.4 degrees either side; bolt counts are from Lufthansa Technical Training, A380 with Trent 900, ATA 71 to 80",
+  "support-struts": "four struts between end points read off two photographs",
+  "cabin-bleed": "each line and what it rests on is in core.json; the HP6 offtake was moved 92 mm aft to clear the burners",
+  "hot-air-duct": "each line and what it rests on is in core.json",
+  "bearing-oil-pipes": "each line and what it rests on is in core.json",
+  "sealing-air": "each line and what it rests on is in core.json",
+  "core-air-lines": "each line and what it rests on is in core.json",
+  "core-drains": "each line and what it rests on is in core.json",
+  "core-fire-loops": "each line and what it rests on is in core.json",
+  "core-looms": "each line and what it rests on is in core.json",
+  "ignition-leads": "each line and what it rests on is in core.json",
+  "borescope-ports": "eight are photographed; the other 13 are spread as on sibling engines to reach the published 21"
+ },
+ "caption": "The Rolls-Royce Trent 970 that hangs four to an A380, in the nacelle of an inboard engine, as a 6 MV linear accelerator would see it. Rolls-Royce has radiographed running engines this way. Every disc, shaft and case is traced from Rolls-Royce's own section in the report on Qantas flight 32. The pipes, looms and units round the outside come from photographs of three bare engines: about half of the {metres} m of pipe and wire follows a line on a photograph, a quarter passes through a few measured points, and the last quarter joins two known ends. Lufthansa's training course for this engine gives the counts: 20 fuel nozzles, 52 outlet guide vanes, 14 thermocouples and which accessory sits on which face of the gearbox. Most blade counts inside the compressors and turbines aren't published, so they're estimates. The nacelle's outline is Airbus's; what's inside the inlet and the thrust reverser is standard practice, not measured. The carbon cowls barely show at this energy, and nickel turbine discs burn out white, as they do on real film. Tap to take it apart.",
+ "settled": "Traced lines cross each other within the photographs' error, so settle.mjs moves each one only as far as it needs to clear its neighbours, thickest first: 20 mm on average for traced lines, 128 mm at most. Lines with no trace are free to move further. The rack ends of the 24 core services are laid on a 4 by 6 grid where they cross to the fan case; the photographs stop 40 to 280 mm short of that plane."
+}

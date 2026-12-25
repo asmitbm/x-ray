@@ -1,0 +1,283 @@
+{
+ "slug": "iphone-17-pro",
+ "riso": {
+  "paper": "sky",
+  "parts": [
+   "camera"
+  ]
+ },
+ "title": "iPhone 17 Pro",
+ "caption": "An iPhone 17 Pro, the eSIM model, seen from the back. The outside follows Apple's own drawing. The outline, the rounded edges, the camera plateau, the lens rings, the buttons and the holes are within 0.1 mm of it. The inside is traced from a CT scan of a real one, published by iFixit and Lumafield in two layers. Laid over that scan, the figure agrees with both layers in about 85 of every 100 squares. The rest is mostly parts that only one layer of the scan shows. The screws, magnets, cameras, speakers and spring plates sit where the scan shows them, within about 0.3 mm. The two circuit boards come from iFixit's photographs of all four faces: 146 chips and coils, about 1,100 small parts and 401 solder posts. Heights are less certain. They were read from the same scan at an angle, to about half a millimetre. Some things are estimates: the thickness of thin sheets, the layers in the battery and the screen, the lenses inside the cameras, the inside of the Taptic Engine, and the glue. The scan shows no screws in the six posts that hold the connector covers, so those covers and their screws are drawn from the repair guides. The figure comes apart in the order of Apple's repair manual.",
+ "sources": [
+  {
+   "label": "Apple, iPhone 17 Pro dimensional drawing, for the outside: the outline, the rounded edges, five sections through the camera plateau, the lens rings, the buttons and every hole",
+   "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-17-pro.pdf"
+  },
+  {
+   "label": "iFixit and Lumafield, CT scan of an iPhone 17 Pro in two depth layers and at an angle, for the places, shapes and heights of the parts inside, with the teardown's pictures of the tray, the vapor chamber and the empty body",
+   "url": "https://www.ifixit.com/News/113388/iphone-17-pro-teardown"
+  },
+  {
+   "label": "Apple, iPhone 17 Pro repair manual, for the names of the 21 parts and their order",
+   "url": "https://support.apple.com/en-us/124248"
+  },
+  {
+   "label": "Apple, iPhone 17 Pro battery repair article, for the 14 tray screws of the eSIM model",
+   "url": "https://support.apple.com/en-us/123367"
+  },
+  {
+   "label": "iFixit, iPhone 17 Pro chip ID, for the four board photographs and the names of the chips",
+   "url": "https://www.ifixit.com/Teardown/iPhone+17+Pro+Chip+ID/196117"
+  },
+  {
+   "label": "iFixit, logic board guide, for the plugs, the cables, the connector covers and the camera screws",
+   "url": "https://www.ifixit.com/Guide/iPhone+17+Pro+Logic+Board+Replacement/207488"
+  },
+  {
+   "label": "iFixit, battery guide, for the lengths of the tray screws and the stack",
+   "url": "https://www.ifixit.com/Guide/iPhone+17+Pro+Battery+Replacement/199458"
+  },
+  {
+   "label": "iFixit, USB-C port guide, for the speaker, the Taptic Engine, the antenna cable and the port",
+   "url": "https://www.ifixit.com/Guide/iPhone+17+Pro+USB-C+Port+Assembly+Replacement/207498"
+  },
+  {
+   "label": "iFixit, screen guide, for the back of the screen, its clips and its two cables",
+   "url": "https://www.ifixit.com/Guide/iPhone+17+Pro+Screen+Replacement/199459"
+  },
+  {
+   "label": "iFixit, back glass guide, for the charging coil, its cable and the adhesive",
+   "url": "https://www.ifixit.com/Guide/iPhone+17+Pro+Back+Glass+Replacement/199457"
+  },
+  {
+   "label": "Apple, iPhone 17 Pro tech specs, for the weight of 206 g",
+   "url": "https://support.apple.com/en-us/125090"
+  },
+  {
+   "label": "Apple press pictures, solved as cameras to check the outline",
+   "url": "https://www.apple.com/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/"
+  },
+  {
+   "label": "REWA, iPhone 17 Pro teardown, for the screwed tray behind the screen",
+   "url": "https://rewa.tech/iphone-17-pro-teardown/"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "display",
+   "label": "Display, its adhesive and the display connector cowling"
+  },
+  {
+   "id": "battery-audio",
+   "label": "Battery on its tray with the vapor chamber, speakers, Taptic Engine, microphone and USB-C, with the battery cowling"
+  },
+  {
+   "id": "cameras",
+   "label": "Rear camera block, front camera and their cowlings"
+  },
+  {
+   "id": "logic-board",
+   "label": "Logic board sandwich with the two cowlings on it"
+  },
+  {
+   "id": "flash-lidar",
+   "label": "Flash, rear microphone and LiDAR scanner on their flexes"
+  },
+  {
+   "id": "enclosure",
+   "label": "Enclosure: the unibody with its camera plateau, buttons and mmWave antenna"
+  },
+  {
+   "id": "back-glass",
+   "label": "Back glass with MagSafe and its adhesive"
+  }
+ ],
+ "parts": [
+  {
+   "id": "display",
+   "name": "Display",
+   "detail": "cover glass, OLED panel with the Dynamic Island, the bezel frame with its rows of holes, spring clips, the front sensor module, the driver chip and capacitors, and the flex to the board",
+   "material": "glass",
+   "assembly": "display"
+  },
+  {
+   "id": "display-adhesive",
+   "name": "Display adhesive",
+   "detail": "the bead under the bezel frame",
+   "material": "plastic",
+   "assembly": "display"
+  },
+  {
+   "id": "display-connector-cowling",
+   "name": "Display connector cowling",
+   "detail": "covers the display and front sensor plugs",
+   "material": "steel",
+   "assembly": "display"
+  },
+  {
+   "id": "battery-connector-cowling",
+   "name": "Battery connector cowling",
+   "detail": "covers the battery and USB-C plugs",
+   "material": "steel",
+   "assembly": "battery-audio"
+  },
+  {
+   "id": "battery",
+   "name": "Battery",
+   "detail": "4,252 mAh L-shaped cell in a metal shell, its protection board, the aluminium tray it hangs from on 14 Torx Plus screws, and the copper vapor chamber set in the tray's window",
+   "material": "steel",
+   "assembly": "battery-audio"
+  },
+  {
+   "id": "top-speaker",
+   "name": "Top speaker",
+   "detail": "a flat driver with one plate magnet and four bar magnets round it",
+   "material": "neodymium",
+   "assembly": "battery-audio"
+  },
+  {
+   "id": "top-speaker-grille",
+   "name": "Top speaker grille",
+   "detail": "the mesh in the earpiece slot",
+   "material": "steel",
+   "assembly": "battery-audio"
+  },
+  {
+   "id": "bottom-speaker",
+   "name": "Bottom speaker",
+   "detail": "the same kind of driver turned 45 degrees, in an L-shaped housing",
+   "material": "neodymium",
+   "assembly": "battery-audio"
+  },
+  {
+   "id": "camera-connector-cowling",
+   "name": "Camera connector cowling",
+   "detail": "covers the three rear camera plugs",
+   "material": "steel",
+   "assembly": "cameras"
+  },
+  {
+   "id": "taptic-engine",
+   "name": "Taptic Engine",
+   "detail": "a heavy moving mass with its magnets and coils, held on springs in a steel can",
+   "material": "steel",
+   "assembly": "battery-audio"
+  },
+  {
+   "id": "camera",
+   "name": "Camera",
+   "detail": "ultra-wide, main and tetraprism telephoto in one milled bracket, each with its magnets, coils and sensor",
+   "material": "steel",
+   "assembly": "cameras"
+  },
+  {
+   "id": "front-camera-connector-cowling",
+   "name": "Front camera connector cowling",
+   "detail": "covers the two front camera plugs",
+   "material": "steel",
+   "assembly": "cameras"
+  },
+  {
+   "id": "main-microphone",
+   "name": "Main microphone",
+   "detail": "the microphone and the pressure sensor, standing on edge beside the port",
+   "material": "steel",
+   "assembly": "battery-audio"
+  },
+  {
+   "id": "front-camera",
+   "name": "Front camera",
+   "detail": "the camera with four corner magnets, and the infrared camera and dot projector",
+   "material": "steel",
+   "assembly": "cameras"
+  },
+  {
+   "id": "logic-board-connector-cowling",
+   "name": "Logic board connector cowling",
+   "detail": "covers the plugs of the button cables",
+   "material": "steel",
+   "assembly": "logic-board"
+  },
+  {
+   "id": "logic-board",
+   "name": "Logic board",
+   "detail": "two boards joined by about 400 solder posts, every chip, capacitor and socket where the photographs show it",
+   "material": "FR4 board",
+   "assembly": "logic-board"
+  },
+  {
+   "id": "usb-c-connector",
+   "name": "USB-C connector",
+   "detail": "the port, the board it sits on along the bottom edge, and the flex with its steel stiffener up the left side",
+   "material": "steel",
+   "assembly": "battery-audio"
+  },
+  {
+   "id": "enclosure",
+   "name": "Enclosure",
+   "detail": "one aluminium body from the rails to the lens rings, with its bosses, button plates, spring contacts and screws",
+   "material": "aluminium",
+   "assembly": "enclosure"
+  },
+  {
+   "id": "back-glass-adhesive",
+   "name": "Back glass adhesive",
+   "detail": "a band round the edge of the glass",
+   "material": "plastic",
+   "assembly": "back-glass"
+  },
+  {
+   "id": "back-glass-connector-cowling",
+   "name": "Back glass connector cowling",
+   "detail": "covers the charging coil's plug on the back of the board",
+   "material": "steel",
+   "assembly": "logic-board"
+  },
+  {
+   "id": "back-glass",
+   "name": "Back glass",
+   "detail": "18 magnets in the MagSafe ring, three in the alignment bar, the charging coil and its flex",
+   "material": "neodymium",
+   "assembly": "back-glass"
+  },
+  {
+   "id": "flash",
+   "name": "Flash and rear microphone",
+   "detail": "both on one board, not sold as a separate part",
+   "material": "steel",
+   "assembly": "flash-lidar"
+  },
+  {
+   "id": "lidar",
+   "name": "LiDAR scanner",
+   "detail": "on its own cable, not sold as a separate part",
+   "material": "steel",
+   "assembly": "flash-lidar"
+  },
+  {
+   "id": "mmwave-antenna",
+   "name": "mmWave antenna",
+   "detail": "in the top edge, with its cable round the telephoto camera, not sold as a separate part",
+   "material": "steel",
+   "assembly": "enclosure"
+  }
+ ],
+ "views": [
+  "bottom",
+  "top",
+  "edge"
+ ],
+ "kv": 80,
+ "energy": null,
+ "viewBox": [
+  600,
+  560
+ ],
+ "pieces": 20100,
+ "ledger": 210,
+ "size": [
+  72.9,
+  149.2,
+  12.6
+ ]
+}

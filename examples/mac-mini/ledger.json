@@ -1,0 +1,2592 @@
+{
+ "frame": "Millimetres. The origin is the middle of the footprint on the table; x runs to the right as seen from the front, y toward the back, z up.",
+ "sources": {
+  "scan": "Lumafield, CT scan of a Mac mini with the M4, published for iFixit (voyager.lumafield.com/project/e05cd399-b030-4e52-ba67-62b04a365d05): 120 kV, 0.204 mm voxels, 253 slices; scale set on the width of the body, 127.0 mm, and checked on its height, 50.05 against 50.0",
+  "module scan": "Lumafield, CT scan of the 256 GB storage card of the M4 model (voyager.lumafield.com/project/ea378408-befa-4202-aa1a-3ee0aaa4be96): 0.034 mm voxels, laid over the scan of the whole machine",
+  "radiograph": "iFixit, one plain X-ray picture from the same scan (News/104302), solved as a camera: source 424 mm away, machine tilted 20.7 degrees; used to score the figure and to set how dense each material looks",
+  "specs": "Apple, Mac mini (2024) tech specs (support.apple.com/en-us/121555)",
+  "manual": "Apple, Mac mini (2024) Repair Manual (support.apple.com/en-us/121508): exploded view, part names, 59 screws in 22 kinds, order of removal, cables",
+  "pictures": "Apple Newsroom, 29 October 2024: front and back pictures at 10.6 px/mm and three frames of the cooling film at 5.9 px/mm, solved as cameras for the outline"
+ },
+ "appleDrawing": {
+  "none": "the index of dimensional drawings at developer.apple.com lists no Mac mini (looked at on 24 December 2026)"
+ },
+ "entries": [
+  {
+   "key": "body.width",
+   "value": 127.0,
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "specs: 12.7 cm; scan 126.99, over eight copies of the corner",
+   "check": {
+    "part": "housing",
+    "what": "size",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "body.depth",
+   "value": 127.0,
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "specs: 12.7 cm; scan 127.07",
+   "check": {
+    "part": "housing",
+    "what": "size",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "body.height",
+   "value": 50.0,
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "specs: 5.0 cm; scan 50.05",
+   "check": {
+    "part": "housing",
+    "what": "max",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "body.lower_edge",
+   "value": 6.45,
+   "unit": "mm",
+   "tol": 0.15,
+   "source": "scan: height of the lower edge of the aluminium over the table",
+   "check": {
+    "part": "housing",
+    "what": "min",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "foot.diameter",
+   "value": 97.3,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: ring at z 1.0",
+   "check": {
+    "part": "bottom-cover",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -5,
+     -5,
+     0.55,
+     5,
+     5,
+     1.25
+    ]
+   }
+  },
+  {
+   "key": "louvres.count",
+   "value": 108,
+   "unit": "pieces",
+   "tol": 0,
+   "source": "scan: polar cut at radius 51; pitch 3.333 degrees",
+   "check": {
+    "mark": "louvres.count"
+   }
+  },
+  {
+   "key": "cover.pin.1",
+   "value": [
+    -55.25,
+    31.3,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "bottom-cover",
+    "what": "centre",
+    "within": [
+     -55.85,
+     30.7,
+     7.3,
+     -54.65,
+     31.9,
+     13.6
+    ]
+   }
+  },
+  {
+   "key": "cover.pin.2",
+   "value": [
+    55.09,
+    31.24,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "bottom-cover",
+    "what": "centre",
+    "within": [
+     54.49,
+     30.64,
+     7.3,
+     55.69,
+     31.84,
+     13.6
+    ]
+   }
+  },
+  {
+   "key": "cover.pin.3",
+   "value": [
+    -55.25,
+    -31.17,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "bottom-cover",
+    "what": "centre",
+    "within": [
+     -55.85,
+     -31.77,
+     7.3,
+     -54.65,
+     -30.57,
+     13.6
+    ]
+   }
+  },
+  {
+   "key": "cover.pin.4",
+   "value": [
+    55.13,
+    -31.23,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "bottom-cover",
+    "what": "centre",
+    "within": [
+     54.53,
+     -31.83,
+     7.3,
+     55.73,
+     -30.63,
+     13.6
+    ]
+   }
+  },
+  {
+   "key": "button.screw.1",
+   "value": [
+    -53.87,
+    44.11,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "power-button",
+    "what": "centre",
+    "within": [
+     -54.47,
+     43.51,
+     8.9,
+     -53.27,
+     44.71,
+     9.7
+    ]
+   }
+  },
+  {
+   "key": "button.screw.2",
+   "value": [
+    -44.07,
+    53.89,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "power-button",
+    "what": "centre",
+    "within": [
+     -44.67,
+     53.29,
+     8.9,
+     -43.47,
+     54.49,
+     9.7
+    ]
+   }
+  },
+  {
+   "key": "button.screw.3",
+   "value": [
+    -39.77,
+    45.81,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "power-button",
+    "what": "centre",
+    "within": [
+     -40.37,
+     45.21,
+     8.9,
+     -39.17,
+     46.41,
+     9.7
+    ]
+   }
+  },
+  {
+   "key": "button.screw.4",
+   "value": [
+    -45.78,
+    39.85,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "power-button",
+    "what": "centre",
+    "within": [
+     -46.38,
+     39.25,
+     8.9,
+     -45.18,
+     40.45,
+     9.7
+    ]
+   }
+  },
+  {
+   "key": "button.centre",
+   "value": [
+    -47.0,
+    47.4,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: middle of the cap; Apple film frame at 5.9 px/mm agrees within 0.5",
+   "check": {
+    "part": "power-button",
+    "what": "centre",
+    "within": [
+     -49,
+     45,
+     6.0,
+     -45,
+     49.5,
+     6.95
+    ]
+   }
+  },
+  {
+   "key": "plate.screw.1",
+   "value": [
+    -52.67,
+    52.52,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-plate",
+    "what": "centre",
+    "within": [
+     -53.27,
+     51.92,
+     8.4,
+     -52.07,
+     53.12,
+     9.35
+    ]
+   }
+  },
+  {
+   "key": "plate.screw.2",
+   "value": [
+    52.34,
+    52.45,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-plate",
+    "what": "centre",
+    "within": [
+     51.74,
+     51.85,
+     8.4,
+     52.94,
+     53.05,
+     9.35
+    ]
+   }
+  },
+  {
+   "key": "plate.screw.3",
+   "value": [
+    -52.54,
+    -52.37,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-plate",
+    "what": "centre",
+    "within": [
+     -53.14,
+     -52.97,
+     8.4,
+     -51.94,
+     -51.77,
+     9.35
+    ]
+   }
+  },
+  {
+   "key": "plate.screw.4",
+   "value": [
+    52.24,
+    -52.36,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-plate",
+    "what": "centre",
+    "within": [
+     51.64,
+     -52.96,
+     8.4,
+     52.84,
+     -51.76,
+     9.35
+    ]
+   }
+  },
+  {
+   "key": "plate.screw.5",
+   "value": [
+    -34.51,
+    48.97,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-plate",
+    "what": "centre",
+    "within": [
+     -35.11,
+     48.37,
+     8.4,
+     -33.91,
+     49.57,
+     9.35
+    ]
+   }
+  },
+  {
+   "key": "plate.screw.6",
+   "value": [
+    34.26,
+    48.98,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-plate",
+    "what": "centre",
+    "within": [
+     33.66,
+     48.38,
+     8.4,
+     34.86,
+     49.58,
+     9.35
+    ]
+   }
+  },
+  {
+   "key": "plate.screw.7",
+   "value": [
+    -49.26,
+    34.3,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-plate",
+    "what": "centre",
+    "within": [
+     -49.86,
+     33.7,
+     8.4,
+     -48.66,
+     34.9,
+     9.35
+    ]
+   }
+  },
+  {
+   "key": "plate.screw.8",
+   "value": [
+    48.98,
+    34.29,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-plate",
+    "what": "centre",
+    "within": [
+     48.38,
+     33.69,
+     8.4,
+     49.58,
+     34.89,
+     9.35
+    ]
+   }
+  },
+  {
+   "key": "wifi.post.1",
+   "value": [
+    -9.19,
+    10.48,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-connector-board",
+    "what": "centre",
+    "within": [
+     -9.79,
+     9.88,
+     3.5,
+     -8.59,
+     11.08,
+     8.1
+    ]
+   }
+  },
+  {
+   "key": "wifi.post.2",
+   "value": [
+    9.05,
+    10.38,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-connector-board",
+    "what": "centre",
+    "within": [
+     8.45,
+     9.78,
+     3.5,
+     9.65,
+     10.98,
+     8.1
+    ]
+   }
+  },
+  {
+   "key": "wifi.post.3",
+   "value": [
+    -10.78,
+    -9.4,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-connector-board",
+    "what": "centre",
+    "within": [
+     -11.38,
+     -10.0,
+     3.5,
+     -10.18,
+     -8.8,
+     8.1
+    ]
+   }
+  },
+  {
+   "key": "wifi.post.4",
+   "value": [
+    10.5,
+    -9.45,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "antenna-connector-board",
+    "what": "centre",
+    "within": [
+     9.9,
+     -10.05,
+     3.5,
+     11.1,
+     -8.85,
+     8.1
+    ]
+   }
+  },
+  {
+   "key": "antenna.screw.1",
+   "value": [
+    -37.52,
+    9.55,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the screw at z 7 and 9",
+   "check": {
+    "part": "wi-fi-antennas",
+    "what": "centre",
+    "within": [
+     -38.12,
+     8.95,
+     9.2,
+     -36.92,
+     10.15,
+     10.1
+    ]
+   }
+  },
+  {
+   "key": "antenna.screw.2",
+   "value": [
+    -29.43,
+    -25.38,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the screw at z 7 and 9",
+   "check": {
+    "part": "wi-fi-antennas",
+    "what": "centre",
+    "within": [
+     -30.03,
+     -25.98,
+     9.2,
+     -28.83,
+     -24.78,
+     10.1
+    ]
+   }
+  },
+  {
+   "key": "antenna.screw.3",
+   "value": [
+    37.48,
+    9.62,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the screw at z 7 and 9",
+   "check": {
+    "part": "wi-fi-antennas",
+    "what": "centre",
+    "within": [
+     36.88,
+     9.02,
+     9.2,
+     38.08,
+     10.22,
+     10.1
+    ]
+   }
+  },
+  {
+   "key": "antenna.screw.4",
+   "value": [
+    29.13,
+    -25.26,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the screw at z 7 and 9",
+   "check": {
+    "part": "wi-fi-antennas",
+    "what": "centre",
+    "within": [
+     28.53,
+     -25.86,
+     9.2,
+     29.73,
+     -24.66,
+     10.1
+    ]
+   }
+  },
+  {
+   "key": "antenna.screw.5",
+   "value": [
+    -18.07,
+    -34.32,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the screw at z 7 and 9",
+   "check": {
+    "part": "wi-fi-antennas",
+    "what": "centre",
+    "within": [
+     -18.67,
+     -34.92,
+     9.2,
+     -17.47,
+     -33.72,
+     10.1
+    ]
+   }
+  },
+  {
+   "key": "antenna.screw.6",
+   "value": [
+    17.82,
+    -34.4,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the screw at z 7 and 9",
+   "check": {
+    "part": "wi-fi-antennas",
+    "what": "centre",
+    "within": [
+     17.22,
+     -35.0,
+     9.2,
+     18.42,
+     -33.8,
+     10.1
+    ]
+   }
+  },
+  {
+   "key": "battery.diameter",
+   "value": 16.0,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: outer can of the clock battery, a 16 mm cell 3.2 mm high",
+   "check": {
+    "part": "battery-cover",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -3,
+     -3,
+     2.35,
+     3,
+     3,
+     4.95
+    ]
+   }
+  },
+  {
+   "key": "fan.axis",
+   "value": [
+    9.38,
+    -15.64,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     8.88,
+     -16.14,
+     13.0,
+     9.88,
+     -15.14,
+     20.6
+    ]
+   }
+  },
+  {
+   "key": "fan.motor.diameter",
+   "value": 24.6,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: steel ring of the motor",
+   "check": {
+    "part": "fan",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     9.0,
+     -16.2,
+     16.62,
+     9.9,
+     -15.1,
+     16.68
+    ]
+   }
+  },
+  {
+   "key": "fan.blades",
+   "value": 67,
+   "unit": "pieces",
+   "tol": 0,
+   "source": "scan: polar cut at radius 24, blades 4.7 to 6.1 degrees apart",
+   "check": {
+    "mark": "blades.count"
+   }
+  },
+  {
+   "key": "fan.teeth",
+   "value": 9,
+   "unit": "pieces",
+   "tol": 0,
+   "source": "scan: polar cut at radius 7.5",
+   "check": {
+    "mark": "teeth.count"
+   }
+  },
+  {
+   "key": "fan.screw.1",
+   "value": [
+    -33.6,
+    7.05,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the cross in the screw head",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     -34.2,
+     6.45,
+     10.6,
+     -33.0,
+     7.65,
+     11.25
+    ]
+   }
+  },
+  {
+   "key": "fan.screw.2",
+   "value": [
+    35.4,
+    6.6,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the cross in the screw head",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     34.8,
+     6.0,
+     10.6,
+     36.0,
+     7.2,
+     11.25
+    ]
+   }
+  },
+  {
+   "key": "fan.screw.3",
+   "value": [
+    -35.0,
+    -28.15,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the cross in the screw head",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     -35.6,
+     -28.75,
+     10.6,
+     -34.4,
+     -27.55,
+     11.25
+    ]
+   }
+  },
+  {
+   "key": "fan.screw.4",
+   "value": [
+    43.55,
+    -27.2,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the cross in the screw head",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     42.95,
+     -27.8,
+     10.6,
+     44.15,
+     -26.6,
+     11.25
+    ]
+   }
+  },
+  {
+   "key": "fan.screw.5",
+   "value": [
+    -12.0,
+    -53.4,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the cross in the screw head",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     -12.6,
+     -54.0,
+     10.6,
+     -11.4,
+     -52.8,
+     11.25
+    ]
+   }
+  },
+  {
+   "key": "fan.screw.6",
+   "value": [
+    22.25,
+    -53.55,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the cross in the screw head",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     21.65,
+     -54.15,
+     10.6,
+     22.85,
+     -52.95,
+     11.25
+    ]
+   }
+  },
+  {
+   "key": "fan.foot.1",
+   "value": [
+    -25.76,
+    -49.67,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     -26.36,
+     -50.27,
+     14.9,
+     -25.16,
+     -49.07,
+     16.7
+    ]
+   }
+  },
+  {
+   "key": "fan.foot.2",
+   "value": [
+    47.57,
+    -47.76,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     46.97,
+     -48.36,
+     14.9,
+     48.17,
+     -47.16,
+     16.7
+    ]
+   }
+  },
+  {
+   "key": "fan.lip.screw.1",
+   "value": [
+    -22.2,
+    31.39,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     -22.8,
+     30.79,
+     3.4,
+     -21.6,
+     31.99,
+     4.45
+    ]
+   }
+  },
+  {
+   "key": "fan.lip.screw.2",
+   "value": [
+    21.77,
+    31.21,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "fan",
+    "what": "centre",
+    "within": [
+     21.17,
+     30.61,
+     3.4,
+     22.37,
+     31.81,
+     4.45
+    ]
+   }
+  },
+  {
+   "key": "speaker.magnet",
+   "value": [
+    -43.49,
+    -43.18,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "speaker",
+    "what": "centre",
+    "within": [
+     -43.99,
+     -43.68,
+     14.5,
+     -42.99,
+     -42.68,
+     18.8
+    ]
+   }
+  },
+  {
+   "key": "speaker.yoke.diameter",
+   "value": 15.9,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: steel cup of the speaker",
+   "check": {
+    "part": "speaker",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -44.2,
+     -43.9,
+     13.9,
+     -42.7,
+     -42.5,
+     18.55
+    ]
+   }
+  },
+  {
+   "key": "speaker.screw.1",
+   "value": [
+    -59.21,
+    28.11,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "speaker",
+    "what": "centre",
+    "within": [
+     -59.81,
+     27.51,
+     23.0,
+     -58.61,
+     28.71,
+     24.0
+    ]
+   }
+  },
+  {
+   "key": "speaker.screw.2",
+   "value": [
+    -59.21,
+    -27.94,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "speaker",
+    "what": "centre",
+    "within": [
+     -59.81,
+     -28.54,
+     23.0,
+     -58.61,
+     -27.34,
+     24.0
+    ]
+   }
+  },
+  {
+   "key": "speaker.screw.3",
+   "value": [
+    -28.19,
+    -57.85,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "speaker",
+    "what": "centre",
+    "within": [
+     -28.79,
+     -58.45,
+     10.3,
+     -27.59,
+     -57.25,
+     11.35
+    ]
+   }
+  },
+  {
+   "key": "fins.count",
+   "value": 36,
+   "unit": "pieces",
+   "tol": 0,
+   "source": "scan: polar cut at radius 50; pitch 3.333 degrees",
+   "check": {
+    "mark": "fins.count"
+   }
+  },
+  {
+   "key": "heatsink.screw.1",
+   "value": [
+    -20.83,
+    20.54,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "heat-sink",
+    "what": "centre",
+    "within": [
+     -21.43,
+     19.94,
+     25.7,
+     -20.23,
+     21.14,
+     27.25
+    ]
+   }
+  },
+  {
+   "key": "heatsink.screw.2",
+   "value": [
+    20.22,
+    20.48,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "heat-sink",
+    "what": "centre",
+    "within": [
+     19.62,
+     19.88,
+     25.7,
+     20.82,
+     21.08,
+     27.25
+    ]
+   }
+  },
+  {
+   "key": "m4.screw.1",
+   "value": [
+    -14.6,
+    2.2,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the star in the screw head",
+   "check": {
+    "part": "heat-sink",
+    "what": "centre",
+    "within": [
+     -15.2,
+     1.6,
+     33.2,
+     -14.0,
+     2.8,
+     34.3
+    ]
+   }
+  },
+  {
+   "key": "m4.screw.2",
+   "value": [
+    21.87,
+    2.07,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the star in the screw head",
+   "check": {
+    "part": "heat-sink",
+    "what": "centre",
+    "within": [
+     21.27,
+     1.47,
+     33.2,
+     22.47,
+     2.67,
+     34.3
+    ]
+   }
+  },
+  {
+   "key": "m4.screw.3",
+   "value": [
+    -14.7,
+    -21.1,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the star in the screw head",
+   "check": {
+    "part": "heat-sink",
+    "what": "centre",
+    "within": [
+     -15.3,
+     -21.7,
+     33.2,
+     -14.1,
+     -20.5,
+     34.3
+    ]
+   }
+  },
+  {
+   "key": "m4.screw.4",
+   "value": [
+    21.9,
+    -21.23,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the star in the screw head",
+   "check": {
+    "part": "heat-sink",
+    "what": "centre",
+    "within": [
+     21.3,
+     -21.83,
+     33.2,
+     22.5,
+     -20.63,
+     34.3
+    ]
+   }
+  },
+  {
+   "key": "pipe.width",
+   "value": 8.5,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: across the flat pipe over the M4",
+   "check": {
+    "part": "heat-sink",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     -14,
+     -13.5,
+     25.0,
+     -8,
+     -3.0,
+     28.6
+    ]
+   }
+  },
+  {
+   "key": "board.top",
+   "value": 31.6,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: upper face of the logic board",
+   "check": {
+    "part": "logic-board",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -8,
+     -12,
+     31.0,
+     8,
+     6,
+     31.25
+    ]
+   }
+  },
+  {
+   "key": "fan.post",
+   "value": [
+    -25.67,
+    -49.61,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     -26.27,
+     -50.21,
+     24.0,
+     -25.07,
+     -49.01,
+     31.5
+    ]
+   }
+  },
+  {
+   "key": "ssd.post",
+   "value": [
+    26.72,
+    -42.94,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     26.12,
+     -43.54,
+     26.5,
+     27.32,
+     -42.34,
+     31.5
+    ]
+   }
+  },
+  {
+   "key": "front.cover.post.1",
+   "value": [
+    -47.81,
+    -42.12,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     -48.41,
+     -42.72,
+     28.8,
+     -47.21,
+     -41.52,
+     30.7
+    ]
+   }
+  },
+  {
+   "key": "front.cover.post.2",
+   "value": [
+    -29.87,
+    -42.34,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     -30.47,
+     -42.94,
+     28.8,
+     -29.27,
+     -41.74,
+     30.7
+    ]
+   }
+  },
+  {
+   "key": "front.cover.post.3",
+   "value": [
+    -47.75,
+    -52.97,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     -48.35,
+     -53.57,
+     28.8,
+     -47.15,
+     -52.37,
+     30.7
+    ]
+   }
+  },
+  {
+   "key": "jack.cover.post.1",
+   "value": [
+    45.22,
+    -53.23,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     44.62,
+     -53.83,
+     28.8,
+     45.82,
+     -52.63,
+     30.7
+    ]
+   }
+  },
+  {
+   "key": "jack.cover.post.2",
+   "value": [
+    35.32,
+    -45.32,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "logic-board",
+    "what": "centre",
+    "within": [
+     34.72,
+     -45.92,
+     28.5,
+     35.92,
+     -44.72,
+     30.7
+    ]
+   }
+  },
+  {
+   "key": "busbar.post.1",
+   "value": [
+    -50.62,
+    -31.09,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "power-supply",
+    "what": "centre",
+    "within": [
+     -51.22,
+     -31.69,
+     33.0,
+     -50.02,
+     -30.49,
+     34.5
+    ]
+   }
+  },
+  {
+   "key": "busbar.post.2",
+   "value": [
+    -50.66,
+    -38.19,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "power-supply",
+    "what": "centre",
+    "within": [
+     -51.26,
+     -38.79,
+     33.0,
+     -50.06,
+     -37.59,
+     34.5
+    ]
+   }
+  },
+  {
+   "key": "corner.post.1",
+   "value": [
+    -52.42,
+    44.32,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "power-supply",
+    "what": "centre",
+    "within": [
+     -53.02,
+     43.72,
+     36.5,
+     -51.82,
+     44.92,
+     42.2
+    ]
+   }
+  },
+  {
+   "key": "corner.post.2",
+   "value": [
+    52.14,
+    44.26,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "power-supply",
+    "what": "centre",
+    "within": [
+     51.54,
+     43.66,
+     36.5,
+     52.74,
+     44.86,
+     42.2
+    ]
+   }
+  },
+  {
+   "key": "corner.post.3",
+   "value": [
+    -47.82,
+    -47.45,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "power-supply",
+    "what": "centre",
+    "within": [
+     -48.42,
+     -48.05,
+     36.5,
+     -47.22,
+     -46.85,
+     42.2
+    ]
+   }
+  },
+  {
+   "key": "corner.post.4",
+   "value": [
+    47.56,
+    -47.59,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "power-supply",
+    "what": "centre",
+    "within": [
+     46.96,
+     -48.19,
+     36.5,
+     48.16,
+     -46.99,
+     42.2
+    ]
+   }
+  },
+  {
+   "key": "power.board.top",
+   "value": 44.7,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: upper face of the power board",
+   "check": {
+    "part": "power-supply",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -6,
+     -6,
+     43.9,
+     6,
+     6,
+     44.3
+    ]
+   }
+  },
+  {
+   "key": "transformer.size",
+   "value": [
+    28.1,
+    null,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "scan: ferrite of the main transformer, across",
+   "check": {
+    "part": "power-supply",
+    "what": "size",
+    "within": [
+     14,
+     -39,
+     37.2,
+     16.5,
+     -35.5,
+     38.6
+    ]
+   }
+  },
+  {
+   "key": "transformer.length",
+   "value": 34.06,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan: ferrite of the main transformer, front to back",
+   "check": {
+    "part": "power-supply",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     14,
+     -39,
+     37.2,
+     16.5,
+     -35.5,
+     38.6
+    ]
+   }
+  },
+  {
+   "key": "choke.width",
+   "value": 23.6,
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan: ferrite of the second transformer, across",
+   "check": {
+    "part": "power-supply",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     -40,
+     -2,
+     38.5,
+     -38,
+     1,
+     39.5
+    ]
+   }
+  },
+  {
+   "key": "choke.length",
+   "value": 31.23,
+   "unit": "mm",
+   "tol": 0.6,
+   "source": "scan: ferrite of the second transformer, front to back",
+   "check": {
+    "part": "power-supply",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     -40,
+     -2,
+     38.5,
+     -38,
+     1,
+     39.5
+    ]
+   }
+  },
+  {
+   "key": "coil.centre",
+   "value": [
+    47.41,
+    -17.86,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan: ferrite of the small coil",
+   "check": {
+    "part": "power-supply",
+    "what": "centre",
+    "within": [
+     46,
+     -19,
+     37.2,
+     48.2,
+     -17,
+     38.7
+    ]
+   }
+  },
+  {
+   "key": "mains.choke.centre",
+   "value": [
+    -12.29,
+    43.03,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.5,
+   "source": "scan: ferrite of the mains choke",
+   "check": {
+    "part": "power-supply",
+    "what": "centre",
+    "within": [
+     -13.5,
+     37,
+     40.8,
+     -11.4,
+     49,
+     41.3
+    ]
+   }
+  },
+  {
+   "key": "long.capacitor.diameter",
+   "value": 10.3,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: circle fitted to six sections, sleeve included",
+   "check": {
+    "part": "power-supply",
+    "what": "size",
+    "axis": "y",
+    "within": [
+     33,
+     14,
+     41,
+     36,
+     15,
+     43
+    ]
+   }
+  },
+  {
+   "key": "long.capacitor.height",
+   "value": [
+    null,
+    null,
+    41.9
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: centre of the same circle",
+   "check": {
+    "part": "power-supply",
+    "what": "centre",
+    "within": [
+     33,
+     14,
+     41,
+     36,
+     15,
+     43
+    ]
+   }
+  },
+  {
+   "key": "long.capacitor.end",
+   "value": 54.3,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: far end of the can",
+   "check": {
+    "part": "power-supply",
+    "what": "max",
+    "axis": "x",
+    "within": [
+     53,
+     14,
+     41,
+     54.5,
+     15,
+     43
+    ]
+   }
+  },
+  {
+   "key": "toroid.centre",
+   "value": [
+    -49.22,
+    25.8,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: circle fitted to the outside of the ring at four heights",
+   "check": {
+    "part": "power-supply",
+    "what": "centre",
+    "within": [
+     -50.3,
+     25.5,
+     40,
+     -48.9,
+     26.9,
+     41.3
+    ]
+   }
+  },
+  {
+   "key": "port.usb.rear.1",
+   "value": [
+    -40.31,
+    null,
+    22.16
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening just under the outer face; Apple front and back pictures agree within 0.2",
+   "check": {
+    "mark": "rear.usb.1"
+   },
+   "parts": [
+    "rear-ports"
+   ]
+  },
+  {
+   "key": "port.usb.rear.2",
+   "value": [
+    -31.84,
+    null,
+    22.21
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening just under the outer face; Apple front and back pictures agree within 0.2",
+   "check": {
+    "mark": "rear.usb.2"
+   },
+   "parts": [
+    "rear-ports"
+   ]
+  },
+  {
+   "key": "port.usb.rear.3",
+   "value": [
+    -23.38,
+    null,
+    22.14
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening just under the outer face; Apple front and back pictures agree within 0.2",
+   "check": {
+    "mark": "rear.usb.3"
+   },
+   "parts": [
+    "rear-ports"
+   ]
+  },
+  {
+   "key": "port.usb.front.1",
+   "value": [
+    -36.45,
+    null,
+    22.2
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening just under the outer face; Apple front and back pictures agree within 0.2",
+   "check": {
+    "mark": "front.usb.1"
+   },
+   "parts": [
+    "front-usb-c-ports"
+   ]
+  },
+  {
+   "key": "port.usb.front.2",
+   "value": [
+    -21.81,
+    null,
+    22.2
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening just under the outer face; Apple front and back pictures agree within 0.2",
+   "check": {
+    "mark": "front.usb.2"
+   },
+   "parts": [
+    "front-usb-c-ports"
+   ]
+  },
+  {
+   "key": "port.usb.opening",
+   "value": [
+    2.66,
+    8.7
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: mean of the five openings",
+   "check": {
+    "mark": "usb.opening"
+   }
+  },
+  {
+   "key": "port.hdmi.centre",
+   "value": [
+    -8.97,
+    null,
+    22.23
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening",
+   "check": {
+    "mark": "hdmi.centre"
+   }
+  },
+  {
+   "key": "port.hdmi.opening",
+   "value": [
+    14.35,
+    4.9
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening",
+   "check": {
+    "mark": "hdmi.opening"
+   }
+  },
+  {
+   "key": "port.ethernet.centre",
+   "value": [
+    9.71,
+    null,
+    22.27
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening",
+   "check": {
+    "mark": "ethernet.centre"
+   }
+  },
+  {
+   "key": "port.ethernet.opening",
+   "value": [
+    12.21,
+    10.29
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening",
+   "check": {
+    "mark": "ethernet.opening"
+   }
+  },
+  {
+   "key": "port.inlet.opening",
+   "value": [
+    20.2,
+    11.92
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening; width from the wall section at y 61.9",
+   "check": {
+    "mark": "inlet.opening"
+   }
+  },
+  {
+   "key": "port.inlet.centre",
+   "value": [
+    31.3,
+    null,
+    22.33
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening",
+   "check": {
+    "mark": "inlet.centre"
+   }
+  },
+  {
+   "key": "light.centre",
+   "value": [
+    23.75,
+    null,
+    22.4
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: recess in the wall",
+   "check": {
+    "mark": "light.centre"
+   },
+   "parts": [
+    "audio-front"
+   ]
+  },
+  {
+   "key": "jack.centre",
+   "value": [
+    35.45,
+    null,
+    22.27
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: opening",
+   "check": {
+    "mark": "jack.centre"
+   },
+   "parts": [
+    "audio-board"
+   ]
+  },
+  {
+   "key": "inlet.pin.1",
+   "value": [
+    26.96,
+    null,
+    22.22
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: across the pin",
+   "check": {
+    "part": "power-inlet",
+    "what": "centre",
+    "within": [
+     26,
+     55,
+     21.5,
+     28,
+     58.5,
+     22.8
+    ]
+   }
+  },
+  {
+   "key": "inlet.pin.2",
+   "value": [
+    35.52,
+    null,
+    22.2
+   ],
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: across the pin",
+   "check": {
+    "part": "power-inlet",
+    "what": "centre",
+    "within": [
+     34.6,
+     55,
+     21.5,
+     36.6,
+     58.5,
+     22.8
+    ]
+   }
+  },
+  {
+   "key": "port.frame.screw",
+   "value": [
+    -47.18,
+    50.43,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "rear-ports",
+    "what": "centre",
+    "within": [
+     -47.78,
+     49.83,
+     31.7,
+     -46.58,
+     51.03,
+     32.7
+    ]
+   }
+  },
+  {
+   "key": "rear.tongue.tip",
+   "value": 61.2,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: end of the middle tongue at z 22",
+   "check": {
+    "part": "rear-port-fronts",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     -32.6,
+     59.4,
+     18,
+     -31,
+     62.5,
+     26.4
+    ]
+   }
+  },
+  {
+   "key": "front.tongue.tip",
+   "value": -61.3,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: end of the tongue at z 22",
+   "check": {
+    "part": "front-port-fronts",
+    "what": "min",
+    "axis": "y",
+    "within": [
+     -36.9,
+     -62.5,
+     18,
+     -35.9,
+     -59.6,
+     26.4
+    ]
+   }
+  },
+  {
+   "key": "card.edge",
+   "value": -7.3,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "module scan: edge with the gold contacts, laid over the scan of the whole machine",
+   "check": {
+    "part": "ssd-edge",
+    "what": "min",
+    "axis": "x"
+   }
+  },
+  {
+   "key": "card.top",
+   "value": 26.1,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: upper face of the storage card",
+   "check": {
+    "part": "ssd",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     10,
+     -46,
+     25.5,
+     14,
+     -40,
+     25.9
+    ]
+   }
+  },
+  {
+   "key": "card.length",
+   "value": 29.3,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "module scan: far end of the card, 36.6 mm from the contact edge",
+   "check": {
+    "part": "ssd",
+    "what": "max",
+    "axis": "x",
+    "within": [
+     10,
+     -46,
+     25.5,
+     14,
+     -40,
+     25.9
+    ]
+   }
+  },
+  {
+   "key": "ribbon.rise",
+   "value": -40.23,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: ribbon beside the speaker at z 19.5",
+   "check": {
+    "part": "antenna-connector-board-flex-cable",
+    "what": "centre",
+    "axis": "x",
+    "within": [
+     -42,
+     -19,
+     18.5,
+     -38,
+     -7,
+     20.5
+    ]
+   }
+  },
+  {
+   "key": "clip.end",
+   "value": -22.22,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: end of the wire loop at the right front pin",
+   "check": {
+    "part": "cover-clips",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     53,
+     -26,
+     10.5,
+     57,
+     -22,
+     11.5
+    ]
+   }
+  },
+  {
+   "key": "wall.post.1",
+   "value": [
+    -52.67,
+    52.52,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "screw-posts",
+    "what": "centre",
+    "within": [
+     -53.67,
+     51.52,
+     10.5,
+     -51.67,
+     53.52,
+     12.0
+    ]
+   }
+  },
+  {
+   "key": "wall.post.2",
+   "value": [
+    52.34,
+    52.45,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "screw-posts",
+    "what": "centre",
+    "within": [
+     51.34,
+     51.45,
+     10.5,
+     53.34,
+     53.45,
+     12.0
+    ]
+   }
+  },
+  {
+   "key": "wall.post.3",
+   "value": [
+    -52.54,
+    -52.37,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "screw-posts",
+    "what": "centre",
+    "within": [
+     -53.54,
+     -53.37,
+     10.5,
+     -51.54,
+     -51.37,
+     12.0
+    ]
+   }
+  },
+  {
+   "key": "wall.post.4",
+   "value": [
+    52.24,
+    -52.36,
+    null
+   ],
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: middle of the bright disc",
+   "check": {
+    "part": "screw-posts",
+    "what": "centre",
+    "within": [
+     51.24,
+     -53.36,
+     10.5,
+     53.24,
+     -51.36,
+     12.0
+    ]
+   }
+  },
+  {
+   "key": "choke.top",
+   "value": 47.1,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: upper face of the ferrite, four points",
+   "check": {
+    "part": "power-supply",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -40,
+     -2,
+     44,
+     -38,
+     1,
+     47.5
+    ]
+   }
+  },
+  {
+   "key": "transformer.top",
+   "value": 46.25,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: upper face of the ferrite, five points",
+   "check": {
+    "part": "power-supply",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     14,
+     -39,
+     44,
+     16.5,
+     -35.5,
+     46
+    ]
+   }
+  },
+  {
+   "key": "coil.top",
+   "value": 43.75,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: upper face of the ferrite of the small coil",
+   "check": {
+    "part": "power-supply",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     46,
+     -19,
+     42.4,
+     48.2,
+     -17,
+     43.6
+    ]
+   }
+  },
+  {
+   "key": "speaker.lid",
+   "value": 25.2,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: upper face of the lid, mean over 10 mm of its length",
+   "check": {
+    "part": "speaker",
+    "what": "max",
+    "axis": "z",
+    "within": [
+     -47,
+     -20,
+     24.5,
+     -39,
+     -12,
+     25.1
+    ]
+   }
+  },
+  {
+   "key": "plate.lip.right",
+   "value": 59.25,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: turned-down lip of the antenna plate, traced all round",
+   "check": {
+    "part": "antenna-plate",
+    "what": "max",
+    "axis": "x",
+    "within": [
+     58.9,
+     -40,
+     8.2,
+     59.6,
+     40,
+     9.2
+    ]
+   }
+  },
+  {
+   "key": "plate.lip.left",
+   "value": -59.55,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: turned-down lip of the antenna plate, traced all round",
+   "check": {
+    "part": "antenna-plate",
+    "what": "min",
+    "axis": "x",
+    "within": [
+     -60,
+     -40,
+     8.2,
+     -59,
+     40,
+     9.2
+    ]
+   }
+  },
+  {
+   "key": "inlet.pin.tip",
+   "value": 62.55,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: rounded end of the pin",
+   "check": {
+    "part": "power-inlet",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     26,
+     60.5,
+     21.5,
+     28,
+     62.9,
+     22.9
+    ]
+   }
+  },
+  {
+   "key": "inlet.flange",
+   "value": 24.5,
+   "unit": "mm",
+   "tol": 0.4,
+   "source": "scan: across the flange, x 19.0 to 43.5",
+   "check": {
+    "part": "power-inlet",
+    "what": "size",
+    "axis": "x",
+    "within": [
+     30,
+     57,
+     22,
+     33,
+     59,
+     25
+    ]
+   }
+  },
+  {
+   "key": "ethernet.floor",
+   "value": 13.6,
+   "unit": "mm",
+   "tol": 0.3,
+   "source": "scan: lower face of the metal shell",
+   "check": {
+    "part": "rear-ports",
+    "what": "min",
+    "axis": "z",
+    "within": [
+     9,
+     52,
+     13.2,
+     10.5,
+     58,
+     14.2
+    ]
+   }
+  },
+  {
+   "key": "ethernet.contacts",
+   "value": 57.0,
+   "unit": "mm",
+   "tol": 0.2,
+   "source": "scan: front bend of the eight contacts",
+   "check": {
+    "part": "rear-ports",
+    "what": "max",
+    "axis": "y",
+    "within": [
+     5.9,
+     56.2,
+     15.7,
+     13.5,
+     56.9,
+     16.9
+    ]
+   }
+  },
+  {
+   "key": "mass",
+   "value": 670,
+   "unit": "g",
+   "source": "specs: 0.67 kg with the M4, without the cord; checked by the mass gate"
+  }
+ ],
+ "inferred": {
+  "speaker cone and frame": {
+   "basis": "mechanism",
+   "from": "a small moving-coil loudspeaker, whose frame, cone and rubber ring close the round opening in front of the coil",
+   "source": "the scan shows the magnet, the steel cup, the coil and the opening; streaks from the magnet hide the cone"
+  },
+  "silicon inside the chips": {
+   "basis": "mechanism",
+   "from": "a packaged chip: one die on a small board, about 0.6 of the package across",
+   "source": "the scan shows the packages, their solder balls and their height, not the dies"
+  },
+  "turns in the coils": {
+   "basis": "mechanism",
+   "from": "copper wound to fill the measured section of each coil",
+   "source": "the scan shows every turn of the thick winding of the main transformer and of the two ring chokes; in the other coils only the section and some rings can be told apart"
+  }
+ },
+ "unmeasured": {}
+}

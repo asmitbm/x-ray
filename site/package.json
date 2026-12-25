@@ -1,0 +1,38 @@
+{
+  "name": "xray-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "figures": "node ../scripts/export-site.mjs",
+    "models": "node gallery/pack.mjs",
+    "prints": "node ../scripts/build-prints.mjs",
+    "gallery": "node ../scripts/build-gallery.mjs",
+    "stills": "node ../scripts/site-stills.mjs",
+    "pack": "node ../scripts/pack-skill.mjs"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "3.61.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tabler/icons": "3.61.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vgpu/wgsl": "0.7.1",
+    "earcut": "3.3.0",
+    "esbuild": "0.28.2",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "meshoptimizer": "1.3.0",
+    "typescript": "^5",
+    "vgpu": "0.7.1",
+    "webgpu": "0.4.0"
+  }
+}

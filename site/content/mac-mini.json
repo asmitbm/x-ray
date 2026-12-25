@@ -1,0 +1,267 @@
+{
+ "slug": "mac-mini",
+ "riso": {
+  "paper": "sky",
+  "parts": [
+   "heat-sink",
+   "fan"
+  ]
+ },
+ "title": "Mac mini",
+ "caption": "A Mac mini from 2024 with the M4 chip, 256 GB of storage and Gigabit Ethernet, seen from above with the front at the bottom. Its shapes and places were measured in a CT scan that Lumafield made for iFixit, most of them to within 0.3 mm. The outside was checked against Apple's own pictures. The names, the screws and the order in which the parts come out are from Apple's repair manual. The storage card was measured in a second, finer scan. How dense each material looks was set against a real X-ray of the same machine. Some things did not show clearly in the scan and are estimated: the thickness of the thinnest sheets, the insides of the chips, the cone of the speaker, and the layers and turns in some of the coils and capacitors.",
+ "sources": [
+  {
+   "label": "iFixit, Mac mini (2024) teardown with an X-ray picture and a CT scan",
+   "url": "https://www.ifixit.com/News/104302/all-hail-the-return-of-upgradeable-storage-mac-mini-2024-teardown"
+  },
+  {
+   "label": "Lumafield, CT scan of the Mac mini with the M4",
+   "url": "https://voyager.lumafield.com/project/e05cd399-b030-4e52-ba67-62b04a365d05"
+  },
+  {
+   "label": "iFixit, the storage cards of the Mac mini",
+   "url": "https://www.ifixit.com/News/105220/could-you-hack-a-new-mac-mini-ssd"
+  },
+  {
+   "label": "Lumafield, CT scan of the 256 GB storage card",
+   "url": "https://voyager.lumafield.com/project/ea378408-befa-4202-aa1a-3ee0aaa4be96"
+  },
+  {
+   "label": "Apple, Mac mini (2024) Repair Manual",
+   "url": "https://support.apple.com/en-us/121508"
+  },
+  {
+   "label": "Apple, Mac mini (2024) technical specifications",
+   "url": "https://support.apple.com/en-us/121555"
+  },
+  {
+   "label": "Apple Newsroom, pictures and cooling film of the Mac mini",
+   "url": "https://www.apple.com/newsroom/2024/10/apples-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/"
+  },
+  {
+   "label": "iFixit, chips on the logic board",
+   "url": "https://www.ifixit.com/Guide/Mac+mini+2024+Chip+ID/178986"
+  },
+  {
+   "label": "ChargerLAB, teardown of the power supply",
+   "url": "https://www.chargerlab.com/teardown-of-apple-m4-mac-mini-a3238/"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "bottom-cover",
+   "label": "Bottom cover with its round foot, 108 louvres and the power button"
+  },
+  {
+   "id": "antenna-plate",
+   "label": "Antenna plate with the antennas, the Wi-Fi board and the battery"
+  },
+  {
+   "id": "fan-speaker",
+   "label": "Fan and speaker"
+  },
+  {
+   "id": "ssd-io",
+   "label": "SSD, front USB-C ports and the audio board"
+  },
+  {
+   "id": "logic-board",
+   "label": "Logic board with its heat sink and the rear ports"
+  },
+  {
+   "id": "power-supply",
+   "label": "Power supply with the power inlet"
+  },
+  {
+   "id": "housing",
+   "label": "Housing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "bottom-cover",
+   "name": "Bottom cover",
+   "detail": "black plastic with a round foot and 108 slots for the air",
+   "material": "plastic",
+   "assembly": "bottom-cover"
+  },
+  {
+   "id": "power-button",
+   "name": "Power button",
+   "detail": "a cap under the rear corner, with its switch and a small board",
+   "material": "steel",
+   "assembly": "bottom-cover"
+  },
+  {
+   "id": "antenna-plate",
+   "name": "Antenna plate",
+   "detail": "thin steel full of holes for the air, with the cable of the power button",
+   "material": "steel",
+   "assembly": "antenna-plate"
+  },
+  {
+   "id": "wi-fi-antennas",
+   "name": "Wi-Fi antennas",
+   "detail": "three steel trays, each with a copper strip and its own cable",
+   "material": "steel",
+   "assembly": "antenna-plate"
+  },
+  {
+   "id": "battery-cover",
+   "name": "Battery cover",
+   "detail": "a round steel lid over the 16 mm clock battery",
+   "material": "steel",
+   "assembly": "antenna-plate"
+  },
+  {
+   "id": "audio-board",
+   "name": "Audio board",
+   "detail": "the headphone jack in its steel box, and the status light on a ribbon",
+   "material": "FR4 board",
+   "assembly": "ssd-io"
+  },
+  {
+   "id": "front-usb-c-ports",
+   "name": "Front USB-C ports",
+   "detail": "two sockets on small boards, with ribbons to the logic board",
+   "material": "steel",
+   "assembly": "ssd-io"
+  },
+  {
+   "id": "antenna-connector-board-flex-cable",
+   "name": "Antenna connector board flex cable",
+   "detail": "a ribbon that folds up past the fan",
+   "material": "copper",
+   "assembly": "antenna-plate"
+  },
+  {
+   "id": "fan",
+   "name": "Fan",
+   "detail": "67 blades round a motor with nine coils, on a steel plate",
+   "material": "plastic",
+   "assembly": "fan-speaker"
+  },
+  {
+   "id": "speaker",
+   "name": "Speaker",
+   "detail": "a round magnet, a coil and a cone in a long plastic box",
+   "material": "neodymium-iron-boron",
+   "assembly": "fan-speaker"
+  },
+  {
+   "id": "ssd",
+   "name": "SSD",
+   "detail": "the 256 GB storage card with two memory chips",
+   "material": "FR4 board",
+   "assembly": "ssd-io"
+  },
+  {
+   "id": "logic-board",
+   "name": "Logic board",
+   "detail": "the M4 chip, steel covers, and small parts on both faces",
+   "material": "FR4 board",
+   "assembly": "logic-board"
+  },
+  {
+   "id": "power-supply",
+   "name": "Power supply",
+   "detail": "two transformers, two long capacitors, eight round ones and the coils that filter the mains",
+   "material": "ferrite",
+   "assembly": "power-supply"
+  },
+  {
+   "id": "housing",
+   "name": "Housing",
+   "detail": "one piece of aluminium, 1.6 mm thick at the sides",
+   "material": "aluminium",
+   "assembly": "housing"
+  },
+  {
+   "id": "screw-posts",
+   "name": "Screw posts",
+   "detail": "five threaded posts inside the housing",
+   "material": "aluminium",
+   "assembly": "housing"
+  },
+  {
+   "id": "antenna-connector-board",
+   "name": "Antenna connector board",
+   "detail": "a round board with the Wi-Fi chip, on four posts",
+   "material": "FR4 board",
+   "assembly": "antenna-plate"
+  },
+  {
+   "id": "heat-sink",
+   "name": "Heat sink",
+   "detail": "36 aluminium fins and a flat copper heat pipe that ends over the M4",
+   "material": "copper",
+   "assembly": "logic-board"
+  },
+  {
+   "id": "rear-ports",
+   "name": "Rear ports",
+   "detail": "three USB-C sockets, HDMI and Ethernet",
+   "material": "steel",
+   "assembly": "logic-board"
+  },
+  {
+   "id": "cover-clips",
+   "name": "Cover clips",
+   "detail": "four wire springs that hold the bottom cover",
+   "material": "steel",
+   "assembly": "antenna-plate"
+  },
+  {
+   "id": "rear-port-fronts",
+   "name": "Rear port fronts",
+   "detail": "the tongues of the three rear USB-C sockets",
+   "material": "copper",
+   "assembly": "logic-board"
+  },
+  {
+   "id": "front-port-fronts",
+   "name": "Front port fronts",
+   "detail": "the tongues of the two front USB-C sockets, with their screws",
+   "material": "copper",
+   "assembly": "ssd-io"
+  },
+  {
+   "id": "audio-front",
+   "name": "Light and jack fronts",
+   "detail": "the window of the status light and the mouth of the jack",
+   "material": "steel",
+   "assembly": "ssd-io"
+  },
+  {
+   "id": "ssd-edge",
+   "name": "SSD edge",
+   "detail": "the contacts of the storage card, inside the socket",
+   "material": "copper",
+   "assembly": "ssd-io"
+  },
+  {
+   "id": "power-inlet",
+   "name": "Power inlet",
+   "detail": "the mains socket with its two pins",
+   "material": "brass",
+   "assembly": "power-supply"
+  }
+ ],
+ "views": [
+  "above",
+  "side"
+ ],
+ "kv": 90,
+ "energy": null,
+ "viewBox": [
+  600,
+  560
+ ],
+ "pieces": 16632,
+ "ledger": 125,
+ "size": [
+  123.5,
+  126.1,
+  48.7
+ ]
+}

@@ -1,0 +1,794 @@
+{
+ "frame": "Millimetres. x forward from the rear axle, y to the car's left, z up from the ground the wheels stand on.",
+ "model": "Jada Toys Bigtime Muscle 1:24 R/C 2009 Corvette Stingray Concept, model 83022, item 96970, 49 MHz, FCC ID PWYJT49RX99015, board dated 2013-03-22.",
+ "sources": {
+  "top": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+  "below": "the same teardown, photographs 979101, 979102 and 979104 from below, solved on 38 shared points",
+  "loose": "the loose shell in photographs 979109 and 979124, posed on its screw posts, its outline and its contact with the table",
+  "outside": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+  "board": "photograph 979110 of the copper side, straightened on the 1.27 mm pitch of its three chips",
+  "fcc": "FCC ID PWYJT49RX99015, equipment description: 7.5 inch RC, 49 MHz, 2014",
+  "motor": "Mabuchi FA-130RA drawing for a 130 motor: can 15.1 x 20.1 mm, 25 mm long",
+  "cell": "Energizer E91 datasheet: LR6 at most 14.5 mm across and 50.5 mm long"
+ },
+ "entries": [
+  {
+   "key": "rear ear, left",
+   "value": [
+    -27.66,
+    24.63
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "rear ear, left"
+   },
+   "parts": [
+    "tub",
+    "body-screws"
+   ]
+  },
+  {
+   "key": "front lug, left",
+   "value": [
+    132.23,
+    12.44
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "front lug, left"
+   }
+  },
+  {
+   "key": "steering pivot, left",
+   "value": [
+    110.81,
+    18.46
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "steering pivot, left"
+   },
+   "parts": [
+    "knuckles",
+    "steer-cover"
+   ]
+  },
+  {
+   "key": "switch screw, left",
+   "value": [
+    85.3,
+    -2.61
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "switch screw, left"
+   },
+   "parts": [
+    "switch",
+    "switch-screws"
+   ]
+  },
+  {
+   "key": "battery box corner, rear left",
+   "value": [
+    28.7,
+    29.57
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "battery box corner, rear left"
+   },
+   "parts": [
+    "box"
+   ]
+  },
+  {
+   "key": "battery box corner, front left",
+   "value": [
+    77.13,
+    29.32
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "battery box corner, front left"
+   }
+  },
+  {
+   "key": "rear plate post, left",
+   "value": [
+    -28.72,
+    18.6
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "rear plate post, left"
+   },
+   "parts": [
+    "plate-screws",
+    "bumpers"
+   ]
+  },
+  {
+   "key": "front plate post, left",
+   "value": [
+    134.13,
+    6.84
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "front plate post, left"
+   }
+  },
+  {
+   "key": "rear ear, right",
+   "value": [
+    -27.58,
+    -24.63
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "rear ear, right"
+   },
+   "parts": [
+    "tub",
+    "body-screws"
+   ]
+  },
+  {
+   "key": "front lug, right",
+   "value": [
+    132.32,
+    -12.41
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "front lug, right"
+   }
+  },
+  {
+   "key": "steering pivot, right",
+   "value": [
+    110.99,
+    -18.29
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "steering pivot, right"
+   },
+   "parts": [
+    "knuckles",
+    "steer-cover"
+   ]
+  },
+  {
+   "key": "switch screw, right",
+   "value": [
+    85.21,
+    -17.61
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "switch screw, right"
+   },
+   "parts": [
+    "switch",
+    "switch-screws"
+   ]
+  },
+  {
+   "key": "battery box corner, front right",
+   "value": [
+    76.86,
+    -29.18
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "battery box corner, front right"
+   }
+  },
+  {
+   "key": "rear plate post, right",
+   "value": [
+    -28.68,
+    -18.53
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "rear plate post, right"
+   },
+   "parts": [
+    "plate-screws",
+    "bumpers"
+   ]
+  },
+  {
+   "key": "front plate post, right",
+   "value": [
+    134.08,
+    -6.91
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "front plate post, right"
+   }
+  },
+  {
+   "key": "board post",
+   "value": [
+    51.71,
+    -11.18
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "board post"
+   },
+   "parts": [
+    "board-screw"
+   ]
+  },
+  {
+   "key": "pod screw",
+   "value": [
+    -15.48,
+    4.97
+   ],
+   "tol": 0.5,
+   "source": "the same teardown, photographs 979101, 979102 and 979104 from below, solved on 38 shared points",
+   "check": {
+    "mark": "pod screw"
+   },
+   "parts": [
+    "clamp-screw",
+    "clamp-plate"
+   ]
+  },
+  {
+   "key": "steering tongue screw",
+   "value": [
+    84.95,
+    7.96
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "steering tongue screw"
+   },
+   "parts": [
+    "steer-screw"
+   ]
+  },
+  {
+   "key": "trim lever",
+   "value": [
+    105.49,
+    -0.22
+   ],
+   "tol": 0.5,
+   "source": "the same teardown, photographs 979101, 979102 and 979104 from below, solved on 38 shared points",
+   "check": {
+    "mark": "trim lever"
+   },
+   "parts": [
+    "trim"
+   ]
+  },
+  {
+   "key": "cover screw",
+   "value": [
+    24.8,
+    2.59
+   ],
+   "tol": 0.5,
+   "source": "the same teardown, photographs 979101, 979102 and 979104 from below, solved on 38 shared points",
+   "check": {
+    "mark": "cover screw"
+   },
+   "parts": [
+    "nut",
+    "cover-screw",
+    "cover"
+   ]
+  },
+  {
+   "key": "contact tab TL1",
+   "value": [
+    38.35,
+    31.95
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "contact tab TL1"
+   },
+   "parts": [
+    "contacts"
+   ]
+  },
+  {
+   "key": "contact tab TL2",
+   "value": [
+    60.95,
+    31.95
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "contact tab TL2"
+   },
+   "parts": [
+    "contacts"
+   ]
+  },
+  {
+   "key": "contact tab TR1",
+   "value": [
+    44.5,
+    -32.4
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "contact tab TR1"
+   },
+   "parts": [
+    "contacts"
+   ]
+  },
+  {
+   "key": "contact tab TR2",
+   "value": [
+    68.2,
+    -31.75
+   ],
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "contact tab TR2"
+   },
+   "parts": [
+    "contacts"
+   ]
+  },
+  {
+   "key": "front axle height",
+   "value": 15.35,
+   "tol": 0.3,
+   "source": "the diameter of the front tyre, 30.7 mm, on photographs 979109, 979124 and 979125",
+   "check": {
+    "part": "front-tyres",
+    "what": "centre",
+    "axis": "z"
+   }
+  },
+  {
+   "key": "rear axle height",
+   "value": 15.57,
+   "tol": 0.3,
+   "source": "the diameter of the rear tyre, 31.1 mm, on photographs 979101, 979104 and 979109",
+   "check": {
+    "part": "rear-tyres",
+    "what": "centre",
+    "axis": "z"
+   },
+   "parts": [
+    "rear-axle"
+   ]
+  },
+  {
+   "key": "wheelbase",
+   "value": 111.2,
+   "tol": 0.5,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "distance": [
+     "front axle",
+     "rear axle"
+    ],
+    "dims": 1
+   },
+   "parts": [
+    "front-tyres",
+    "rear-tyres"
+   ]
+  },
+  {
+   "key": "car length",
+   "value": 190.5,
+   "tol": 1.0,
+   "source": "FCC ID PWYJT49RX99015, equipment description: 7.5 inch RC, 49 MHz, 2014",
+   "check": {
+    "what": "size",
+    "axis": "x",
+    "mark": "body size"
+   },
+   "parts": [
+    "shell",
+    "sides"
+   ]
+  },
+  {
+   "key": "body width",
+   "value": 83.6,
+   "tol": 0.6,
+   "source": "the loose shell in photographs 979109 and 979124, posed on its screw posts, its outline and its contact with the table",
+   "check": {
+    "what": "size",
+    "axis": "y",
+    "mark": "body size"
+   }
+  },
+  {
+   "key": "roof top",
+   "value": [
+    50.6
+   ],
+   "tol": 0.5,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "mark": "roof top"
+   }
+  },
+  {
+   "key": "hood in front of the glass",
+   "value": [
+    38.6
+   ],
+   "tol": 0.5,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "mark": "hood in front of the glass"
+   }
+  },
+  {
+   "key": "hood over the front axle",
+   "value": [
+    35.2
+   ],
+   "tol": 0.5,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "mark": "hood over the front axle"
+   }
+  },
+  {
+   "key": "left front fender crest",
+   "value": [
+    35.4
+   ],
+   "tol": 0.5,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "mark": "left front fender crest"
+   }
+  },
+  {
+   "key": "rear deck",
+   "value": [
+    38.4
+   ],
+   "tol": 0.5,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "mark": "rear deck"
+   }
+  },
+  {
+   "key": "left rear fender crest",
+   "value": [
+    40.2
+   ],
+   "tol": 0.5,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "mark": "left rear fender crest"
+   }
+  },
+  {
+   "key": "sill edge",
+   "value": 2.9,
+   "tol": 1.0,
+   "source": "the loose shell in photographs 979109 and 979124, posed on its screw posts, its outline and its contact with the table",
+   "check": {
+    "what": "min",
+    "axis": "z",
+    "mark": "sill middle"
+   }
+  },
+  {
+   "key": "lamp corner, left",
+   "value": [
+    116.7,
+    31.0
+   ],
+   "tol": 1.0,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "mark": "lamp corner, left"
+   },
+   "parts": [
+    "lamps"
+   ]
+  },
+  {
+   "key": "lamp corner, right",
+   "value": [
+    116.4,
+    -31.0
+   ],
+   "tol": 1.0,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "mark": "lamp corner, right"
+   }
+  },
+  {
+   "key": "windscreen notch",
+   "value": [
+    82.05,
+    11.8
+   ],
+   "tol": 1.0,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "mark": "windscreen notch"
+   },
+   "parts": [
+    "moulding"
+   ]
+  },
+  {
+   "key": "rear window, rear corner",
+   "value": [
+    -18.5,
+    13.8
+   ],
+   "tol": 1.5,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "mark": "rear window, rear corner"
+   }
+  },
+  {
+   "key": "roof screw",
+   "value": [
+    49.65,
+    -0.2
+   ],
+   "tol": 1.0,
+   "source": "the loose shell in photographs 979109 and 979124, posed on its screw posts, its outline and its contact with the table",
+   "check": {
+    "mark": "roof screw"
+   },
+   "parts": [
+    "mould-screws"
+   ]
+  },
+  {
+   "key": "moulding screw, left",
+   "value": [
+    80.5,
+    25.97
+   ],
+   "tol": 1.0,
+   "source": "the loose shell in photographs 979109 and 979124, posed on its screw posts, its outline and its contact with the table",
+   "check": {
+    "mark": "moulding screw, left"
+   }
+  },
+  {
+   "key": "moulding screw, right",
+   "value": [
+    81.2,
+    -25.8
+   ],
+   "tol": 1.0,
+   "source": "the loose shell in photographs 979109 and 979124, posed on its screw posts, its outline and its contact with the table",
+   "check": {
+    "mark": "moulding screw, right"
+   }
+  },
+  {
+   "key": "mirror tip",
+   "value": 43.1,
+   "tol": 1.0,
+   "source": "the teardown's product photograph 979096 and ten frames of a video of the same toy (YouTube 3L_QmCQpOCE), cameras and body surface solved together on 27 points, the traced edges and the wheel hubs",
+   "check": {
+    "part": "mirrors",
+    "what": "max",
+    "axis": "y"
+   }
+  },
+  {
+   "key": "board length",
+   "value": 39.6,
+   "tol": 0.6,
+   "source": "photograph 979110 of the copper side, straightened on the 1.27 mm pitch of its three chips",
+   "check": {
+    "what": "max",
+    "axis": "y",
+    "mark": "board size"
+   },
+   "parts": [
+    "board",
+    "copper",
+    "solder",
+    "chips"
+   ]
+  },
+  {
+   "key": "board width",
+   "value": 31.8,
+   "tol": 0.6,
+   "source": "photograph 979110 of the copper side, straightened on the 1.27 mm pitch of its three chips",
+   "check": {
+    "what": "max",
+    "axis": "x",
+    "mark": "board size"
+   }
+  },
+  {
+   "key": "antenna joint",
+   "value": [
+    42.6,
+    -19.4
+   ],
+   "tol": 1.0,
+   "source": "iFixit teardown 74848, photographs 979109, 979110 and 979124 from above and 979125 with the steering open, solved together as cameras on 22 shared points; scale from the three AA cells and the 130 motors",
+   "check": {
+    "mark": "antenna joint"
+   },
+   "parts": [
+    "choke"
+   ]
+  },
+  {
+   "key": "cell length",
+   "value": 50.5,
+   "tol": 0.6,
+   "source": "Energizer E91 datasheet: LR6 at most 14.5 mm across and 50.5 mm long",
+   "check": {
+    "what": "max",
+    "axis": "y",
+    "mark": "cell size"
+   },
+   "parts": [
+    "cans"
+   ]
+  },
+  {
+   "key": "cell diameter",
+   "value": 14.1,
+   "tol": 0.4,
+   "source": "Energizer E91 datasheet: LR6 at most 14.5 mm across and 50.5 mm long",
+   "check": {
+    "what": "max",
+    "axis": "x",
+    "mark": "cell size"
+   }
+  },
+  {
+   "key": "drive motor can",
+   "value": [
+    15.1,
+    20.1
+   ],
+   "tol": 0.3,
+   "source": "Mabuchi FA-130RA drawing for a 130 motor: can 15.1 x 20.1 mm, 25 mm long",
+   "check": {
+    "mark": "drive can size"
+   },
+   "parts": [
+    "drive-can"
+   ]
+  },
+  {
+   "key": "steering motor can",
+   "value": [
+    15.1,
+    20.1
+   ],
+   "tol": 0.3,
+   "source": "Mabuchi FA-130RA drawing for a 130 motor: can 15.1 x 20.1 mm, 25 mm long",
+   "check": {
+    "mark": "steering can size"
+   },
+   "parts": [
+    "steer-can"
+   ]
+  }
+ ],
+ "inferred": {
+  "drive-gears": {
+   "basis": "mechanism",
+   "from": "a two-stage spur reduction inside the closed gear case, sized to the case and its round bulge",
+   "source": "nobody photographed the open gear case; photographs 979110 and 979128 show the motor pinion's end, the pin and the axle"
+  },
+  "gear-pin": {
+   "basis": "mechanism",
+   "from": "the pin of the hidden middle gear",
+   "source": "its end shows on the case in photograph 979128"
+  },
+  "drive-magnets": {
+   "basis": "sibling",
+   "from": "a standard 130 motor",
+   "source": "Mabuchi FA-130RA drawing for a 130 motor: can 15.1 x 20.1 mm, 25 mm long"
+  },
+  "drive-rotor": {
+   "basis": "sibling",
+   "from": "a standard 130 motor",
+   "source": "Mabuchi FA-130RA drawing for a 130 motor: can 15.1 x 20.1 mm, 25 mm long"
+  },
+  "steer-magnets": {
+   "basis": "sibling",
+   "from": "a standard 130 motor",
+   "source": "Mabuchi FA-130RA drawing for a 130 motor: can 15.1 x 20.1 mm, 25 mm long"
+  },
+  "steer-rotor": {
+   "basis": "sibling",
+   "from": "a standard 130 motor",
+   "source": "Mabuchi FA-130RA drawing for a 130 motor: can 15.1 x 20.1 mm, 25 mm long"
+  },
+  "cathodes": {
+   "basis": "sibling",
+   "from": "a standard alkaline AA cell",
+   "source": "Energizer E91 datasheet: LR6 at most 14.5 mm across and 50.5 mm long"
+  },
+  "anodes": {
+   "basis": "sibling",
+   "from": "a standard alkaline AA cell",
+   "source": "Energizer E91 datasheet: LR6 at most 14.5 mm across and 50.5 mm long"
+  }
+ },
+ "unmeasured": {
+  "grille": "width and height from the outside pictures, to about 1 mm; its two eyelets and two tabs from the loose shell",
+  "rear-trim": "traced along the tail of the loose shell in photograph 979124; its height is estimated",
+  "trimmings": "fuel cap and badge placed on the body from the video and the product photograph, to about 1 mm; their relief is estimated",
+  "mirrors": "five points crossed from seven video frames; the thickness is estimated",
+  "antenna": "route as glued in photographs 979109 and 979124, to about 2 mm; the part that hangs loose between board and shell is estimated",
+  "passives": "positions read off the straightened photograph of the copper side, to about 0.3 mm; sizes are the standard 0603, 0805 and 1206 cases",
+  "electrolytics": "three lying cans placed on photograph 979109; their windings are standard",
+  "coil": "position and size from photographs 979109 and 979124",
+  "wires": "colours and both ends from the photographs; the routes in the closed car are estimated, because the photographs show them hanging loose",
+  "drive-leads": "as the other wires",
+  "pod-case": "outline from photographs 979101, 979104, 979109 and 979128; its height over the axle is uncertain by about 1.5 mm, because two photographs disagree",
+  "pod-arms": "from photographs 979128 and 979101; their height is estimated",
+  "pod-lid": "from photograph 979110 and 979128",
+  "drive-ends": "standard 130 end cap; terminals placed on photograph 979109",
+  "drive-parts": "two chokes and one disc capacitor placed on photographs 979109 and 979124",
+  "steer-ends": "standard 130 end cap; terminals placed on photograph 979124",
+  "steer-parts": "placed on photographs 979124 and 979125",
+  "steer-gears": "pinion and middle gear seen in photograph 979125; 10 and 24 teeth counted on it, the 10 below estimated",
+  "steer-pin": "seen from above in photograph 979125",
+  "tie-bar": "outline from photographs 979101, 979102, 979124 and 979125",
+  "king-spring": "seen in photograph 979125, wire size estimated",
+  "stubs": "diameter from photographs 979102 and 979124; how deep the pins reach is estimated",
+  "hairpin": "its two legs show in photograph 979125; its size is estimated",
+  "front-rims": "five forked spokes and depth of the dish from video frames; the inside of the rim is estimated",
+  "rear-rims": "as the front rims",
+  "cover-tabs": "two tabs, from photograph 979104"
+ },
+ "notes": [
+  "The body's scale rests on photographs only: 0.965 to 0.969 of the first fit, by the posts of the loose shell and by its distance to the table. The length agrees with the 7.5 inches on the FCC record to 0.5 mm.",
+  "Outside and inside views disagree by about 2 mm lengthways on the windows and the window moulding. Each was moved half way.",
+  "In photograph 979109 the receiver board leans about 6 degrees on its one screw. It is drawn level.",
+  "The chassis stands about 1 degree nose up in the photographs. It is drawn level.",
+  "Photographs 979109 and 979124 give the rear ears 24.7 to 24.9 and 23.5 to 23.8 mm from the middle. 24.6 is drawn.",
+  "The wall of the shell measures 1.0 to 1.2 mm along the sill and about 2 mm at the tail. 1.5 mm is drawn throughout."
+ ]
+}

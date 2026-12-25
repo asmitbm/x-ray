@@ -1,0 +1,528 @@
+{
+ "slug": "dyson-supersonic",
+ "riso": {
+  "paper": "cream",
+  "parts": [
+   "cord",
+   "strain-relief",
+   "cord-grip"
+  ]
+ },
+ "title": "Dyson Supersonic",
+ "caption": "The HD08, the 120 V machine, with its outlet to the right. The outside is Dyson's own full-size drawing. The metal inside was placed from Lumafield's CT scan of a 2025 dryer: the camera was worked out for each frame of the film, and the parts were then measured in three dimensions, to about 0.5 mm in the head and 1 mm low in the handle. The joints and chips on the two ring-shaped boards were read one by one from pictures focused on each face. Two wavy heating wires run round mica fins, eleven turns each. Behind them sit a bimetal cut-out, the boards, four capacitors and two power switches. The handle holds the slide switch, the cold-shot switch, the motor and the push-on joints of the mains wires. The voltage is 85 kV, because the motor's zinc frame hides everything at less. The scan does not see through that frame either, so the magnet, bearings, pole pieces, vanes and impeller follow Dyson's motor patent and the count of 13 blades. Also estimated: the plastic bodies of the chips, the plastic frame in the handle, the thin leads where other parts hide them, the felt, and what the two small beads by the heater do. The plug is the American one. Its outside follows the line drawing in Dyson's US user guide, with the blades, which always sit 12.7 mm apart, as the ruler. Its inside was not measured on Dyson's plug: it is what such safety plugs hold, arranged as two patents show it. When the current that leaves and the current that returns differ, the ring sensor notices, the coil fires and the contacts open. The cord is 2.7 m long and is drawn short.",
+ "sources": [
+  {
+   "label": "Dyson, Supersonic technical specification (UK): the maker's own drawing at full size, measured in its vector lines for every outside edge, the handle buttons, the filter holes and the ribs of the cord sleeve",
+   "url": "https://www.dyson.co.uk/content/dam/dyson/for-business/business-refresh/docs/gb-ie/hair-care/supersonic-tech-spec.pdf"
+  },
+  {
+   "label": "Lumafield, Dead Ringers: CT scan of a genuine Supersonic from 2025. Its 174 usable film frames and 67 turntable frames were solved as cameras, and the metal and plastic inside were placed from them",
+   "url": "https://www.lumafield.com/scan-of-the-month/dupes"
+  },
+  {
+   "label": "US 10,441,050 B2, Hand held appliance (Dyson Technology), Fig. 2: lengthwise section to scale, traced for the body wall, rear cover, duct, nozzle, heater tubes and rear seal",
+   "url": "https://patents.google.com/patent/US10441050B2/en"
+  },
+  {
+   "label": "US 2017/0164711 A1, Electric motor (Dyson Technology): zinc frame, two C-shaped stator cores with four coils, four-pole magnet, two bearings with a spring, aluminium impeller",
+   "url": "https://patents.google.com/patent/US20170164711A1/en"
+  },
+  {
+   "label": "US 9,510,395 B2, Hand held appliance (Dyson Technology): the heater's two wires on mica tubes and fins, with a cut-out and a fuse",
+   "url": "https://patents.google.com/patent/US9510395B2/en"
+  },
+  {
+   "label": "iFixit, Dyson Supersonic motor replacement and its companion guides: how the sleeve, filter, switch plate, handle frame and motor come apart, with the screws",
+   "url": "https://www.ifixit.com/Guide/Dyson+Supersonic+HD01+Motor+Replacement/154868"
+  },
+  {
+   "label": "Shock Risk, Repairing a Dyson Hairdryer: photographs of the heater, fuse, motor and filter cage, and the measured heater resistance",
+   "url": "https://www.shockrisk.com/index.php/2026/01/31/repairing-a-dyson-hairdryer/"
+  },
+  {
+   "label": "Dyson, Supersonic technical specification (US, 120 V): 288 × 77 × 98 mm, glass-filled nylon, V9 motor, 1600 W, 2.7 m cord, 1 lb 13 oz with cord and plug",
+   "url": "https://www.dyson.com/content/dam/dyson/for-business/business-refresh/docs/us/hair-care/supersonic-tech-spec-us.pdf"
+  },
+  {
+   "label": "Dyson, Supersonic user guide (US), page 16: a line drawing of the American plug with its Reset and Test buttons. Read in its vector lines, with the blades as the ruler",
+   "url": "https://www.dyson.com/content/dam/dyson/maintenance/user-guides/en_US/personalcare/dysonsupersonichairdryerprofessionaledition/supersonic_user_guide_US.pdf"
+  },
+  {
+   "label": "US 5,801,912, Shock hazard protection system, Figs. 5 and 8 to 12: the plug of a hair dryer cut open, with reset button, coil, cross bar, contacts and blades in one line",
+   "url": "https://patents.google.com/patent/US5801912A/en"
+  },
+  {
+   "label": "US 5,661,623, Ground fault circuit interrupter plug, Figs. 3 and 5: contacts on spring arms, and ring sensors that both wires pass through",
+   "url": "https://patents.google.com/patent/US5661623A/en"
+  },
+  {
+   "label": "New Atlas, launch report: 27 mm motor, 13 impeller blades, up to 110,000 turns a minute",
+   "url": "https://newatlas.com/dyson-supersonic-hair-dryer/43019/"
+  }
+ ],
+ "assemblies": [
+  {
+   "id": "cover",
+   "label": "Rear cover and air duct"
+  },
+  {
+   "id": "boards",
+   "label": "Control boards and carrier"
+  },
+  {
+   "id": "heater",
+   "label": "Heater"
+  },
+  {
+   "id": "ring",
+   "label": "Outlet ring"
+  },
+  {
+   "id": "body",
+   "label": "Body"
+  },
+  {
+   "id": "buttons",
+   "label": "Handle buttons"
+  },
+  {
+   "id": "sleeve",
+   "label": "Handle sleeve"
+  },
+  {
+   "id": "filter",
+   "label": "Filter"
+  },
+  {
+   "id": "switches",
+   "label": "Switches"
+  },
+  {
+   "id": "front-frame",
+   "label": "Front half of the handle frame"
+  },
+  {
+   "id": "motor",
+   "label": "Motor"
+  },
+  {
+   "id": "frame",
+   "label": "Rear half of the handle frame and wiring"
+  },
+  {
+   "id": "cord",
+   "label": "Cord and plug"
+  }
+ ],
+ "parts": [
+  {
+   "id": "cover",
+   "name": "Rear cover and air duct, one moulding",
+   "detail": "a dished disc 77 mm across that runs into the open tube through the head, 33 mm wide inside",
+   "material": "nylon",
+   "assembly": "cover"
+  },
+  {
+   "id": "cover-seal",
+   "name": "Cover seal",
+   "detail": "an O-ring between the rear cover and the body, 72 mm across",
+   "material": "rubber",
+   "assembly": "cover"
+  },
+  {
+   "id": "mode-buttons",
+   "name": "Heat and airflow buttons",
+   "detail": "with their stems, and the light guides for the setting lamps",
+   "material": "polycarbonate",
+   "assembly": "cover"
+  },
+  {
+   "id": "rear-plate",
+   "name": "Rear ring",
+   "detail": "sits behind the boards and carries the posts for their three screws",
+   "material": "nylon",
+   "assembly": "boards"
+  },
+  {
+   "id": "main-board",
+   "name": "Control board",
+   "detail": "a ring 68 mm across round the duct, with the chips, the resistors and the two switches under the heat and airflow buttons",
+   "material": "FR4 board",
+   "assembly": "boards"
+  },
+  {
+   "id": "power-board",
+   "name": "Power board",
+   "detail": "a C-shaped ring in front of the control board, with the joints for the heater and mains leads",
+   "material": "FR4 board",
+   "assembly": "boards"
+  },
+  {
+   "id": "power-switches",
+   "name": "Power switches",
+   "detail": "two, in TO-220 cases, feeding the two heater wires",
+   "material": "copper",
+   "assembly": "boards"
+  },
+  {
+   "id": "capacitors",
+   "name": "Capacitors",
+   "detail": "four electrolytic ones, 10 × 20 mm, over the top of the duct",
+   "material": "aluminium",
+   "assembly": "boards"
+  },
+  {
+   "id": "inductor",
+   "name": "Power inductor",
+   "detail": "shielded, 10 mm square, on the control board",
+   "material": "ferrite",
+   "assembly": "boards"
+  },
+  {
+   "id": "resistors",
+   "name": "Power resistors",
+   "detail": "three, 14 mm long, standing on the power board, each with one lead looped back",
+   "material": "ceramic",
+   "assembly": "boards"
+  },
+  {
+   "id": "board-link",
+   "name": "Board header",
+   "detail": "eight pins, 2 mm apart, joining the two boards",
+   "material": "brass",
+   "assembly": "boards"
+  },
+  {
+   "id": "carrier",
+   "name": "Board carrier",
+   "detail": "a moulding that holds both boards and covers the capacitors",
+   "material": "nylon",
+   "assembly": "boards"
+  },
+  {
+   "id": "board-screws",
+   "name": "Board screws",
+   "detail": "three, holding the control board to the rear ring",
+   "material": "steel",
+   "assembly": "boards"
+  },
+  {
+   "id": "snap-ring",
+   "name": "Spring ring",
+   "detail": "open, in a groove of the duct between the boards and the heater",
+   "material": "steel",
+   "assembly": "boards"
+  },
+  {
+   "id": "heater-frame",
+   "name": "Heater frame of mica",
+   "detail": "three tubes and twenty fins",
+   "material": "mica",
+   "assembly": "heater"
+  },
+  {
+   "id": "heater-wire",
+   "name": "Heating wires",
+   "detail": "two, wound in waves round the frame, eleven turns each",
+   "material": "nichrome",
+   "assembly": "heater"
+  },
+  {
+   "id": "thermal-fuse",
+   "name": "Thermal fuse",
+   "detail": "at the outlet, with the links that put it in series with the heater",
+   "material": "steel",
+   "assembly": "heater"
+  },
+  {
+   "id": "thermistor",
+   "name": "Two small beads on fine leads",
+   "detail": "one in the air that leaves the heater, one behind it. Temperature sensors, or one of them the tip of the ioniser",
+   "material": "glass",
+   "assembly": "heater"
+  },
+  {
+   "id": "cut-out",
+   "name": "Bimetal cut-out behind the heater",
+   "detail": "a strip that bends and opens when it is too hot",
+   "material": "steel",
+   "assembly": "heater"
+  },
+  {
+   "id": "heater-terminals",
+   "name": "Heater terminals",
+   "detail": "five rings riveted to the heater frame, with the crimps for its leads",
+   "material": "brass",
+   "assembly": "heater"
+  },
+  {
+   "id": "outlet-ring",
+   "name": "Outlet ring",
+   "detail": "metal, and the attachments snap onto it",
+   "material": "steel",
+   "assembly": "ring"
+  },
+  {
+   "id": "body",
+   "name": "Body of glass-filled nylon",
+   "detail": "the outer wall, 77 mm across, chamfered at the outlet, with the neck that enters the handle",
+   "material": "nylon",
+   "assembly": "body"
+  },
+  {
+   "id": "nozzle",
+   "name": "Outlet nozzle",
+   "detail": "two rings that squeeze the hot air into a narrow slot",
+   "material": "nylon",
+   "assembly": "body"
+  },
+  {
+   "id": "handle-buttons",
+   "name": "Power slide and cold-shot button",
+   "detail": "8.4 mm across",
+   "material": "plastic",
+   "assembly": "buttons"
+  },
+  {
+   "id": "sleeve",
+   "name": "Handle sleeve",
+   "detail": "38 mm across, slides off downward",
+   "material": "nylon",
+   "assembly": "sleeve"
+  },
+  {
+   "id": "o-rings",
+   "name": "Sleeve rings",
+   "detail": "two, in rubber, that keep the sleeve from rattling on the frame",
+   "material": "rubber",
+   "assembly": "sleeve"
+  },
+  {
+   "id": "filter-cage",
+   "name": "Filter cage",
+   "detail": "about 670 round holes, twists off downward",
+   "material": "nylon",
+   "assembly": "filter"
+  },
+  {
+   "id": "filter-mesh",
+   "name": "Fine filter",
+   "detail": "a sheet of punched stainless steel in a split frame",
+   "material": "steel",
+   "assembly": "filter"
+  },
+  {
+   "id": "base-screws",
+   "name": "Filter screws",
+   "detail": "two, holding the fine filter",
+   "material": "steel",
+   "assembly": "filter"
+  },
+  {
+   "id": "switch-plate",
+   "name": "Switch plate",
+   "detail": "holds the two switches, screwed to the tray behind it",
+   "material": "plastic",
+   "assembly": "switches"
+  },
+  {
+   "id": "slide-switch",
+   "name": "Mains slide switch",
+   "detail": "with its stamped contacts and rivet",
+   "material": "copper",
+   "assembly": "switches"
+  },
+  {
+   "id": "cold-shot",
+   "name": "Cold-shot switch",
+   "detail": "on its small board",
+   "material": "FR4 board",
+   "assembly": "switches"
+  },
+  {
+   "id": "switch-seal",
+   "name": "Switch seal",
+   "detail": "rubber, under the two buttons",
+   "material": "rubber",
+   "assembly": "switches"
+  },
+  {
+   "id": "switch-screws",
+   "name": "Switch screws",
+   "detail": "four, holding the switch plate",
+   "material": "steel",
+   "assembly": "switches"
+  },
+  {
+   "id": "frame-front",
+   "name": "Handle frame, front half",
+   "detail": "a ribbed lattice above, a plain shell round the motor below",
+   "material": "nylon",
+   "assembly": "front-frame"
+  },
+  {
+   "id": "frame-screws",
+   "name": "Frame screws",
+   "detail": "three, holding the front half to the neck and the rear half",
+   "material": "steel",
+   "assembly": "front-frame"
+  },
+  {
+   "id": "motor-frame",
+   "name": "Motor frame of zinc, 27 mm across",
+   "detail": "outer wall, bearing seat and the vanes that straighten the air",
+   "material": "zinc",
+   "assembly": "motor"
+  },
+  {
+   "id": "stator",
+   "name": "Stator",
+   "detail": "two C-shaped stacks of steel sheet with a coil on each of their four arms",
+   "material": "steel",
+   "assembly": "motor"
+  },
+  {
+   "id": "rotor",
+   "name": "Rotor",
+   "detail": "a 3 mm shaft with its four-pole ring magnet",
+   "material": "neodymium",
+   "assembly": "motor"
+  },
+  {
+   "id": "bearings",
+   "name": "Bearings",
+   "detail": "two ball bearings with a spring between them",
+   "material": "steel",
+   "assembly": "motor"
+  },
+  {
+   "id": "impeller",
+   "name": "Impeller",
+   "detail": "below the motor, 13 blades, up to 110,000 turns a minute",
+   "material": "aluminium",
+   "assembly": "motor"
+  },
+  {
+   "id": "motor-board",
+   "name": "Motor board",
+   "detail": "small and eight-sided, on top of the motor, with its two-way connector",
+   "material": "FR4 board",
+   "assembly": "motor"
+  },
+  {
+   "id": "motor-mount",
+   "name": "Soft sleeve round the motor",
+   "detail": "a bellows on top, two rows of studs and a toothed edge below",
+   "material": "rubber",
+   "assembly": "motor"
+  },
+  {
+   "id": "frame-rear",
+   "name": "Handle frame, rear half",
+   "detail": "shell, honeycomb guard, wire channels, four legs and the block that holds the cord",
+   "material": "nylon",
+   "assembly": "frame"
+  },
+  {
+   "id": "switch-tub",
+   "name": "Switch tray",
+   "detail": "white, shuts the switches off from the air",
+   "material": "nylon",
+   "assembly": "frame"
+  },
+  {
+   "id": "frame-pins",
+   "name": "Cord-block screws",
+   "detail": "a long one across the cord block and one into the lower ring",
+   "material": "steel",
+   "assembly": "frame"
+  },
+  {
+   "id": "felt",
+   "name": "Felt pads against noise, below the guard",
+   "detail": "",
+   "material": "foam",
+   "assembly": "frame"
+  },
+  {
+   "id": "mains-wiring",
+   "name": "Mains wiring",
+   "detail": "live and neutral, from the cord up the back of the handle, with a push-on splice in each",
+   "material": "copper",
+   "assembly": "frame"
+  },
+  {
+   "id": "harness",
+   "name": "Inner leads",
+   "detail": "between the boards, heater, switches and motor, and the earth lead",
+   "material": "copper",
+   "assembly": "frame"
+  },
+  {
+   "id": "strain-relief",
+   "name": "Cord sleeve",
+   "detail": "ribbed rubber where the cord leaves the handle, 16 ribs",
+   "material": "rubber",
+   "assembly": "cord"
+  },
+  {
+   "id": "cord-grip",
+   "name": "Cord grip",
+   "detail": "steel wire wound round the cord to take the pull",
+   "material": "steel",
+   "assembly": "cord"
+  },
+  {
+   "id": "cord",
+   "name": "Mains cord",
+   "detail": "7 mm across, two copper wires, drawn short",
+   "material": "copper",
+   "assembly": "cord"
+  },
+  {
+   "id": "plug",
+   "name": "Safety plug",
+   "detail": "an oval block of 52 × 31 × 24 mm in two screwed halves, with a ribbed sleeve",
+   "material": "plastic",
+   "assembly": "cord"
+  },
+  {
+   "id": "plug-blades",
+   "name": "Plug blades",
+   "detail": "flat, 12.7 mm apart, one wider than the other",
+   "material": "brass",
+   "assembly": "cord"
+  },
+  {
+   "id": "plug-switch",
+   "name": "Leakage switch",
+   "detail": "trip coil and plunger, two pairs of contacts on spring arms, the Reset and Test buttons",
+   "material": "copper",
+   "assembly": "cord"
+  },
+  {
+   "id": "plug-board",
+   "name": "Leakage board",
+   "detail": "in the plug, with the ring sensor that both wires pass through",
+   "material": "FR4 board",
+   "assembly": "cord"
+  }
+ ],
+ "views": [
+  "side",
+  "front"
+ ],
+ "kv": 85,
+ "energy": null,
+ "viewBox": [
+  600,
+  540
+ ],
+ "pieces": 3726,
+ "ledger": 76,
+ "size": [
+  97.6,
+  91,
+  325.2
+ ]
+}
