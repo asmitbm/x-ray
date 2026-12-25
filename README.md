@@ -2,7 +2,7 @@
 
 Ask Claude to X-ray something. It finds out what is inside, models every part in millimetres, and exposes the model to a simulated beam. You get a web page with a radiograph you can turn in your hands.
 
-![The engine under the beam](site/public/share.jpg)
+![The engine under the beam](site/public/stills/share.jpg)
 
 The beam is the whole trick. Nothing is drawn with outlines or shaded to look right: each ray is followed through the model, the metal and plastic it crosses is added up, and the total is developed like film. Thin plastic nearly vanishes. Copper, steel and solder burn through it.
 
