@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { FilmSwitch } from "@/components/FilmSwitch";
 import { Trail } from "@/components/Trail";
 import { FILM_BOOT } from "@/lib/film";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         </footer>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
