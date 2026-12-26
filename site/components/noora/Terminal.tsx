@@ -25,7 +25,7 @@ export function Terminal({ command, title = "Terminal" }: { command: string; tit
     <div className="noora-terminal" data-copied={copied || undefined}>
       <div data-part="header">
         <span data-part="title">{title}</span>
-        <GhostButton iconOnly size="small" onClick={copy} aria-label={copied ? "Copied" : "Copy command"}><IconSwap from="copy" to="check" active={copied} /></GhostButton>
+        <GhostButton iconOnly size="small" onClick={copy} aria-label={copied ? "Copied" : title === "Terminal" ? "Copy command" : "Copy"}><IconSwap from="copy" to="check" active={copied} /></GhostButton>
       </div>
       <pre data-part="body" tabIndex={0} translate="no"><code ref={labelRef} data-part="label">{command.split("\n").map((line, i) => { const at = line.search(/\s+#/), rest = at < 0 ? "" : line.slice(at); return <span key={i}>{i ? "\n" : ""}{at < 0 ? line : line.slice(0, at)}{rest && <span data-part="note">{rest}</span>}</span>; })}</code></pre>
     </div>

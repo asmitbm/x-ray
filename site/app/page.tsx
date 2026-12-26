@@ -163,13 +163,13 @@ export default function Home() {
 node build.mjs --print    # the same, on white
 node build.mjs --audit    # runs every check`} />
           <p>To put it in a site, use an iframe, or mount the model yourself. This site does the second, with one call:</p>
-          <Code name="figure.ts">{`const figure = await mountXray({
+          <Terminal title="figure.ts" command={`const figure = await mountXray({
   stage, prims, views: ["side", "above"], kv: 60,
   fits, viewBox: [600, 420], parts, explode,
 });
 
 figure.setLook("depth");
-figure.takeApart(true);`}</Code>
+figure.takeApart(true);`} />
         </Section>
 
         <Section id="install" title="Install" no={10}>
@@ -180,7 +180,7 @@ figure.takeApart(true);`}</Code>
           <Beside note={`All ${total} objects ship with the skill as build scripts. Claude opens the closest one before it starts.`}>
             <p>That is all. It runs on Node 20.10 or newer, with nothing else to set up. Start a session and name something.</p>
           </Beside>
-          <Code wrap>/xray a Logitech Harmony 650 remote, so I can see what is inside mine</Code>
+          <Terminal title="Claude Code" command="/xray a Logitech Harmony 650 remote, so I can see what is inside mine" />
         </Section>
 
         <Section id="limits" title="Where it falls short" no={11}>
