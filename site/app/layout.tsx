@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import { FilmSwitch } from "@/components/FilmSwitch";
 import { Trail } from "@/components/Trail";
 import { FILM_BOOT } from "@/lib/film";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav aria-label="Made with"><p>Made with</p><ul><li><a href="https://vgpu.sh">vgpu</a></li><li><a href="https://allo.joshpuckett.me">Allo, by Josh Puckett</a></li><li><a href="https://paper.design/mono">Paper Mono, by Paper</a></li><li><a href="https://tuist.dev/noora">Noora, by Tuist</a></li><li><a href="https://tabler.io/icons">Tabler Icons</a></li></ul></nav>
         </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
