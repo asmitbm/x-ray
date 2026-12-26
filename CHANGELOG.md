@@ -2,6 +2,25 @@
 
 What changed, newest first. There are no version numbers yet; each cut has a date.
 
+## 2026-12-26, twenty-sixth cut
+
+Sixty pictures a second is now a rule with a check, and three faults that made every figure stutter in slow motion are gone. The finished pictures are the same.
+
+### Added
+
+- `scripts/pace.mjs`: counts the pictures in which a built page really moved, in each motion and both looks, and fails under 57 a second, with more than 4% late, with the film under 2×, or if the figure is still working 10 s after it stopped. `scripts/audit.mjs` runs it last, one figure at a time (`--pace 0` leaves it out; it is skipped where `CI` is set). On a Mac it says so when another program had the graphics card.
+- `SKILL.md` has the **pace** gate and the rule that speed is never bought with the model. `references/verify.md` has a Pace section.
+
+### Fixed
+
+- A figure that turned slowly by itself was drawn in steps. Movements under about 1.6 pixels were skipped, so the tour near the end of each swing and the last half second of a change of view came at 12 to 35 pictures a second. Every movement of a tenth of a pixel is drawn now.
+- After a change of view the object stopped about 2° short of the view. It now arrives exactly.
+- The kV was rounded after every step, so the picture stopped up to 3.4 kV from the kV asked for, and 9 kV from the default after a tour. The figure then never came to rest and kept its loop running.
+
+### Known
+
+- Five of the fifteen figures pass the pace check on an Apple M4: the Braun TP 1, the Supersonic, the Speedmaster, the Walkman and the toy car. The other ten are under 60 in Depth (the MX switch at 55, the iPhone at 52, the MX Master at 37, the helmet, the Mac mini and the Macintosh at 26), and seven of them somewhere in the X-ray look too (the Mac mini at 42, the Macintosh at 49, the rest at 54 to 56). Nothing was taken out of them to change that; they need work on the renderer.
+
 ## 2026-12-25, twenty-fifth cut
 
 ### Added

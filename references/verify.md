@@ -137,9 +137,19 @@ Move parts the way their screws come out, and leave two steps between parts that
 ```sh
 node scripts/audit.mjs <name> [<name> …] [--jobs 4] [--shards 4] [--out notes/audit]
 ```
-The same gates as `--audit`, split into groups that don't depend on each other and run side by side at low priority, ending in one line per figure. The Trent's audit is two and a half minutes of work and takes under 40 seconds this way. While fixing one thing, use the build itself with `--only=<gate>`; `--shard=0/4` replays a quarter of the take-apart.
+The same gates as `--audit`, split into groups that don't depend on each other and run side by side at low priority, then the pace check alone (`--pace 0` leaves it out), ending in one line per figure. The Trent's audit is two and a half minutes of work and takes under 40 seconds this way. While fixing one thing, use the build itself with `--only=<gate>`; `--shard=0/4` replays a quarter of the take-apart.
 
 Keep loosened tolerances and seated pairs in `ledger.json`, each with its reason, and let the build pass them on. A full-size engine needs `touch` 4 mm and `sunk` 12 mm because its pipes were read off photographs that are only that good; a phone doesn't.
+
+## Pace
+```sh
+node scripts/pace.mjs page.html [more pages] [--least 57] [--late 0.04] [--rest 10]
+```
+Opens the page in headless Chrome on this machine's graphics card and counts the pictures in which the figure moved (`stage.__moved`), not the screen's refreshes and not the passes that sharpen a still picture. It times each motion in both looks: the rocking as it slows towards the end of a swing, a turn by hand, a change of view, coming apart, a turn while apart, going together. A motion passes with at least 57 pictures a second and at most 4% of them more than 1.3 refreshes after the one before. The film must be drawn at 2×, and after each motion the figure must come to rest (`data-settled`) within 10 s. A page that fails is timed once more and keeps its better result.
+
+`scripts/audit.mjs` runs it last, one figure at a time, because two figures timed together slow each other. It is not run where `CI` is set: a machine without a graphics card says nothing about pace. On a Mac it also looks at who else used the card meanwhile, and if another program took more than 12% and the page failed, it reports `pace not measured` instead of a failure.
+
+When a motion fails, find the pass that costs it before changing anything (`references/vgpu.md`, section 5): large shells first, then parts whose rectangle covers the film. Slow motion that fails while a fast turn passes is not cost at all; something is rounding or thresholding the value being eased. The model is never the fix: no part is dropped, no outline simplified, no `density`, `samples` or resolution lowered, and the picture at rest is the same before and after.
 
 ## Exposure audit
 Wire `k.auditOrExit(prims, { view: views, kv: KV, allow })` behind `--audit` in the build and run it until it prints `exposure passed` for every view:

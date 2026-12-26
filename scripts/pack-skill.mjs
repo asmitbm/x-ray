@@ -11,7 +11,7 @@ const keep = (from) => !/(^|\/)(node_modules|\.DS_Store)(\/|$)/.test(from) && !/
 const finished = readdirSync(join(ROOT, "examples")).filter((d) => existsSync(join(ROOT, "site", "public", "figures", `${d}.json`)));
 for (const name of ["SKILL.md", "LICENSE", "kit", "references", "evals", ...finished.map((d) => join("examples", d))]) cpSync(join(ROOT, name), join(home, name), { recursive: true, filter: keep });
 mkdirSync(join(home, "scripts"));
-for (const name of ["browser.mjs", "shoot.mjs", "match.mjs", "photo.mjs", "compare.mjs", "camera.mjs", "figure.mjs", "audit.mjs", "drawing.py", "layers.mjs", "inline-kit.mjs", "build-gpu.mjs"]) cpSync(join(ROOT, "scripts", name), join(home, "scripts", name));
+for (const name of ["browser.mjs", "shoot.mjs", "match.mjs", "photo.mjs", "compare.mjs", "camera.mjs", "figure.mjs", "audit.mjs", "pace.mjs", "drawing.py", "layers.mjs", "inline-kit.mjs", "build-gpu.mjs"]) cpSync(join(ROOT, "scripts", name), join(home, "scripts", name));
 if (existsSync(OUT)) rmSync(OUT);
 execFileSync("zip", ["-qr", "-X", OUT, "xray"], { cwd: stage });
 rmSync(stage, { recursive: true });

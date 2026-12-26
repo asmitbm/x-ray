@@ -26,9 +26,9 @@ export async function mountXray({ stage, prims, prepared: given = null, views, k
   const lo = toKv(energy ? energy.min : 35), hi = toKv(energy ? energy.max : 110);
   const amount = (v) => (energy ? fromKv(v).toFixed(1) : String(Math.round(v)));
   const unit = energy ? energy.unit : "kV";
-  let view = views[0], kv = kv0, target = kv0, hot = null;
+  let view = views[0], kv = kv0, soft = kv0, target = kv0, hot = null;
   const swing = energy ? Math.min(kv0 - lo, hi - kv0) * 0.8 : Math.max(6, Math.min(22, kv0 - 35, 110 - kv0));
-  const HOLD = tours < Infinity ? 1 : 5, SWAY = tours < Infinity ? 8 : 14;
+  const HOLD = tours < Infinity ? 1 : 5, SWAY = tours < Infinity ? 8 : 14, CREEP = 0.03;
   const cost = [8, 8], gaps = [];
   let every = 1, seen = 0, late = false, strain = 0, retry = 0, flight = 0, raised = false, skip = 0, gone = false, paused = false, held = false, burst = 4, ease = 1, floor = 0.8, roof = 1, rate = 0, rated = "film", thin = false, moving = false, pace = 1 / 60, smooth = 0, frame = 0, last = 0, clock = 0, touring = !still.matches && tours > 0, visible = false, lull = 0, dirty = true, fresh = false;
   const engine = new URLSearchParams(location.search).get("engine");
@@ -307,9 +307,9 @@ export async function mountXray({ stage, prims, prepared: given = null, views, k
       if (beam) rock = Math.sin(turn * Math.PI * 2) * 0.14;
     }
     const before = kv;
-    kv = calm ? target : kv + (target - kv) * (1 - Math.exp(-dt / (touring ? 0.6 : 0.22)));
-    if (Math.abs(target - kv) < 0.05) kv = target;
-    kv = Math.round(kv * 2) / 2;
+    soft = calm ? target : soft + (target - soft) * (1 - Math.exp(-dt / (touring ? 0.6 : 0.22)));
+    if (Math.abs(target - soft) < 0.05) soft = target;
+    kv = Math.round(soft * 2) / 2;
     if (kv !== before) dirty = true;
     let turning = false, flying = false;
     if (blast) {
@@ -320,24 +320,25 @@ export async function mountXray({ stage, prims, prepared: given = null, views, k
     if (beam) {
       const base = blast && blast.open ? apartView() : beamQuatFromRows(homeRows(view));
       const goal = touring && !calm ? beamQuatMul(beamQuatAxis([0, 1, 0], rock), beamQuatMul(beamQuatAxis([1, 0, 0], rock * 0.4), base)) : quatTarget;
-      const next = calm ? goal : beamQuatSlerp(quat, goal, 1 - Math.exp(-dt / (held ? 0.045 : 0.3)));
+      const away = 2 * Math.acos(Math.min(1, Math.abs(goal[0] * quat[0] + goal[1] * quat[1] + goal[2] * quat[2] + goal[3] * quat[3]))), share = Math.max(1 - Math.exp(-dt / (held ? 0.045 : 0.3)), (CREEP * dt) / Math.max(away, 1e-9));
+      const next = calm || share >= 1 ? goal : beamQuatSlerp(quat, goal, share);
       const diff = Math.abs(1 - Math.abs(next[0] * quat[0] + next[1] * quat[1] + next[2] * quat[2] + next[3] * quat[3]));
-      if (diff > (held ? 2e-8 : 4e-7)) { quat = beamQuatNorm(next); dirty = true; }
+      if (diff > 1e-9) { quat = beamQuatNorm(next); dirty = true; }
       const left = Math.abs(1 - Math.abs(goal[0] * quat[0] + goal[1] * quat[1] + goal[2] * quat[2] + goal[3] * quat[3]));
-      turning = left > (held ? 1e-7 : 2e-6);
+      turning = left > 1e-9;
       if (!turning && !touring) quat = goal.slice();
     }
     const was = moving;
     moving = dirty;
     if (was && !dirty && beam) dirty = true;
     if (fresh && !dirty) { fresh = false; if (!covered()) { if (beam.tint(tinted())) sent(); else dirty = true; } }
-    if (dirty) { paint(); sent(); }
+    if (dirty) { paint(); sent(); stage.__moved?.push(now); }
     else if (beam && !beam.done && !covered() && !flight) {
       if (skip > 0) skip--;
       else { beam.refine(hasDepth ? (cost[0] > 6 ? 1 : 2) : burst); sent(); skip = !hasDepth ? (cost[0] > 22 ? 1 : 0) : beam.share < 0.34 ? 0 : Math.min(2, Math.floor(cost[0] / 10)); }
     }
     say();
-    const settled = !touring && kv === target && !turning && !flying && !dirty && !fresh && !reading && (!beam || beam.done || covered());
+    const settled = !touring && kv === Math.round(target * 2) / 2 && !turning && !flying && !dirty && !fresh && !reading && (!beam || beam.done || covered());
     if (settled) stage.setAttribute("data-settled", "");
     frame = visible && !paused && !settled ? requestAnimationFrame(tick) : 0;
   }
