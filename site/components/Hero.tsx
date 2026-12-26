@@ -17,6 +17,9 @@ function hullOf(spots: Spot[]): Spot[] {
 const hex = (c: string): [number, number, number] => { const s = c.trim().replace("#", ""), v = s.length < 6 ? [...s].map((d) => d + d).join("") : s; return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16) / 255) as [number, number, number]; };
 const lap = (r: number) => r - Math.round(r / FULL) * FULL;
 const degrees = (r: number) => `${Math.round((lap(r) * 180) / Math.PI)}°`.replace("-", "−");
+// One canvas has one WebGPU context, and destroying a gallery switches that context off.
+// Mounts wait their turn so one that was dropped cannot switch off the canvas of the next.
+let queue: Promise<void> = Promise.resolve();
 
 function Flip({ solid, ray }: { solid: string; ray: string }) {
   return <span className="flip"><span data-ink="solid">{solid}</span><span data-ink="ray">{ray}</span></span>;
@@ -172,9 +175,14 @@ export function Hero({ version, pieces, objects }: { version: string; pieces: nu
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    (async () => {
+    const loaded = Promise.all([loadGallery(version), loadModel(SLUG, version), loadPrints(version), document.fonts.ready]);
+    loaded.catch(() => {});
+    queue = queue.then(async () => {
       try {
-        const [kit, file, prints] = await Promise.all([loadGallery(version), loadModel(SLUG, version), loadPrints(version), document.fonts.ready]), made = await kit.mount(canvas, prints);
+        if (gone) return;
+        const [kit, file, prints] = await loaded;
+        if (gone) return;
+        const made = await kit.mount(canvas, prints);
         if (gone) { made.destroy(); return; }
         aim = kit.aim; engine = await made.add(file);
         if (gone) { made.destroy(); return; }
@@ -185,7 +193,7 @@ export function Hero({ version, pieces, objects }: { version: string; pieces: nu
         console.warn("hero: showing stills", error);
         setState("still");
       }
-    })();
+    });
     return () => { gone = true; cancelAnimationFrame(frame); removeEventListener("scroll", onScroll); clearTimeout(nap); size.disconnect(); sight.disconnect(); stop(); canvas.removeEventListener("pointerdown", down); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerup", up); canvas.removeEventListener("pointercancel", up); canvas.removeEventListener("pointerleave", leave); canvas.removeEventListener("keydown", key); canvas.removeEventListener("dblclick", reset); gallery?.destroy(); };
   }, [version]);
 
