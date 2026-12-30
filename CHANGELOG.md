@@ -2,6 +2,12 @@
 
 What changed, newest first. There are no version numbers yet; each cut has a date.
 
+## 2026-12-30, twenty-seventh cut
+
+### Fixed
+
+- iPhone 17 Pro: the traced outline of the camera plateau had one stray point, which ran 9 mm in towards the LiDAR window and back. It drew a thin sliver through the back of the enclosure there. The point is gone from `scan.json`; nothing else in the figure moved.
+
 ## 2026-12-26, twenty-sixth cut
 
 Sixty pictures a second is now a rule with a check, and three faults that made every figure stutter in slow motion are gone. The finished pictures are the same.
