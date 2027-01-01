@@ -2,6 +2,20 @@
 
 What changed, newest first. There are no version numbers yet; each cut has a date.
 
+## 2027-01-01, twenty-eighth cut
+
+The skill is for any agent that reads Agent Skills, not only Claude Code.
+
+### Changed
+
+- The skill moved into `skills/xray`, with its kit, references, tools and the scripts of its examples. Installing it copies that folder, 12 MB, where it used to copy the whole repository, 276 MB. The finished pages stay in `examples/`, and what only builds the website stays in `scripts/`.
+- The install command no longer names one agent: `npx skills add asmitbm/x-ray -g` puts the skill in `~/.agents/skills` and links it for agents that look elsewhere.
+- The instructions name what to do instead of one agent's tools, and say what to do when the agent can't start others. `SKILL.md` states what the skill needs in `compatibility`.
+
+### Fixed
+
+- The download left out `scripts/angle.mjs`, which the instructions call for.
+
 ## 2026-12-30, twenty-seventh cut
 
 ### Fixed

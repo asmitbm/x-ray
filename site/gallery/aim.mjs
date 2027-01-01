@@ -1,4 +1,4 @@
-import { beamQuatAxis, beamQuatFromRows, beamQuatMul, beamQuatToRows } from "../../kit/beam.mjs";
+import { beamQuatAxis, beamQuatFromRows, beamQuatMul, beamQuatToRows } from "../../skills/xray/kit/beam.mjs";
 
 export function aim(rows, yaw, pitch, roll = 0) {
   return beamQuatToRows(beamQuatMul(beamQuatAxis([0, 0, 1], roll), beamQuatMul(beamQuatAxis([1, 0, 0], pitch), beamQuatMul(beamQuatAxis([0, 1, 0], yaw), beamQuatFromRows(rows)))));

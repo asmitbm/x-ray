@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import { CASE, casePlan } from "./case.mjs";
 import { measure, weigh } from "./measure.mjs";
@@ -101,5 +101,5 @@ const body = k.plateHtml({
   controls: k.controlsHtml({ kv: KV, views, apart: true }),
 });
 const file = theme === "print" ? "omega-speedmaster-print.html" : "omega-speedmaster.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Omega Speedmaster, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Omega Speedmaster, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

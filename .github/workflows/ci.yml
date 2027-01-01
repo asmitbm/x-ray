@@ -38,10 +38,10 @@ jobs:
         with:
           node-version: 22
       - name: Run the gates
-        run: node scripts/audit.mjs ${{ matrix.figure }} --jobs 4
+        run: node skills/xray/scripts/audit.mjs ${{ matrix.figure }} --jobs 4
       - name: Rebuild film and print
         run: |
-          node examples/${{ matrix.figure }}/build.mjs
-          node examples/${{ matrix.figure }}/build.mjs --print
+          node skills/xray/examples/${{ matrix.figure }}/build.mjs
+          node skills/xray/examples/${{ matrix.figure }}/build.mjs --print
       - name: The pages match what was committed
         run: git diff --stat --exit-code

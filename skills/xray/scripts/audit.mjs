@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { pageFile } from "./inline-kit.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), argv = process.argv.slice(2), names = [], want = { jobs: Math.max(2, Math.floor(cpus().length / 2)), shards: 3, pace: 1, out: null };
 while (argv.length) { const word = argv.shift(); if (word.startsWith("--")) want[word.slice(2)] = word === "--out" ? argv.shift() : Number(argv.shift()); else names.push(word); }
@@ -17,7 +18,7 @@ const run = (job) => new Promise((end) => {
 });
 const work = async () => { for (let job = queue.shift(); job; job = queue.shift()) await run(job); };
 await Promise.all(Array.from({ length: want.jobs }, work));
-if (want.pace && !process.env.CI) for (const slug of slugs) { const page = join(ROOT, "examples", slug, `${slug}.html`); if (existsSync(page)) await run({ slug, name: "pace", alone: true, args: [join(ROOT, "scripts", "pace.mjs"), page] }); }
+if (want.pace && !process.env.CI) for (const slug of slugs) { const page = pageFile(join(ROOT, "examples", slug), `${slug}.html`); if (existsSync(page)) await run({ slug, name: "pace", alone: true, args: [join(ROOT, "scripts", "pace.mjs"), page] }); }
 if (want.out) { mkdirSync(want.out, { recursive: true }); for (const job of done) writeFileSync(join(want.out, `${job.slug}-${job.name.replace(/\W+/g, "-")}.txt`), job.said); }
 for (const slug of slugs) {
   const mine = done.filter((j) => j.slug === slug), bad = mine.filter((j) => !j.ok);

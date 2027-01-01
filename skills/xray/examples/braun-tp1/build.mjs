@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { tp1 } from "./model.mjs";
 import { CARRIER, RADIO, PLAYER, RX, RY, RZ, X, Y, Z } from "./place.mjs";
 import { GRILLE, WINDOW, CELLS, ROD, GANG } from "./radio.mjs";
@@ -121,5 +121,5 @@ const body = k.plateHtml({
 });
 
 const file = theme === "print" ? "braun-tp1-print.html" : "braun-tp1.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Braun TP 1, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Braun TP 1, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${p.pieces(prims)} pieces · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

@@ -192,6 +192,7 @@ blockquote cite { display: block; margin-top: 12px; font-style: normal; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; align-items: baseline; }
 .steps li::before { content: counter(step); font: 500 14px/1 var(--font-text), sans-serif; font-variant-numeric: tabular-nums; color: var(--dim); }
 
+p code { font-family: var(--font-mono), ui-monospace, monospace; font-size: .92em; }
 .code { position: relative; min-width: 0; }
 .code pre { overflow-x: auto; padding: 16px calc(var(--cell) + 44px) 16px var(--cell); font: 400 13px/21px var(--font-mono), ui-monospace, monospace; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .code code { font: inherit; }

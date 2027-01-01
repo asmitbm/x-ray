@@ -200,7 +200,7 @@ export function Hero({ version, pieces, objects }: { version: string; pieces: nu
   return (
     <section ref={rootRef} className="hero" data-state={state} data-film="solid" aria-labelledby="hero-title">
       <div className="hero-pin">
-        <h1 id="hero-title" className="unseen">X-ray, a Claude Code skill that shows what is inside real objects</h1>
+        <h1 id="hero-title" className="unseen">X-ray, a skill for AI agents that shows what is inside real objects</h1>
         <div className="hero-posters" aria-hidden="true">
           <img className="poster-solid poster-dark" src="/stills/hero-solid.webp" alt="" width={1600} height={1057} fetchPriority="high" />
           <img className="poster-solid poster-light" src="/stills/hero-solid-day.webp" alt="" width={1600} height={1057} loading="lazy" />
@@ -211,7 +211,7 @@ export function Hero({ version, pieces, objects }: { version: string; pieces: nu
         <canvas ref={canvasRef} className="hero-stage" tabIndex={0} role="img" aria-label="A Rolls-Royce Trent 970 jet engine. Arrow keys turn it. Scrolling down turns it into its X-ray." />
         <div ref={scanRef} className="scan">
           <p className="scan-tl"><span data-ink="">Rolls-Royce Trent 970</span><span data-ink="">Airbus A380, inboard</span><span data-ink="">Fan: 2.95 m, 24 blades</span><span data-ink="">Length: 8.4 m in nacelle</span><span data-ink="">Engine: 6246 kg</span></p>
-          <p className="scan-tr"><span data-ink="">X-ray</span><span data-ink="">Skill for Claude Code</span><span data-ink="">{objects} objects</span></p>
+          <p className="scan-tr"><span data-ink="">X-ray</span><span data-ink="">Skill for AI agents</span><span data-ink="">{objects} objects</span></p>
           <p className="scan-ml"><span data-ink="">Compressor</span><span data-ink="">IP 8</span><span data-ink="">HP 6</span></p>
           <p className="scan-mr"><span data-ink="">Turbine</span><span data-ink="">HP 1</span><span data-ink="">IP 1</span><span data-ink="">LP 5</span></p>
           <p className="scan-bl"><Flip solid="Solid" ray="X-ray, 6 MV" /><span data-ink="">Shafts: 3  Bearings: 8</span><span data-ink="">Fuel nozzles: 20</span><span data-ink="">Pieces: {pieces.toLocaleString("en")}</span><span data-ink="">Pipe and wire: 431 m</span><span data-ink="" ref={turnRef}>Turn: 0°  Tilt: 0°</span><span data-ink="" ref={beamRef}>Field: 0.0 × 0.0 m</span></p>

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { M, ORIGIN, shift, HOME, SHAPE } from "./model.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -84,5 +84,5 @@ const body = k.plateHtml({
   controls: k.controlsHtml({ kv: KV, views, apart: true }),
 });
 const file = theme === "print" ? "nvidia-rtx-5090-print.html" : "nvidia-rtx-5090.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "NVIDIA GeForce RTX 5090 Founders Edition, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "NVIDIA GeForce RTX 5090 Founders Edition, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

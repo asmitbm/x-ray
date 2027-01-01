@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { M, EXPLODE, ENVELOPE } from "./model.mjs";
 import { SOURCES, CAPTION, LABEL } from "./card.mjs";
 
@@ -61,5 +61,5 @@ const body = k.plateHtml({
   controls: k.controlsHtml({ kv: KV, views, apart: true }),
 });
 const file = theme === "print" ? "cherry-mx-brown-print.html" : "cherry-mx-brown.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Cherry MX Brown, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Cherry MX Brown, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${p.pieces(prims)} pieces · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

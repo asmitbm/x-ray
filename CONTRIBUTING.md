@@ -2,15 +2,19 @@
 
 You need Node 20.10 or newer and a Chrome (or Chromium) that can do WebGPU. The skill itself installs nothing. Point `CHROME_PATH` at your browser if `scripts/shoot.mjs` cannot find it.
 
-Link your checkout into Claude's skills folder and it is live in your next session:
+The skill is `skills/xray`, and everything in there is installed on people's machines, so keep it small: no built pages, no pictures. Run the commands below from that folder.
+
+Link your checkout into the skills folder most agents share and it is live in your next session. Claude Code reads its own folder, so link it there too if you use it:
 
 ```sh
-ln -s "$PWD" ~/.claude/skills/x-ray
+mkdir -p ~/.agents/skills ~/.claude/skills
+ln -s "$PWD/skills/xray" ~/.agents/skills/xray
+ln -s "$PWD/skills/xray" ~/.claude/skills/xray
 ```
 
 ## Rebuilding figures
 
-Every folder in `examples/` has one `build.mjs`:
+Every folder in the skill's `examples/` has one `build.mjs`:
 
 ```sh
 node examples/cherry-mx-brown/build.mjs           # film
@@ -18,7 +22,7 @@ node examples/cherry-mx-brown/build.mjs --print   # print
 node examples/cherry-mx-brown/build.mjs --audit   # the gates; writes nothing
 ```
 
-The pages it writes are kept in the repository. If you touched `kit/`, rebuild all eleven. A page that changed when you did not intend it to is a bug in your change, and CI fails on it.
+In this repository the pages go to the `examples/` at the top, which is kept in git. If you touched `kit/`, rebuild all of them. A page that changed when you did not intend it to is a bug in your change, and CI fails on it.
 
 The Trent is slow to audit in one go. Split it with `--only`, for example `--only=sunk` in one terminal and `--only=explode` in another.
 
@@ -29,7 +33,7 @@ If you edit a shader in `kit/gpu/`, run `npm install && npm run build` in that f
 The gates measure. They cannot tell you a picture looks wrong, so take some:
 
 ```sh
-F=examples/omega-speedmaster/omega-speedmaster.html
+F=../../examples/omega-speedmaster/omega-speedmaster.html
 node scripts/shoot.mjs $F --out shots/rest.png
 node scripts/shoot.mjs $F --out shots/turned.png --drag 0.5,0.5,0.62,0.44
 node scripts/shoot.mjs $F --out shots/apart.png --apart

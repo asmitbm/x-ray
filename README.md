@@ -1,6 +1,6 @@
 # X-ray
 
-Ask Claude to X-ray something. It finds out what is inside, models every part in millimetres, and exposes the model to a simulated beam. You get a web page with a radiograph you can turn in your hands.
+Ask your coding agent to X-ray something. It finds out what is inside, models every part in millimetres, and exposes the model to a simulated beam. You get a web page with a radiograph you can turn in your hands.
 
 ![The engine under the beam](site/public/stills/share.jpg)
 
@@ -8,19 +8,23 @@ The beam is the whole trick. Nothing is drawn with outlines or shaded to look ri
 
 ## Get it
 
-Copy this folder to `~/.claude/skills/x-ray`, or let the skills CLI do it:
+It is an [Agent Skill](https://agentskills.io), so it works in any agent that reads them: Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and others. The skills CLI puts it where your agents look:
 
 ```sh
-npx skills add asmitbm/x-ray -g -a claude-code
+npx skills add asmitbm/x-ray -g
 ```
 
-Then name an object in Claude Code:
+By hand, copy `skills/xray` to `~/.agents/skills/xray`, which most agents read. Claude Code reads `~/.claude/skills/xray`.
+
+Then name an object:
 
 ```text
 /xray a cordless drill, from the side
 ```
 
-A maker and a model number help more than anything else you can add, because Claude goes looking for drawings, repair guides and teardown photographs of exactly that thing. Mention the view if you care which way it lies, and whether the page around it is dark or light.
+In Codex, type `$xray` instead of `/xray`. Plain words work everywhere: "X-ray a cordless drill, from the side".
+
+A maker and a model number help more than anything else you can add, because the agent goes looking for drawings, repair guides and teardown photographs of exactly that thing. Mention the view if you care which way it lies, and whether the page around it is dark or light.
 
 An afternoon is normal for something dense. A phone or a camera has thousands of pieces, and each one is measured off a source.
 
@@ -60,7 +64,7 @@ If all you want is a still, ask for an SVG.
 Open any folder's `.html` file. To build one again:
 
 ```sh
-node examples/cherry-mx-brown/build.mjs
+node skills/xray/examples/cherry-mx-brown/build.mjs
 ```
 
 Each script lists where its numbers came from: Apple's and Omega's own documents, patents, an accident report, CT scans, and a great many photographs of things with their lids off.
@@ -69,18 +73,21 @@ Each script lists where its numbers came from: Apple's and Omega's own documents
 
 `--audit` runs a set of gates over a model. They fail it when a wire ends in mid-air, a screw has nothing to screw into, a board passes through a battery, a part is missing from the maker's list, the housing is emptier than a real one, or a dimension disagrees with its source. Two parts that cross while the object is coming apart fail it too. All of them pass.
 
-After that Claude photographs the page from many sides and looks.
+After that the agent photographs the page from many sides and looks.
 
 ## Finding your way around
 
 ```text
-SKILL.md        what Claude reads first
-references/     physics, research, modelling, motion, checking
-kit/            the model, the parts, the gates and the page
-kit/gpu/        the beam, in WGSL on vgpu
-examples/       the figures
-scripts/        shoot.mjs takes pictures; the rest bundle things
-evals/          prompts to try it on
+skills/xray/    the skill, all an agent needs
+  SKILL.md      what the agent reads first
+  references/   physics, research, modelling, motion, checking
+  kit/          the model, the parts, the gates and the page
+  kit/gpu/      the beam, in WGSL on vgpu
+  examples/     the script and the measurements behind each figure
+  scripts/      shoot.mjs takes pictures; the rest measure and bundle
+  evals/        prompts to try it on
+examples/       the finished pages
+scripts/        what builds the website from the skill
 site/           the website
 ```
 

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, "..");
+const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, ".."), SHOOT = join(ROOT, "skills", "xray", "scripts", "shoot.mjs");
 const OUT = process.argv[2] ?? join(ROOT, "site", "public", "stills");
 const only = process.argv.slice(3);
 const RAW = mkdtempSync(join(tmpdir(), "xray-stills-"));
@@ -37,7 +37,7 @@ async function work() {
         job.page = join(RAW, `${job.name}.html`);
         writeFileSync(job.page, html.replace(/(data-riso="{&quot;paper&quot;:&quot;)(sky|rose)&quot;/, "$1cream&quot;"));
       }
-      const said = await run(process.execPath, [join(HERE, "shoot.mjs"), job.page, "--select", ".xr-canvas", "--reduced", "--wait", "300", "--after-keys", "200", "--settle", "30000", ...(job.keys.length ? ["--key", job.keys.join(",")] : []), "--out", png]);
+      const said = await run(process.execPath, [SHOOT, job.page, "--select", ".xr-canvas", "--reduced", "--wait", "300", "--after-keys", "200", "--settle", "30000", ...(job.keys.length ? ["--key", job.keys.join(",")] : []), "--out", png]);
       if (!said.includes("no page errors")) failed.push(`${job.name}: ${said}`);
       await run("python3", ["-c", "import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]).convert('RGB')\nw,h=im.size\nim=im.crop((14,14,w-14,h-14))\nim.thumbnail((1200,1200),Image.LANCZOS)\nim.save(sys.argv[2],quality=86,method=6)", png, join(OUT, `${job.name}.webp`)]);
       console.log(job.name);
@@ -49,7 +49,7 @@ await Promise.all([work(), work(), work()]);
 if (!only.length || only.includes("films")) {
   const shots = ["film", "bone", "negative", "heat", "material", "riso"].map(async (film, turns) => {
     const png = join(RAW, `sheet-${film}.png`);
-    const said = await run(process.execPath, [join(HERE, "shoot.mjs"), join(ROOT, "examples", "cherry-mx-brown", "cherry-mx-brown.html"), "--select", ".xr-canvas", "--reduced", "--wait", "300", "--after-keys", "200", "--settle", "30000", ...(turns ? ["--key", Array(turns).fill("c").join(",")] : []), "--out", png]);
+    const said = await run(process.execPath, [SHOOT, join(ROOT, "examples", "cherry-mx-brown", "cherry-mx-brown.html"), "--select", ".xr-canvas", "--reduced", "--wait", "300", "--after-keys", "200", "--settle", "30000", ...(turns ? ["--key", Array(turns).fill("c").join(",")] : []), "--out", png]);
     if (!said.includes("no page errors")) failed.push(`sheet-${film}: ${said}`);
     await run("python3", ["-c", "import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]).convert('RGB')\nw,h=im.size\ns=int(min(w,h)*0.94)\nx=(w-s)//2;y=(h-s)//2\nim.crop((x,y,x+s,y+s)).resize((168,168),Image.LANCZOS).save(sys.argv[2],quality=88,method=6)", png, join(OUT, `sheet-${film}.webp`)]);
   });
@@ -64,7 +64,7 @@ if (!only.length || only.some((o) => "hero".startsWith(o))) {
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   const shoot = async (name, query, size = [1200, 793]) => {
-    const png = join(RAW, `${name}.png`), said = await run(process.execPath, [join(HERE, "shoot.mjs"), `http://127.0.0.1:${server.address().port}/?w=${size[0]}&h=${size[1]}&${query}`, "--select", "canvas", "--width", "1400", "--wait", "3500", "--zoom", `0,0,${size.join(",")}`, "--zoom-scale", "2", "--out", png]);
+    const png = join(RAW, `${name}.png`), said = await run(process.execPath, [SHOOT, `http://127.0.0.1:${server.address().port}/?w=${size[0]}&h=${size[1]}&${query}`, "--select", "canvas", "--width", "1400", "--wait", "3500", "--zoom", `0,0,${size.join(",")}`, "--zoom-scale", "2", "--out", png]);
     if (!said.includes("no page errors")) failed.push(`${name}: ${said}`);
     return png;
   };

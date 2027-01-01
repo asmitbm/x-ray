@@ -28,7 +28,7 @@ const PARTS = [
 ];
 
 const STEPS = [
-  ["Estimate.", "Claude tells you how big a job this is and how many hours it needs."],
+  ["Estimate.", "Your agent tells you how big a job this is and how many hours it needs."],
   ["Look it up.", "Maker’s drawings for the outside, parts lists for the components, teardown photographs and CT scans for the inside. Every picture is downloaded, looked at and measured."],
   ["Choose the film.", "How the object lies, and which views it rests in."],
   ["List the parts.", "Structure first: the frames, castings and bosses that carry everything else."],
@@ -68,7 +68,7 @@ export default function Home() {
       <Article items={PARTS}>
         <div className="intro">
           <p>Most pictures of how something is built are drawings. They show the parts somebody chose to show. A radiograph shows all of them at once, because the beam does not choose.</p>
-          <p>This skill teaches Claude Code to make them. The engine above was modelled from Rolls-Royce’s own section drawing and photographs of three bare engines. The solid version and the X-ray are the same {count("rolls-royce-trent-970").toLocaleString("en")} pieces, seen two ways. There are {total - 1} more objects in the <Link href="/collection">collection</Link>, down to a 20 mm keyboard switch.</p>
+          <p>This skill teaches your coding agent to make them. The engine above was modelled from Rolls-Royce’s own section drawing and photographs of three bare engines. The solid version and the X-ray are the same {count("rolls-royce-trent-970").toLocaleString("en")} pieces, seen two ways. There are {total - 1} more objects in the <Link href="/collection">collection</Link>, down to a 20 mm keyboard switch.</p>
         </div>
 
         <Section id="idea" title="The idea" no={1}>
@@ -88,11 +88,11 @@ export default function Home() {
         </Section>
 
         <Section id="prompt" title="Asking for one" no={2}>
-          <p>The name of the thing is enough. An exact model is better, because Claude looks for the drawings and teardowns of that one. You don’t have to know what is inside.</p>
+          <p>The name of the thing is enough. An exact model is better, because the agent looks for the drawings and teardowns of that one. You don’t have to know what is inside.</p>
           <dl className="prompts bleed">
             {PROMPTS.map(([what, line]) => <div key={line}><dt>{what}</dt><dd><Code wrap bare>{line}</Code></dd></div>)}
           </dl>
-          <p>Plain questions work too. Ask what is inside a hair dryer and Claude will offer to show you.</p>
+          <p>Plain questions work too. Ask what is inside a hair dryer and your agent will offer to show you.</p>
         </Section>
 
         <Section id="steps" title="From name to model" no={3}>
@@ -107,7 +107,7 @@ export default function Home() {
               <tr><th scope="row">Epic</th><td>A washing machine, a car</td><td>6 hours or more</td></tr>
             </tbody>
           </Table>
-          <p>Claude asks before it takes on the largest kind. For the others it starts right away, shows you an early version in under an hour, and keeps adding to it.</p>
+          <p>The agent asks before it takes on the largest kind. For the others it starts right away, shows you an early version in under an hour, and keeps adding to it.</p>
         </Section>
 
         <Section id="sum" title="One sum per pixel" no={4}>
@@ -150,7 +150,7 @@ export default function Home() {
         </Section>
 
         <Section id="checks" title="Checks that fail the build" no={8}>
-          <p>Claude can’t always see its own mistakes. So whenever one slipped through, it was turned into a check. There are twenty-one now, and a figure is not finished until all of them pass. Some of them, and what taught them:</p>
+          <p>An agent can’t always see its own mistakes. So whenever one slipped through, it was turned into a check. There are twenty-one now, and a figure is not finished until all of them pass. Some of them, and what taught them:</p>
           <Table className="bleed gates">
             <thead><tr><th scope="col">Check</th><th scope="col">Fails on</th><th scope="col">Because of</th></tr></thead>
             <tbody>{GATES.map(([name, on, from]) => <tr key={name}><th scope="row">{name}</th><td>{on}</td><td>{from}</td></tr>)}</tbody>
@@ -173,28 +173,30 @@ figure.takeApart(true);`} />
         </Section>
 
         <Section id="install" title="Install" no={10}>
-          {REPO && (<><p>Add the skill with one command:</p><Terminal command={`npx skills add ${REPO} -g -a claude-code`} /></>)}
-          <p>{REPO ? "Or download it" : "Download the skill"} and put it where Claude looks for skills:</p>
+          {REPO && (<><p>It works in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and any other agent that reads <a href="https://agentskills.io">Agent Skills</a>. One command adds it to the ones you have:</p><Terminal command={`npx skills add ${REPO} -g`} /></>)}
+          <p>{REPO ? "Or download it" : "Download the skill"} and put it in the folder most agents share. Claude Code looks in <code>~/.claude/skills</code> instead.</p>
           <p><Button variant="secondary" href={ZIP} download iconLeft={<Icon name="download" />}>Download xray.zip</Button></p>
-          <Terminal command="unzip ~/Downloads/xray.zip -d ~/.claude/skills" />
-          <Beside note={`All ${total} objects ship with the skill as build scripts. Claude opens the closest one before it starts.`}>
+          <Terminal command={`mkdir -p ~/.agents/skills
+unzip ~/Downloads/xray.zip -d ~/.agents/skills`} />
+          <Beside note={`All ${total} objects ship with the skill as build scripts. The agent opens the closest one before it starts.`}>
             <p>That is all. It runs on Node 20.10 or newer, with nothing else to set up. Start a session and name something.</p>
           </Beside>
-          <Terminal title="Claude Code" command="/xray a Logitech Harmony 650 remote, so I can see what is inside mine" />
+          <Terminal title="Your agent" command="/xray a Logitech Harmony 650 remote, so I can see what is inside mine" />
+          <p>In Codex, type <code>$xray</code> instead of <code>/xray</code>. Plain words work in all of them.</p>
         </Section>
 
         <Section id="limits" title="Where it falls short" no={11}>
           <p><b>It takes hours.</b> Most of that is reading and measuring. You can ask for a quick one, and it will have fewer parts.</p>
           <p><b>It can only draw what it can find.</b> If nobody has ever opened the thing and photographed it, the inside will be thin, and the caption will say so.</p>
           <p><b>It is physically shaped, not calibrated.</b> The materials and the maths are real, and the picture is consistent. It is not a measuring instrument.</p>
-          <p><b>It gets things wrong.</b> The first mouse was left-handed. Turn the object, compare it with the one on your desk, and tell Claude what is off.</p>
+          <p><b>It gets things wrong.</b> The first mouse was left-handed. Turn the object, compare it with the one on your desk, and tell your agent what is off.</p>
         </Section>
 
         <Section id="questions" title="Questions" no={12}>
           <div className="questions bleed">
             <details><summary>Are these real X-rays?<Icon name="chevron-down" /></summary><p>No. They are computed from 3D models. Where a real radiograph or CT scan exists, it was used to check the model.</p></details>
             <details><summary>What does it run on?<Icon name="chevron-down" /></summary><p>WebGPU, through <a href="https://vgpu.sh">vgpu</a>, in current Chrome, Edge and Safari. Browsers without it get a WebGL version with the X-ray look, and those without either get a still drawing.</p></details>
-            <details><summary>Can I edit one later?<Icon name="chevron-down" /></summary><p>Yes. The build script is a list of parts in millimetres. Change a number, or ask Claude to.</p></details>
+            <details><summary>Can I edit one later?<Icon name="chevron-down" /></summary><p>Yes. The build script is a list of parts in millimetres. Change a number, or ask your agent to.</p></details>
             <details><summary>How heavy is it?<Icon name="chevron-down" /></summary><p>It draws only while it is on screen and moving, then stops. The renderer adds about 650 KB, and an object adds between 25 KB and 5.5 MB before compression.</p></details>
             <details><summary>Is it accessible?<Icon name="chevron-down" /></summary><p>Every figure works from the keyboard, holds still when reduced motion is on, and has its parts listed as text beside it.</p></details>
             <details><summary>Who owns what?<Icon name="chevron-down" /></summary><p>The skill is MIT licensed. The products, their names and their logos belong to the companies that make them.</p></details>

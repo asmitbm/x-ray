@@ -1,6 +1,6 @@
 import earcut from "earcut";
 import { MeshoptSimplifier } from "meshoptimizer";
-import { beamHullSdf, beamOpenPoint } from "../../kit/beam.mjs";
+import { beamHullSdf, beamOpenPoint } from "../../skills/xray/kit/beam.mjs";
 
 export class Skin {
   constructor() { this.at = []; this.n = []; this.tag = []; this.index = []; this.caps = []; }

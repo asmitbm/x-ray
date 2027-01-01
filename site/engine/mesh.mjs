@@ -1,8 +1,8 @@
-import { MATERIALS, materialClass } from "../../kit/xray-kit.mjs";
-import { fair } from "../../examples/rolls-royce-trent-970/shape.mjs";
-import { EDGE, LINES, between } from "../../examples/rolls-royce-trent-970/lines.mjs";
-import { fanPoint, sectionsFor } from "../../examples/rolls-royce-trent-970/inside.mjs";
-import { thin } from "../../kit/settle.mjs";
+import { MATERIALS, materialClass } from "../../skills/xray/kit/xray-kit.mjs";
+import { fair } from "../../skills/xray/examples/rolls-royce-trent-970/shape.mjs";
+import { EDGE, LINES, between } from "../../skills/xray/examples/rolls-royce-trent-970/lines.mjs";
+import { fanPoint, sectionsFor } from "../../skills/xray/examples/rolls-royce-trent-970/inside.mjs";
+import { thin } from "../../skills/xray/kit/settle.mjs";
 
 const RAD = Math.PI / 180, MU6 = { aluminium: 0.0096, carbon: 0.0057, titanium: 0.0154, nickel: 0.031 };
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];

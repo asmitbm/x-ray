@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { M, EXPLODE, ENVELOPE, PLUGS } from "./model.mjs";
 import { SOURCES, CAPTION, LABEL } from "./card.mjs";
 
@@ -87,5 +87,5 @@ const body = k.plateHtml({
 });
 const file = theme === "print" ? "macintosh-plus-print.html" : "macintosh-plus.html";
 const html = k.pageHtml({ title: "Macintosh Plus, X-ray", theme, body, script: pageScript() + live });
-writeFileSync(join(HERE, file), html);
+writeFileSync(pageFile(HERE, file), html);
 console.log("wrote", file, `· ${(html.length / 1e6).toFixed(1)} MB · ${prims.length} primitives · ${p.pieces(prims)} pieces · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import * as S from "./shape.mjs";
 import { neck, RING, SUIT, SLOT, DOGS } from "./neck.mjs";
 import { helmet, bySide } from "./helmet.mjs";
@@ -243,6 +243,6 @@ const body = k.plateHtml({
   controls: k.controlsHtml({ kv: KV, min: 25, max: 90, views, apart: true }).replace(">profile<", ">left side<").replace(">elevation<", ">front<"),
 });
 const file = theme === "print" ? "apollo-11-helmet-print.html" : "apollo-11-helmet.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Armstrong's Apollo 11 helmet, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Armstrong's Apollo 11 helmet, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);
 export { M };

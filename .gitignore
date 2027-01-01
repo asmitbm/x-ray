@@ -4,6 +4,7 @@ node_modules/
 shots/
 /capture.png
 tmp/
+/skills/xray/examples/*/*.html
 /how-i-built-it.md
 /site/content/how-i-built-it.md
 /site/app/_how-i-built-it/

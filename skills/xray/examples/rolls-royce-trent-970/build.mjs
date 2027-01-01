@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { LINES } from "./lines.mjs";
 import { trent } from "./model.mjs";
 
@@ -93,5 +93,5 @@ const body = k.plateHtml({
   controls: k.controlsHtml({ kv: 6, min: 2, max: 9, step: 0.1, unit: "MV", unitName: "Linac energy in megavolts", views, apart: true }),
 });
 const file = theme === "print" ? "rolls-royce-trent-970-print.html" : "rolls-royce-trent-970.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Rolls-Royce Trent 970, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Rolls-Royce Trent 970, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${pieces} solids · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources · ${facts.fan.runs + facts.core.runs} runs, ${Math.round(facts.fan.metres + facts.core.metres)} m · svg ${(svg.length / 1e6).toFixed(2)} MB`);

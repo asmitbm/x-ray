@@ -3,7 +3,7 @@ import { join } from "node:path";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { HERE, SCAN, SCREWS, M, W, H, T, HW, HH, BACK, FRONT, LIFT, at } from "./model.mjs";
 import { LENS, SELFIE, GRILLE, outer, buildFrame, buildMidframe, buildLips, buildSpine, buildScreen, buildBack, buildCover, buildTray } from "./outside.mjs";
 import { buildHinge, buildClamps, buildHingeTails } from "./hinge.mjs";
@@ -173,5 +173,5 @@ const body = k.plateHtml({
   controls: k.controlsHtml({ kv: KV, views, apart: true }),
 });
 const file = theme === "print" ? "galaxy-z-fold5-print.html" : "galaxy-z-fold5.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Galaxy Z Fold5, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Galaxy Z Fold5, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

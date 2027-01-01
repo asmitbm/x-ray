@@ -14,8 +14,8 @@ const mono = localFont({ src: "../fonts/PaperMono-Regular.woff2", weight: "400",
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "X-ray, a skill for Claude Code", template: "%s, X-ray" },
-  description: "Name an object. Claude finds out how it is built, models every part, and X-rays it live in your browser.",
+  title: { default: "X-ray, a skill for AI agents", template: "%s, X-ray" },
+  description: "Name an object. Your agent finds out how it is built, models every part, and X-rays it live in your browser.",
   openGraph: { images: ["/stills/share.jpg"] },
 };
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f3f1ec" }, { color: "#05070b" }] };

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { bodySurfaces } from "./body.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -882,5 +882,5 @@ const body = k.plateHtml({
   controls: k.controlsHtml({ kv: KV, views, apart: true }),
 });
 const file = theme === "print" ? "iphone-17-pro-print.html" : "iphone-17-pro.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "iPhone 17 Pro, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "iPhone 17 Pro, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${p.pieces(prims)} pieces · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

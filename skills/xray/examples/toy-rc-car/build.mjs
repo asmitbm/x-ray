@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { car } from "./model.mjs";
 import { ENVELOPE } from "./body.mjs";
 
@@ -86,5 +86,5 @@ const body = k.plateHtml({
 });
 
 const file = theme === "print" ? "toy-rc-car-print.html" : "toy-rc-car.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Toy RC car, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Toy RC car, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${p.pieces(prims)} solids · ${prims.length} primitives · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

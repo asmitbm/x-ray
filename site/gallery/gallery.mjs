@@ -2,7 +2,7 @@ import { draw, effect, frame, geometry, init, sampler, surface, target, texture 
 import SHADERS from "xray:shaders";
 import { aim, itemOf } from "./aim.mjs";
 import { BARE, PIECE, RING, units } from "./units.mjs";
-import { PALETTES } from "../../kit/xray-kit.mjs";
+import { PALETTES } from "../../skills/xray/kit/xray-kit.mjs";
 import { uncomb, unfold } from "./fold.mjs";
 
 const ADD = { color: { src: "one", dst: "one" }, alpha: { src: "one", dst: "one" } };

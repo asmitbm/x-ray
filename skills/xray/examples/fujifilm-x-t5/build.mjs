@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { BACK, BASE, BOARD, EC, FACE, FD, GRIP, HOLES, HUMP_TOP, ISO, M, MG, PILLARS, PLATE, PORT, RD, REL, RPLATE, SEAM, SENSOR, SHOULDER, SS, WALL } from "./model.mjs";
 import { HUMP, MODE, SURROUND, bottomCover, frontCasting, facet, gripAt, gripShells, rearCover, sideWalls, socketFrame, topCover, topPlan } from "./casing.mjs";
 import { PINS, CARD_AT, JACKS, MOTOR, chamber, charge, controls, gripBoard, jackBoard, mount, shutter } from "./front.mjs";
@@ -125,5 +125,5 @@ const body = k.plateHtml({
   riso: { paper: "cream", parts: ["lens-elements", "sensor"] },
 });
 const file = theme === "print" ? "fujifilm-x-t5-print.html" : "fujifilm-x-t5.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Fujifilm X-T5, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Fujifilm X-T5, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

@@ -80,7 +80,7 @@ More about scoring against photographs:
 - Hold a straight-on photograph straight when you fit it. Left free to turn, one fit drifted by 10 degrees and hid a real error.
 
 ## Reading a PDF source
-When `WebFetch` returns a PDF as binary it saves the file; without poppler, pull the text out in Python by inflating its streams and collecting the `Tj`/`TJ` strings (the ETA sheet's parts list came out this way), or read its pages with the Read tool where page rendering is available.
+When a PDF comes back as binary, save the file; without poppler, pull the text out in Python by inflating its streams and collecting the `Tj`/`TJ` strings (the ETA sheet's parts list came out this way), or look at its pages as images where your tools can render them.
 
 ## Capture
 `scripts/shoot.mjs` drives a private Chrome with WebGPU on (`CHROME_PATH` points it at another binary). Give it a file or an address and it photographs the plate, then reports what the readout says, any page errors, and any sideways overflow.

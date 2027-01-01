@@ -2,12 +2,12 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFi
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import * as kit from "../kit/xray-kit.mjs";
-import { beamInstanceBounds, beamPrepare } from "../kit/beam.mjs";
-import { pieces } from "../kit/parts.mjs";
-import { pageScript } from "./inline-kit.mjs";
+import * as kit from "../skills/xray/kit/xray-kit.mjs";
+import { beamInstanceBounds, beamPrepare } from "../skills/xray/kit/beam.mjs";
+import { pieces } from "../skills/xray/kit/parts.mjs";
+import { pageScript } from "../skills/xray/scripts/inline-kit.mjs";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), SITE = join(ROOT, "site");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), SITE = join(ROOT, "site"), EXAMPLES = join(ROOT, "skills", "xray", "examples");
 const DATA = join(SITE, "public", "figures"), META = join(SITE, "content");
 mkdirSync(DATA, { recursive: true });
 mkdirSync(META, { recursive: true });
@@ -20,15 +20,15 @@ const cut = (html, name) => {
   const from = start + name.length + 10;
   return html.slice(from, html.indexOf("\n", from));
 };
-const ledgerOf = (slug) => { const file = join(ROOT, "examples", slug, "ledger.json"); return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")).entries ?? []).length : 0; };
+const ledgerOf = (slug) => { const file = join(EXAMPLES, slug, "ledger.json"); return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")).entries ?? []).length : 0; };
 const poseOf = (mount) => { const m = mount.match(/pose: (\{(?:[^{}]|\{[^}]*\})*\})/); return m ? new Function(`return (${m[1]})`)() : null; };
 const tuneOf = (mount) => { const m = mount.match(/tune: (\{[^}]*\})/); return m ? new Function(`return (${m[1]})`)() : {}; };
 const only = process.argv.slice(2);
-for (const slug of readdirSync(join(ROOT, "examples")).filter((d) => !d.startsWith(".") && (!only.length || only.includes(d)))) {
+for (const slug of readdirSync(EXAMPLES).filter((d) => !d.startsWith(".") && (!only.length || only.includes(d)))) {
   globalThis.xrayPlates = [];
   const log = console.log;
   console.log = () => {};
-  await import(pathToFileURL(join(ROOT, "examples", slug, "build.mjs")).href);
+  await import(pathToFileURL(join(EXAMPLES, slug, "build.mjs")).href);
   console.log = log;
   const plate = globalThis.xrayPlates.at(-1), riso = plate.riso ? { ...plate.riso, paper: "cream" } : null;
   const html = readFileSync(join(ROOT, "examples", slug, `${slug}.html`), "utf8");

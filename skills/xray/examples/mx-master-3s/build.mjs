@@ -6,7 +6,7 @@ import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
 import { beamPrepare, beamHullSdf } from "../../kit/beam.mjs";
 import { hullSolidSdf } from "../../kit/solids.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), read = (name) => JSON.parse(readFileSync(join(HERE, name), "utf8"));
 const theme = process.argv.includes("--print") ? "print" : "film";
@@ -862,5 +862,5 @@ const body = k.plateHtml({
   controls: k.controlsHtml({ kv: KV, views, apart: true }),
 });
 const file = theme === "print" ? "mx-master-3s-print.html" : "mx-master-3s.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Logitech MX Master 3S, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Logitech MX Master 3S, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${k.pieces ? k.pieces(prims) : p.pieces ? p.pieces(prims) : prims.length} pieces · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

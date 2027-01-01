@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { dryer, HX } from "./model.mjs";
 import { handle } from "./handle.mjs";
 
@@ -115,5 +115,5 @@ const body = k.plateHtml({
 });
 
 const file = theme === "print" ? "dyson-supersonic-print.html" : "dyson-supersonic.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Dyson Supersonic, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Dyson Supersonic, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);

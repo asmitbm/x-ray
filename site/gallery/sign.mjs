@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import * as p from "../../kit/parts.mjs";
+import * as p from "../../skills/xray/kit/parts.mjs";
 
 const TALL = 300, DEEP = 62, WALL = 2.6, UNIT = TALL / 1490, TIGHT = 78;
 const STROKES = {

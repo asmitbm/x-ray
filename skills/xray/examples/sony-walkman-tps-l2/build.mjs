@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as k from "../../kit/xray-kit.mjs";
 import * as p from "../../kit/parts.mjs";
 import * as A from "../../kit/audit.mjs";
-import { pageScript } from "../../scripts/inline-kit.mjs";
+import { pageFile, pageScript } from "../../scripts/inline-kit.mjs";
 import { walkman } from "./model.mjs";
 import { OUT, JACKS } from "./case.mjs";
 import { CAPSTAN, CELLS } from "./chassis.mjs";
@@ -103,5 +103,5 @@ const body = k.plateHtml({
 });
 
 const file = theme === "print" ? "sony-walkman-tps-l2-print.html" : "sony-walkman-tps-l2.html";
-writeFileSync(join(HERE, file), k.pageHtml({ title: "Sony Walkman TPS-L2, X-ray", theme, body, script: pageScript() + live }));
+writeFileSync(pageFile(HERE, file), k.pageHtml({ title: "Sony Walkman TPS-L2, X-ray", theme, body, script: pageScript() + live }));
 console.log("wrote", file, `· ${prims.length} primitives · ${M.parts.length} parts · ${EXPLODE.assemblies.length} assemblies · ${SOURCES.length} sources`);
