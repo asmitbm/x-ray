@@ -1,0 +1,22 @@
+{
+  "pictures": [
+    {
+      "what": "Lumafield's CT scan, added up from its turning film, from the side",
+      "kind": "ct",
+      "view": "side",
+      "agree": 73,
+      "without": [
+        "cord",
+        "plug"
+      ],
+      "source": "references/examples.md"
+    },
+    {
+      "what": "the same scan from the front",
+      "kind": "ct",
+      "view": "front",
+      "agree": 81,
+      "source": "references/examples.md"
+    }
+  ]
+}

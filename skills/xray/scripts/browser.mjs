@@ -20,7 +20,8 @@ export class Browser {
   static async open() {
     const home = mkdtempSync(`${tmpdir()}/xray-shoot-`), flags = ["--headless=new", "--remote-debugging-pipe", `--user-data-dir=${home}`, "--no-first-run", "--hide-scrollbars", "--allow-file-access-from-files", "--ignore-gpu-blocklist", "--enable-unsafe-webgpu", "about:blank"];
     const child = spawn(chromePath(), flags, { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] }), me = new Browser();
-    Object.assign(me, { home, child, last: 0, waiting: new Map(), heard: [], session: undefined, over: new Promise((done) => child.once("exit", done)) });
+    Object.assign(me, { home, child, last: 0, waiting: new Map(), heard: [], session: undefined, over: new Promise((done) => { child.once("exit", done); child.once("error", done); }) });
+    me.over.then((why) => { me.gone = `Chrome ${why instanceof Error ? `could not be started (${why.code ?? why.message})` : "stopped by itself"}.`; for (const job of me.waiting.values()) job.fail(new Error(me.gone)); me.waiting.clear(); });
     let text = "";
     child.stdio[4].setEncoding("utf8").on("data", (bit) => {
       const parts = (text + bit).split("\0");
@@ -42,6 +43,7 @@ export class Browser {
   ask(method, params = {}) {
     const id = ++this.last;
     return new Promise((done, fail) => {
+      if (this.gone) return fail(new Error(this.gone));
       this.waiting.set(id, { done, fail });
       this.child.stdio[3].write(`${JSON.stringify({ id, method, params, sessionId: this.session })}\0`);
     });

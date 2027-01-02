@@ -90,10 +90,11 @@ Low-level helpers, for custom shapes: `roundedRectPath`, `circlePath`, `ellipseP
 ## 7. The audits (`kit/audit.mjs`)
 | Function | What it does |
 |---|---|
-| `auditOrExit(prims, { view, kv, allow, maxEmpty, cell, threshold, coverage, outside, size, sources, margin, gap, tolerance })` | Runs, in order: sources, per-view exposure and coverage, faces, containment, support, size; prints each report and ends `audit passed` or exits 1. `maxEmpty` (0.3, or `{ view: fraction }`) is the allowed empty fraction of the housing's silhouette, `cell` (2.5 mm) the sampling grid, `threshold` (0.04) the attenuation beyond the shell that counts as "something there", `outside` the parts allowed to leave the housing, `size` the declared product size, `sources` the card's sources list, `parts` the legend rows (`Model.parts`) and `inventory` (`{ of, parts: [names], extras: [ids] }`) the manufacturer's parts list for the inventory gate, `margin` (0.3 mm) how far into the housing's wall a part may reach, `gap` (1 mm) the support tolerance, `tolerance` (0.08) the size tolerance. |
+| `auditOrExit(prims, { view, kv, sources, ledger, size, shows, tone, judged, allow, maxEmpty, cell, threshold, coverage, outside, margin, gap, tolerance })` | The six after `kv` must be given, each as its value or as `{ none: "why" }` (`sources` has no `none`). Runs every gate in turn; prints each report and ends `audit passed` or exits 1. `maxEmpty` (0.3, or `{ view: fraction }`) is the allowed empty fraction of the housing's silhouette, `cell` (2.5 mm) the sampling grid, `threshold` (0.04) the attenuation beyond the shell that counts as "something there", `outside` the parts allowed to leave the housing, `size` the declared product size, `sources` the card's sources list, `parts` the legend rows (`Model.parts`) and `inventory` (`{ of, parts: [names], extras: [ids] }`) the manufacturer's parts list for the inventory gate, `margin` (0.3 mm) how far into the housing's wall a part may reach, `gap` (1 mm) the support tolerance, `tolerance` (0.08) the size tolerance. |
 | `containmentReport`, `sunkReport`, `supportReport`, `explodeReport`, `facesReport`, `sizeReport`, `inventoryReport`, `toneReport`, `showsReport` | The individual gates, each returning `{ ok, text, … }`. `auditOrExit` also takes `seated` (pairs excused by `sunk`), `sunk` (0.5 mm), `touch` (0.3 mm), `ground` (part ids that hold everything when there is no shell), `explode` (the object from `Model.explode`). `--only=sunk,support,explode` on the command line runs only those gates while iterating (`exposure` stands for exposure, detail and coverage together), and `--shard=0/4` replays only the first quarter of the take-apart frames. |
 | `ledgerReport(prims, { prepared, ledger, marks, parts })`, `ledgerQuery(prepared, marks)` | The ledger gate and its measuring function: `{ part, what: "size" \| "centre" \| "min" \| "max", axis, within }`, `{ mark, what }`, `{ mark }`, `{ distance: [a, b], dims }`. `auditOrExit` takes `ledger` (the parsed `ledger.json`) and `marks` (`M.marks`). |
 | `toneReport`, `silhouetteReport`, `massReport`, `prescriptionReport` | Gates that run when `auditOrExit` is given their option. `tone: { views, even, middle, black, white, emptiest, reason }` (pass the figure's own `even`; a view's name as a key overrides limits for that view). `silhouette: { pictures: [{ name, eye, right, down, forward, focal, centre, perMm, points, mean, worst }], without: [parts], mean, worst, source }`: each picture is a fitted camera in the model's frame, `points` the traced outline in its pixels, `perMm` its pixels per millimetre at the object. `mass: { groups: [{ name, parts or not, grams }], within }`. `prescription: { part, axis, surfaces: [[name, station]], within, source }`. |
+| `declaredReport(options)`, `judgedReport(prims, { judged })`, `modelMark(prims)` | `declaredReport` says which of the six are missing. `judged: { pictures: [{ what, kind, of, agree, within, model or source }], floor, reason }`: `kind` is xray, ct, photograph or drawing; `of` inside or outside; `agree` the share of tiles in percent, `within` how far parts lie off in mm; `model` is the mark `--record` writes (a hash of how many pieces each part has), and a number typed in by hand gives its `source` instead. `floor` is 70. |
 | `envelope` | An option of `auditOrExit`: one closed shell that stands for the housing in the audit when the real one is several shells split at their part lines. It is never drawn. |
 | `packPrims(prims, { digits, hoist })` / `unpackPrims` | Write a page's primitives compactly: numbers rounded (0.001 mm by default) and each large numeric array stored once (a scanned surface shared by two shells); `PRIMS = ${k.packPrims(prims)}` in the page script. |
 | `kit/solids.mjs` | The solid model behind `sunk`, `support` and `explode`: `instanceSdf` and `hullSolidSdf` (signed distance of every primitive and housing; a shell is its wall band, open faces open), `partSolids` and `componentSolids` (each part, or each connected piece, as surface samples plus a gridded distance field with its negative primitives and negative hulls subtracted), `deepest(a, b, offset)` and `boxesOverlap`. |
@@ -193,13 +194,20 @@ Moves pipes, wires and looms out of each other. `craft.md`, "Dressing a machine"
 ```js
 import * as k from "./kit/xray-kit.mjs";
 import * as p from "./kit/parts.mjs";
-import { kitScript } from "./scripts/inline-kit.mjs";
+import { auditOrExit } from "./kit/audit.mjs";
+import { pageScript } from "./scripts/inline-kit.mjs";
 
 const M = new p.Model();
 const shellPart = M.part("shell", "Housing, 2 mm ABS", "plastic");
 const screws = M.part("screws", "Four screws", "steel");
 M.add(p.shell({ top: { outline: PLAN, depth: 30, draft: 0.5, fillet: 4 } }, 2, "plastic"), shellPart);
 for (const [x, y] of CORNERS) M.many(p.screw([x, y, 2], "z"), screws);
+
+if (process.argv.includes("--audit")) auditOrExit(M.prims, {
+  view: ["top"], kv: 60, parts: M.parts, sources: SOURCES, ledger: read("ledger.json"), size: [W, D, H], judged: read("judged.json"),
+  shows: [{ what: "the scroll wheel", part: "wheel", of: ["wheel"], view: "top" }], tone: { views: ["top"] },
+  handed: HANDED, wiring: { min: 8, to: ["board", "battery"] }, mechanics: { chains: [{ name: "wheel", parts: ["wheel", "axle", "bracket", "shell"] }] },
+});
 
 const fits = k.fitViews(M.prims, ["top"], 600, 340, 24);
 const out = k.render(M.prims, { view: "top", kv: 60, fit: fits.top });
@@ -208,4 +216,4 @@ const live = `mountXray({ stage: document.querySelector(".xr-stage"), prims: ${J
 const body = k.plateHtml({ fig: "Fig 1", title: "…", hint: "Drag to turn · hover a part · ← → kV", readout: "60 kV · 2 parts", legend: M.legend((m) => k.MATERIALS[m].label), caption: "…", body: `<div class="xr-stage" tabindex="0" role="slider" aria-label="…"><canvas class="xr-canvas"></canvas>${svg}</div>`, controls: k.controlsHtml({ kv: 60, views: ["top"] }) });
 writeFileSync("figure.html", k.pageHtml({ title: "…", theme: "film", body, script: pageScript() + live }));
 ```
-`import { pageScript } from "./scripts/inline-kit.mjs"`. For a static SVG, skip the script and the canvas and write `k.figureSvg({ …, standalone: "film" })` to a `.svg` file.
+`read` parses a JSON file beside the script. For a static SVG, skip the script and the canvas and write `k.figureSvg({ …, standalone: "film" })` to a `.svg` file.

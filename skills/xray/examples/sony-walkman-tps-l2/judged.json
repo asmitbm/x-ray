@@ -1,0 +1,18 @@
+{
+  "pictures": [
+    {
+      "what": "nine teardown photographs solved together as cameras",
+      "kind": "photograph",
+      "of": "inside",
+      "within": 0.3,
+      "source": "the caption"
+    },
+    {
+      "what": "four photographs of the outside, its outline on average",
+      "kind": "photograph",
+      "of": "outside",
+      "within": 0.3,
+      "source": "the caption"
+    }
+  ]
+}

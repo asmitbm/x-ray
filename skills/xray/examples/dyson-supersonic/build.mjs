@@ -63,6 +63,9 @@ if (process.argv.includes("--audit")) {
   if (process.argv.includes("--weights")) console.log([...weight.per].sort((a, b) => b[1] - a[1]).map(([id, g]) => `${id} ${g.toFixed(1)}`).join(" · "));
   if (!weight.ok) process.exitCode = 1;
   A.auditOrExit(prims, {
+    shows: [{ what: "the motor in the handle", part: "stator", of: ["stator", "rotor", "motor-frame", "bearings", "impeller"], view: "side" }, { what: "the heater", part: "heater-wire", of: ["heater-wire", "heater-frame"], view: "side" }],
+    tone: { views, even: TUNE.even, bright: TUNE.bright, emptiest: 0.07, reason: "the head is a ring round an open tube and the handle is hollow because it carries the air; the scan shows both open" },
+    judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
     view: views, kv: KV, sources: SOURCES, parts: M.parts, marks: M.marks, envelope: ENVELOPE, housings: [], ground: ["body", "plug"], handed: HANDED, explode: EXPLODE,
     ledger: existsSync(join(HERE, "ledger.json")) ? read("ledger.json") : undefined,
     outside: ["handle-buttons", "cord", "plug", "plug-blades", "plug-switch", "plug-board"], size: [97.6, 77.4, 288.7],

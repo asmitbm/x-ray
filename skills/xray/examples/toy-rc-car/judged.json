@@ -1,0 +1,18 @@
+{
+  "pictures": [
+    {
+      "what": "six of iFixit's teardown photographs solved together, screws, posts and corners",
+      "kind": "photograph",
+      "of": "inside",
+      "within": 0.5,
+      "source": "the caption"
+    },
+    {
+      "what": "a product photograph and ten frames of a video, the body's edges on average",
+      "kind": "photograph",
+      "of": "outside",
+      "within": 0.8,
+      "source": "the caption"
+    }
+  ]
+}

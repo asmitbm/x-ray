@@ -1,0 +1,24 @@
+{
+  "pictures": [
+    {
+      "what": "129 raw radiographs all round the card, from Lumafield's viewer",
+      "kind": "xray",
+      "agree": 95.6,
+      "source": "references/examples.md"
+    },
+    {
+      "what": "Lumafield's CT scan, straight down",
+      "kind": "ct",
+      "view": "above",
+      "agree": 95,
+      "source": "references/examples.md"
+    },
+    {
+      "what": "over the slot edge, which the scanner never looked along",
+      "kind": "ct",
+      "view": "side",
+      "agree": 50,
+      "source": "references/examples.md"
+    }
+  ]
+}

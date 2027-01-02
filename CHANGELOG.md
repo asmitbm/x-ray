@@ -2,6 +2,33 @@
 
 What changed, newest first. There are no version numbers yet; each cut has a date.
 
+## 2027-01-02, twenty-ninth cut
+
+First tries were sometimes thin, and two agents gave two different figures of one object. One reason was that the audit passed a figure that had skipped the work; another, that nothing told an agent the object was already finished.
+
+### Added
+
+- `scripts/start.mjs`, the first command of every job. If the object is one of the fifteen finished figures, the agent hands that one over. If not, it checks Node, the web, Chrome, WebGPU, and whether the agent can read a picture. `scripts/finished.json` lists the names.
+- The `declared` gate: `sources`, `ledger`, `size`, `shows`, `tone` and `judged` must be given, or refused with a reason. Before, a build that named none of them still ended `audit passed`.
+- The `judged` gate: the score against a real picture is now part of the audit. `scripts/match.mjs` and `scripts/photo.mjs` write it with `--record`, and it goes out of date when parts are added or removed.
+- `scripts/page.mjs`: fails a page that isn't the kit's own.
+- Builds take `--to <folder>`, so a figure can be written outside the skill.
+
+### Changed
+
+- `scripts/audit.mjs` takes the folder of any build, not only the names of the examples, and checks the page too.
+- `SKILL.md` lists the choices that are already made: page, version, title, opening view, colours, and which source wins when two disagree.
+- All fifteen figures declare the six. Their pages are the same as before.
+- When Chrome can't start, the tools say so instead of crashing or waiting for ever.
+
+### Fixed
+
+- Braun TP 1: the record player ran on four C cells (*Funk-Technik* no. 18 of 1959, and the Pertrix 235 in the trade catalogue), not four AA. They are drawn at their real size, with a new holder, contacts and wiring, in places that clear the mechanism. The exposure is lifted a little so the thin shells still show beside them.
+
+### Known
+
+- Braun TP 1 is the only figure without a score against a real picture, and where its record player's cells lie is an estimate.
+
 ## 2027-01-01, twenty-eighth cut
 
 The skill is for any agent that reads Agent Skills, not only Claude Code.

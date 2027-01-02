@@ -1,0 +1,17 @@
+{
+  "iphone-17-pro": { "name": "iPhone 17 Pro", "exactly": "Apple, 2025, the eSIM model, seen from the back", "also": ["iphone 17 pro", "iphone17 pro"], "not": ["pro max", "max", "air"] },
+  "galaxy-z-fold5": { "name": "Galaxy Z Fold5", "exactly": "Samsung, 2023, unfolded", "also": ["galaxy z fold5", "galaxy z fold 5", "galaxy fold 5", "galaxy fold5", "samsung fold 5", "samsung fold5", "z fold 5", "z fold5"] },
+  "mac-mini": { "name": "Mac mini", "exactly": "Apple, 2024, with the M4 chip", "also": ["mac mini"], "not": ["m1", "m2", "m3", "m4 pro", "intel", "2005", "2006", "2007", "2009", "2010", "2011", "2012", "2014", "2018", "2020", "2023"] },
+  "nvidia-rtx-5090": { "name": "GeForce RTX 5090", "exactly": "NVIDIA's own Founders Edition, 2025", "also": ["rtx 5090", "rtx5090", "geforce 5090", "nvidia 5090"], "not": ["asus", "msi", "gigabyte", "zotac", "palit", "gainward", "pny", "inno3d", "astral", "suprim", "aorus", "laptop", "mobile"] },
+  "mx-master-3s": { "name": "MX Master 3S", "exactly": "Logitech, 2022", "also": ["mx master 3s"] },
+  "dyson-supersonic": { "name": "Dyson Supersonic", "exactly": "HD08, the 120 V machine", "also": ["dyson supersonic", "supersonic hd08", "dyson hair dryer", "dyson hairdryer"], "not": ["hd01", "hd03", "hd07", "hd15", "hd16", "hd17", "nural", "supersonic r", "airwrap", "airstrait"] },
+  "fujifilm-x-t5": { "name": "Fujifilm X-T5", "exactly": "2022, with the XF 35 mm f/2 lens", "also": ["x-t5", "xt5", "x t5"], "not": ["x-t50", "x t50", "xt50"] },
+  "sony-walkman-tps-l2": { "name": "Sony Walkman TPS-L2", "exactly": "the first Walkman, 1979, with a cassette in it", "also": ["tps-l2", "tps l2", "first walkman", "original walkman", "walkman 1979", "1979 walkman", "first sony walkman", "original sony walkman"], "not": ["tps-l3", "wm-2", "wm-d6"] },
+  "omega-speedmaster": { "name": "Omega Speedmaster", "exactly": "Professional 3570.50.00 with the hand-wound calibre 1861", "also": ["omega speedmaster", "speedmaster", "moonwatch"], "not": ["3861", "321", "reduced", "automatic", "racing", "mark ii", "x-33", "x33", "super racing", "snoopy"] },
+  "macintosh-plus": { "name": "Macintosh Plus", "exactly": "Apple, the US model of 1986, with a disk in its drive", "also": ["macintosh plus", "mac plus"] },
+  "apollo-11-helmet": { "name": "Apollo 11 helmet", "exactly": "Neil Armstrong's, as he wore it on the Moon", "also": ["apollo 11 helmet", "armstrong's helmet", "armstrongs helmet", "armstrong's apollo helmet", "neil armstrong's space helmet"] },
+  "rolls-royce-trent-970": { "name": "Rolls-Royce Trent 970", "exactly": "in the inboard nacelle of an A380", "also": ["trent 970", "trent 900", "a380 engine", "engine of an a380"], "not": ["gp7200", "engine alliance"] },
+  "toy-rc-car": { "name": "Toy RC Corvette", "exactly": "Jada Toys 1:24 Corvette Stingray Concept, 49 MHz", "also": ["jada toys corvette", "jada corvette", "jada rc corvette"] },
+  "braun-tp1": { "name": "Braun TP 1", "exactly": "Dieter Rams, 1959: the T 4 radio and the P 1 record player in their carrier", "also": ["braun tp1", "braun tp 1", "braun tp-1", "tp 1 braun"] },
+  "cherry-mx-brown": { "name": "Cherry MX Brown", "exactly": "one switch under its keycap", "also": ["cherry mx brown", "mx brown"] }
+}

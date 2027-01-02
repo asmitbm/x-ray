@@ -67,6 +67,8 @@ if (process.argv.includes("--audit")) {
   console.log(weight.text);
   if (!weight.ok) process.exitCode = 1;
   A.auditOrExit(prims, {
+    shows: [{ what: "the crown", part: "crown", of: ["crown", "stem-1106"], view: "above" }, { what: "the two push-buttons of the chronograph", part: "push-buttons", of: ["push-buttons"], view: "above" }],
+    judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
     view: views, kv: KV, sources: SOURCES, handed: HANDED, mechanics: MECHANICS, wiring: { none: "the calibre 1861 is wound by hand and wholly mechanical: no battery, no electronics, no wire" },
     inventory: JSON.parse(readFileSync(join(HERE, "inventory.json"), "utf8")), ledger: LEDGER, marks: M.marks, parts: M.parts, explode: EXPLODE, size: [41.8, 48.2, 13.8],
     envelope: ENVELOPE, allow: Object.fromEntries(Object.keys(LEDGER.faint).map((id) => [id, true])), outside: ["crown", "stem-1106", "push-buttons", "case-tubes", "seals", ...BRACELET], ground: ["case-middle"], free: ["register-hands", ...BRACELET], seated: [["case-middle", "case-tubes"]],

@@ -846,6 +846,8 @@ const MECHANICS = { chains: [
   { name: "haptics", parts: ["taptic-engine", "enclosure"] }, { name: "board", parts: ["logic-board", "enclosure"] }, { name: "cameras", parts: ["camera", "enclosure"] }, { name: "battery on its tray", parts: ["battery", "enclosure"] }, { name: "port", parts: ["usb-c-connector", "enclosure"] }, { name: "charging coil to the board", parts: ["back-glass", "logic-board"] }, { name: "screen to the board", parts: ["display", "logic-board"] },
 ] };
 if (process.argv.includes("--audit")) A.auditOrExit(prims, {
+  shows: [{ what: "the three cameras", part: "camera", of: ["camera"], view: "bottom" }, { what: "the battery", part: "battery", of: ["battery"], view: "bottom" }],
+  judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
   mechanics: MECHANICS, wiring: { none: "no round wires: the CT and Apple's parts list show only flex cables, press connectors and spring contacts, and those are drawn from end to end" },
   view: views, handed: HANDED, kv: KV, allow: { "display-adhesive": true, "back-glass-adhesive": true }, outside: ["back-glass", "back-glass-adhesive", "display", "display-adhesive"],
   size: [W, H, HALF - Z.lens], sources: SOURCES, maxEmpty: 0.3, parts: M.parts, inventory: INVENTORY, explode: EXPLODE, ledger: LEDGER, marks: M.marks, mirror: M.mirrored, ...(OUTLINES ? { silhouette: OUTLINES } : {}),

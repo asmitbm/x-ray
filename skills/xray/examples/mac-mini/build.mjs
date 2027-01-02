@@ -31,6 +31,8 @@ const MECHANICS = { chains: [
 ] };
 const LEDGER = read("ledger.json"), OUTLINES = read("outline.json");
 if (process.argv.includes("--audit")) A.auditOrExit(prims, {
+  shows: [{ what: "the power supply under the lid", part: "power-supply", of: ["power-supply"], view: "above" }],
+  judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
   view: views, kv: KV, handed: HANDED, sources: SOURCES, parts: M.parts, inventory: INVENTORY, mechanics: MECHANICS,
   wiring: { min: 10, to: ["wi-fi-antennas", "antenna-connector-board", "power-button", "speaker", "power-supply", "power-inlet"] },
   outside: ["bottom-cover", "power-button", "rear-port-fronts", "front-port-fronts", "audio-front", "power-inlet"],

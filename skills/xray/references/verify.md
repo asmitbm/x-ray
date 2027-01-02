@@ -13,6 +13,7 @@ This tool exists because of the iPhone 17 Pro. That figure had passed every gate
 
 - Find the scale from two known dimensions on each axis and check it with a third. A CT render is often tilted by a degree or two and slightly in perspective: features at different depths then disagree by a few tenths of a millimetre, so register each depth layer by itself, on parts at that depth (on the iPhone the two layers drifted apart by 0.063 mm for every mm of height). Check a CT's scale bar against a known size too: one was 10% out.
 - Use every X-ray, CT and straight-on inside photograph you have, one view each. A photograph works too, because the tool falls back to comparing edges.
+- Put the score on record: `--record judged.json --kind xray --what "iFixit's X-ray of the phone"` adds it to the file the `judged` gate reads, beside the build script (`--kind ct` or `photograph`; a photograph also needs `--of inside` or `outside`). Scoring the same picture again replaces its entry. The entry remembers which parts the model had, so the gate knows when it is out of date.
 - Work the list from the top: missing, wrong, extra, then moved. Score again after each round and keep the sheets.
 - Aim for 70% of tiles or better, and be able to say why each of the others differs.
 - If the scan leaves something out (a cord, a cut-away cover), pass `--without` with those parts, and report the score both ways.
@@ -135,9 +136,9 @@ Move parts the way their screws come out, and leave two steps between parts that
 
 ## Auditing in parallel
 ```sh
-node scripts/audit.mjs <name> [<name> …] [--jobs 4] [--shards 4] [--out notes/audit]
+node scripts/audit.mjs <folder of your build, or the name of an example> [more] [--jobs 4] [--shards 4] [--out notes/audit]
 ```
-The same gates as `--audit`, split into groups that don't depend on each other and run side by side at low priority, then the pace check alone (`--pace 0` leaves it out), ending in one line per figure. The Trent's audit is two and a half minutes of work and takes under 40 seconds this way. While fixing one thing, use the build itself with `--only=<gate>`; `--shard=0/4` replays a quarter of the take-apart.
+The same gates as `--audit`, split into groups that don't depend on each other and run side by side at low priority, then the page check (`--page <file>` if it isn't beside the build script, `--page none` when the user wants only an `.svg`, `--own "why"` when they asked for a page of their own design), then the pace check alone (`--pace 0` leaves it out), ending in one line per figure. The Trent's audit is two and a half minutes of work and takes under 40 seconds this way. While fixing one thing, use the build itself with `--only=<gate>`; `--shard=0/4` replays a quarter of the take-apart.
 
 Keep loosened tolerances and seated pairs in `ledger.json`, each with its reason, and let the build pass them on. A full-size engine needs `touch` 4 mm and `sunk` 12 mm because its pipes were read off photographs that are only that good; a phone doesn't.
 
@@ -178,7 +179,7 @@ The same `--audit` (through `kit/audit.mjs`) then casts the beam through every 2
 ## The geometry gates
 Holes for the `sunk` gate: a negative primitive removes material only where a point is strictly inside it, so cut every hole a little larger than what passes through it (a screw hole to the thread's outside radius plus 0.05 mm, a jewel hole 0.02 mm over its setting) and run it 0.1 mm past both faces of the wall. A screw's thread rings sunk into its boss up to 0.4 mm read as a self-tapping fit and pass; a deeper one is a hole cut too small. Each primitive's centre is sampled as well as its surface, so a part buried whole inside another (a screw head inside a plate) is measured at its true depth.
 
-The same `--audit` ends with gates that need no looking, each born from a real mistake (the last four run when the build declares them):
+The same `--audit` ends with gates that need no looking, each born from a real mistake (`silhouette`, `mass`, `inventory` and `prescription` run when the build declares them; `sources`, `ledger`, `size`, `shows`, `tone` and `judged` must be declared, or given as `{ none: "why" }`):
 
 | Gate | Fails when | Born from |
 |---|---|---|
@@ -252,7 +253,8 @@ Go through each picture for, most common first: a part drawn with an outline; a 
 - [ ] `coverage passed` in every rest view, and the largest empty region it lists has been looked at.
 - [ ] Every tube shows its rails, every rod its bright axis, every coil its turns, every screw its thread, every cable its cores, every cell its layers, every chip its pins.
 - [ ] Recesses bleach (screw drives, encoder slots, board holes).
-- [ ] `--audit` ends `exposure passed` for every view, and every `allow` entry has been looked at.
+- [ ] `scripts/audit.mjs` says `every gate passed` for the folder of your build, and every `allow` entry, `none` and `reason` has been looked at.
+- [ ] The score against the real picture is on record, and the message to the user gives it.
 
 **Lines**
 - [ ] Every wire ends on a pad, contact or pin; every cable ends in a plug or connector shell inside the frame; every rib reaches a wall or a boss.

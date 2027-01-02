@@ -133,6 +133,8 @@ const HANDED = [
 ];
 const ENVELOPE = [{ ...p.shell({ top: { outline: outer(0), depth: T, from: -T / 2, fillet: 0.6, smooth: false } }, 0.5, "aluminium", { open: ["+z", "-z"] }), part: "envelope", label: "envelope" }];
 if (process.argv.includes("--audit")) A.auditOrExit(prims, {
+  shows: [{ what: "the hinge", part: "hinge-spine", of: ["hinge-spine", "hinge-rails", "hinge-arms", "hinge-cams", "hinge-sides", "hinge-bracket"], view: "above" }],
+  judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
   view: views, kv: KV, sources: SOURCES, parts: M.parts, marks: M.marks, envelope: ENVELOPE, handed: HANDED, explode: EXPLODE, inventory: INVENTORY, ledger: LEDGER, size: [W, H, T], maxEmpty: 0.3,
   outside: ["screen-module", "back-cover", "cover-screen", "inner-screen", "volume-button", "side-button-fingerprint-recognition-sensor", "sim-card-tray", "rear-camera-ultra-wide", "rear-camera-wide", "rear-camera-tele"], ground: ["screen-module"], housings: [], free: ["5g-mmwave-antenna"],
   mechanics: { chains: [

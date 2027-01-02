@@ -1,0 +1,23 @@
+{
+  "pictures": [
+    {
+      "what": "a real X-ray iFixit published, through its solved camera",
+      "kind": "xray",
+      "agree": 96,
+      "source": "references/examples.md"
+    },
+    {
+      "what": "Lumafield's CT scan, from above",
+      "kind": "ct",
+      "view": "above",
+      "agree": 99,
+      "source": "references/examples.md"
+    },
+    {
+      "what": "Lumafield's CT scan, from the front",
+      "kind": "ct",
+      "agree": 90,
+      "source": "references/examples.md"
+    }
+  ]
+}

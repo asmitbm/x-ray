@@ -1,0 +1,17 @@
+{
+  "pictures": [
+    {
+      "what": "museum radiographs of two flown headsets, ear cups",
+      "kind": "xray",
+      "agree": 72,
+      "source": "references/examples.md"
+    },
+    {
+      "what": "six photographs of John Young's bubble, its outline on average",
+      "kind": "photograph",
+      "of": "outside",
+      "within": 0.5,
+      "source": "the caption and outline.json"
+    }
+  ]
+}

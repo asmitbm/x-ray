@@ -6,7 +6,7 @@ import { beamViewMatrix } from "../kit/beam.mjs";
 import { Browser, nap } from "./browser.mjs";
 import { describe, solveCamera } from "./camera.mjs";
 import { compare } from "./compare.mjs";
-import { boxOf, cornersOf, primsOf } from "./figure.mjs";
+import { RECORD, boxOf, checkRecord, cornersOf, primsOf, recordScore } from "./figure.mjs";
 
 const list = (text) => text.split(",").map(Number);
 const FLAGS = {
@@ -24,6 +24,7 @@ const FLAGS = {
   without: [(text) => text.split(","), [], "parts to leave out, by id: those the real picture does not show, such as a cord or a cover the scan cut away"],
   spots: [null, false, "also list every small bright spot of the real picture (screws, magnets, contacts) and what the figure has there; for radiographs and CT"],
   out: [String, "match.png", "where to write the comparison sheet"],
+  ...RECORD,
 };
 const want = Object.fromEntries(Object.entries(FLAGS).map(([name, [, fallback]]) => [name, fallback])), rest = [], argv = process.argv.slice(2);
 while (argv.length) { const word = argv.shift(), flag = word.startsWith("--") && FLAGS[word.slice(2)]; if (flag) want[word.slice(2)] = flag[0] ? flag[0](argv.shift()) : true; else rest.push(word); }
@@ -31,6 +32,8 @@ if (!rest[0] || !want.picture || !(want.marks || (want["ref-box"] && want["world
   console.log(`node scripts/match.mjs <page.html> --picture <file> --ref-box … --world-box …\nnode scripts/match.mjs <page.html> --picture <file> --marks <file>\n\n${Object.entries(FLAGS).map(([name, [, , says]]) => `  --${name.padEnd(10)} ${says}`).join("\n")}`);
   process.exit(1);
 }
+
+checkRecord(want);
 
 const LEVEL = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 let page = resolve(rest[0]), spare = null;
@@ -102,6 +105,7 @@ try {
     if (off.length) console.log(`  close by: ${off.sort((a, b) => b.off - a.off).slice(0, 24).map((d) => `${at(d)} by ${d.off.toFixed(2)}`).join(" · ")}`);
   }
   console.log(`wrote ${want.out}`);
+  recordScore(want, resolve(rest[0]), { agree: Math.round((100 * count("good")) / Math.max(1, seen.length)), tiles: seen.length, ...(count("burnt") ? { burnt: count("burnt") } : {}) });
   if (tab.heard.length) console.log(`page errors:\n${[...new Set(tab.heard)].join("\n")}`);
 } finally { await tab.close(); if (spare) rmSync(spare, { recursive: true, force: true }); }
 process.exit(0);

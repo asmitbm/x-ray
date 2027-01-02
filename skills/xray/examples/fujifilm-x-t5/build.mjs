@@ -94,6 +94,8 @@ const MECHANICS = { chains: [
 const PRESCRIPTION = { part: "lens-elements", axis: "x", within: 0.3, source: "US 2017/0010441 A1, Example 1", surfaces: [["S1", 41.74], ["S2", 38.95], ["S3", 38.85], ["S5", 33.91], ["S6", 30.7], ["S7", 29.85], ["S9", 18.36], ["S10", 15.23], ["S11", 15.01], ["S14", 2.26], ["S15", -3.26], ["S16", -4.26]] };
 const OUTSIDE = ["lens-*", "iris", "focus", "seals", "mount", "front-controls", "viewfinder", "eyecup", "lcd", "rear-controls", "dial-*", "release", "shoe", "tripod", "bottom-cover", "screws-*", "side-walls", "front-casting", "top-cover", "rear-cover", "microphones", "ports", "leatherette", "flex-rear"];
 if (process.argv.includes("--audit")) A.auditOrExit(prims, {
+  shows: [{ what: "the glass in the lens", part: "lens-elements", of: ["lens-elements"], view: "above" }],
+  judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
   mechanics: MECHANICS, wiring: { min: 8, to: ["shutter-charge", "main-board", "jack-board", "battery-chamber", "front-controls"] }, view: views, views, kv: KV, envelope: ENVELOPE, ground: ["front-casting"],
   detail: { views: ["rear"] }, handed: HANDED, maxEmpty: 0.08, allow: { seals: ["rear"] }, outside: OUTSIDE, explode: EXPLODE, housings: [], free: ["flex-*"],
   size: [GRIP - PORT, HUMP_TOP - BASE, 9.2 - BACK], sources: SOURCES, parts: M.parts, ledger: { ...LEDGER, entries: LEDGER.entries.map(turnEntry) }, marks: Object.fromEntries(Object.entries(M.marks).map(([id, at]) => [id, seen(at)])),

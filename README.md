@@ -61,6 +61,8 @@ If all you want is a still, ask for an SVG.
 | [Braun TP 1](examples/braun-tp1) | Dieter Rams’s radio and record player, 1959 | A turntable the size of a record’s label, driven on its rim from below, under a radio laid out from Braun’s own plan |
 | [Cherry MX Brown](examples/cherry-mx-brown) | One switch and its cap | The bump on the stem that you feel |
 
+Ask for one of these and your agent hands you the finished one, the same in every agent. Anything else it builds from scratch, so two agents will not draw it alike, but both have to pass the same checks.
+
 Open any folder's `.html` file. To build one again:
 
 ```sh

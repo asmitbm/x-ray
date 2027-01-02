@@ -6,7 +6,7 @@ import { Worker, isMainThread, parentPort, workerData } from "node:worker_thread
 import * as kit from "../kit/xray-kit.mjs";
 import { beamInstanceBounds, beamPrepare } from "../kit/beam.mjs";
 import { hullSolidSdf, sdfAt } from "../kit/solids.mjs";
-import { primsOf } from "./figure.mjs";
+import { RECORD, checkRecord, primsOf, recordScore } from "./figure.mjs";
 
 function sceneOf(prims) {
   const prep = beamPrepare(prims, kit.muOf), inst = prep.instances, long = Math.max(...[0, 1, 2].map((k) => prep.bounds.max[k] - prep.bounds.min[k])), cell = long / 56, pad = cell * 0.45, grid = new Map(), low = prep.bounds.min, box = [low.map((v) => v - pad * 1.1), prep.bounds.max.map((v) => v + pad * 1.1)];
@@ -68,10 +68,12 @@ else {
     tile: [Number, 0, "size of a compared tile in mm; a sixteenth of the picture if left out"],
     threads: [Number, Math.max(1, Math.min(3, cpus().length - 2)), "processor cores to use"],
     out: [String, "photo.png", "where to write the comparison sheet: the figure drawn solid, the photograph, and both over each other"],
+    ...RECORD,
   };
   const want = Object.fromEntries(Object.entries(FLAGS).map(([name, [, fallback]]) => [name, fallback])), rest = [], argv = process.argv.slice(2);
   while (argv.length) { const word = argv.shift(), flag = word.startsWith("--") && FLAGS[word.slice(2)]; if (flag) want[word.slice(2)] = flag[0](argv.shift()); else rest.push(word); }
   if (!rest[0] || !want.picture || !want.marks) { console.log(`node scripts/photo.mjs <page.html> --picture <file> --marks <file>\n\nWorks out where the camera of a photograph stood, draws the figure solid through that camera, and compares the two.\nUse it when nobody has X-rayed the object.\n\n${Object.entries(FLAGS).map(([name, [, , says]]) => `  --${name.padEnd(9)} ${says}`).join("\n")}`); process.exit(1); }
+  checkRecord(want);
   const { Browser } = await import("./browser.mjs"), { compare } = await import("./compare.mjs"), { solveCamera, describe } = await import("./camera.mjs");
 
   const given = JSON.parse(readFileSync(resolve(want.marks), "utf8")), marks = given.marks, png = readFileSync(resolve(want.picture)), kind = extname(want.picture).slice(1).toLowerCase().replace("jpg", "jpeg"), url = `data:image/${kind};base64,${png.toString("base64")}`;
@@ -110,6 +112,7 @@ else {
     const group = (kind, says) => { const by = {}; for (const t of tiles.filter((q) => q.kind === kind)) (by[over(t)] ??= []).push(t); const list = Object.entries(by).sort((a, b) => b[1].length - a[1].length); if (list.length) console.log(`  ${kind} · ${count(kind)} · ${says}: ${list.slice(0, 14).map(([p, ts]) => `${p} ×${ts.length}${kind === "moved" ? ` by ${[0, 1].map((k) => { const v = ts.map((t) => t.move[k] * mm).sort((a, b) => a - b)[ts.length >> 1]; return `${v > 0 ? "+" : ""}${v.toFixed(2)}`; }).join(", ")} mm` : ""}`).join(" · ")}`); };
     group("moved", "there, but off (right, down)"); group("wrong", "something else is there"); group("missing", "in the photograph, not in the figure"); group("extra", "in the figure, not in the photograph");
     console.log(`wrote ${want.out}`);
+    recordScore(want, page, { agree: Math.round((100 * count("good")) / Math.max(1, tiles.length)), tiles: tiles.length });
   } finally { await tab.close(); }
   process.exit(0);
 }

@@ -34,6 +34,9 @@ const SOLDERED = [["solder", "wires"], ["solder", "drive-leads"], ["copper", "wi
 const ONE_MOULDING = [["tub", "box"], ["pod-case", "pod-arms"], ["shell", "sides"], ["cover", "cover-tabs"]];
 
 if (process.argv.includes("--audit")) A.auditOrExit(prims, {
+  shows: [{ what: "the battery cells", part: "cans", of: ["cans", "cathodes", "anodes"], view: "above" }, { what: "the rear motor", part: "drive-can", of: ["drive-can", "drive-magnets", "drive-rotor"], view: "above" }],
+  tone: { views, even: TUNE.even, bright: TUNE.bright, emptiest: 0.025, reason: "a toy car is a thin shell over an open plastic floor, and no radiograph of one exists to set the limits by, so they hold the finished figure where it is", above: { middle: 0.13, black: 0.2 }, side: { middle: 0.2, black: 0.34, white: 0.05 } },
+  judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
   view: views, kv: KV, sources: SOURCES, parts: M.parts, marks: M.marks, handed: HANDED, explode: EXPLODE, ledger: read("ledger.json"), silhouette: read("outline.json"),
   envelope: [ENVELOPE()], housings: [], ground: ["tub", "shell", "sides"], size: [190.5, 83.6, 50.6],
   outside: ["rear-tyres", "front-tyres", "rear-rims", "front-rims", "mirrors", "trimmings", "rear-axle", "stubs", "trim", "plate-screws", "bumpers"],

@@ -1,0 +1,18 @@
+{
+  "pictures": [
+    {
+      "what": "Rolls-Royce's own half-section, discs, shafts and cases",
+      "kind": "drawing",
+      "of": "inside",
+      "within": 4,
+      "source": "ledger.json, tolerance"
+    },
+    {
+      "what": "photographs of three bare engines, 90% of the check points on the core's pipes",
+      "kind": "photograph",
+      "of": "outside",
+      "within": 32,
+      "source": "ledger.json, tolerance"
+    }
+  ]
+}

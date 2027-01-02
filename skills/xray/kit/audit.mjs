@@ -433,7 +433,7 @@ export function facesReport(prims) {
 }
 
 export function sizeReport(prims, { size, tolerance = 0.08, outside = [], prepared } = {}) {
-  if (!size) return { ok: true, text: "size · no declared size to check" };
+  if (!size) return { ok: true, text: "size · none" };
   prepared = prepared ?? beamPrepare(prims, muOf);
   const bounds = partBounds(prepared);
   const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
@@ -515,7 +515,7 @@ export function ledgerQuery(prepared, marks = {}) {
 
 export function ledgerReport(prims, { prepared, ledger, marks = {}, parts = [], mirror = null } = {}) {
   if (mirror) { prims = prims.map((prim) => mirrorPrim(prim, mirror)); prepared = null; }
-  if (!ledger) return { ok: true, text: "ledger · no measurement ledger declared (references/research.md, section 1d): every number the figure rests on should be checked against its source" };
+  if (!ledger) return { ok: true, text: "ledger · none" };
   prepared = prepared ?? beamPrepare(prims, muOf);
   const entries = ledger.entries ?? ledger;
   const query = ledgerQuery(prepared, marks);
@@ -725,7 +725,7 @@ export function toneReport(prims, { view = "top", kv, prepared, housings, bright
 }
 
 export function showsReport(prims, { shows, view = "front", kv = REFERENCE_KV, pose = null, explode = null, prepared, clear = 1.5 } = {}) {
-  if (!shows?.length) return { ok: true, text: "shows · nothing declared. Name what people look for first on this object (its logo, a slot, a lens, a port) as shows: [{ what, part, of: [the parts that form it], view }]; each must stand out from what lies behind it\nshows passed" };
+  if (!shows?.length) return { ok: true, text: "shows · none" };
   prepared = prepared ?? beamPrepare(prims, muOf);
   const inst = prepared.instances, bins = beamBins(kv, false), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], plus = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
   const dark = ([p, c]) => { let I = 0; for (const [x, y, w] of bins) I += w * Math.exp(-Math.max(0, p * x + c * y)); return -Math.log10(Math.max(1e-6, I)); }, mean = (list) => [0, 1].map((k) => list.reduce((t, v) => t + v[k], 0) / list.length);
@@ -837,7 +837,70 @@ export function prescriptionReport(prims, { prescription, prepared } = {}) {
   return { ok: !bad.length, text: [`prescription · ${surfaces.length} surfaces of ${part} on the axis against ${source}, within ${within} mm`, ...bad.map((l) => `  ${l.name}: nearest surface at ${l.near.toFixed(2)}, should be ${l.at}`), bad.length ? `prescription failed: ${bad.length} surfaces out of place` : `prescription passed, worst ${Math.max(...lines.map((l) => l.off)).toFixed(2)} mm`].join("\n") };
 }
 
+const ASKED = {
+  sources: "sources: [{ label, url, note }], what the figure was measured from",
+  ledger: "ledger: { entries: [{ key, value, tol, source, check }] }, the numbers the model is measured against (references/research.md, section 1d)",
+  size: "size: [w, d, h] in mm, from the maker's specification",
+  shows: "shows: [{ what, part, of, view }], what people know this object by, standing out in the opening view",
+  tone: "tone: { views }, so that an empty or a burnt picture is measured and not only looked at",
+  judged: "judged: { pictures }, how far the figure agrees with real pictures of the object; scripts/match.mjs and scripts/photo.mjs write it with --record judged.json",
+};
+const SAID = 20, reasonOf = (value) => (value && typeof value === "object" && !Array.isArray(value) && typeof value.none === "string" ? value.none.trim() : null), spoken = (text) => typeof text === "string" && text.trim().length >= SAID;
+
+export function declaredReport(options = {}) {
+  const missing = [], waived = [];
+  for (const [name, says] of Object.entries(ASKED)) {
+    const value = options[name], reason = reasonOf(value);
+    if (reason !== null) {
+      if (name === "sources") missing.push("  sources: a figure without a source is a guess, so this one cannot be waived");
+      else if (!spoken(reason)) missing.push(`  ${name}: none needs its reason in a full sentence`);
+      else waived.push([name, reason]);
+    } else if (!value || (Array.isArray(value) && !value.length)) missing.push(`  ${says}`);
+    else if (name === "ledger" && !(value.entries ?? value).some?.((e) => e.check)) missing.push("  ledger: no entry has a check, so nothing in it is measured against the model");
+  }
+  const out = [`declared · ${Object.keys(ASKED).length - missing.length - waived.length} of ${Object.keys(ASKED).length} things every figure must say`, ...waived.map(([name, reason]) => `  ${name}: none, ${reason}`), ...missing];
+  out.push(missing.length ? `declared failed: ${missing.length} missing. Do the work, or write { none: "why this object has none" }` : "declared passed");
+  return { ok: !missing.length, waived, text: out.join("\n") };
+}
+
+export function modelMark(prims) {
+  const per = new Map();
+  for (const { part } of prims) per.set(part ?? "", (per.get(part ?? "") ?? 0) + 1);
+  let mark = 2166136261;
+  for (const letter of [...per].map(([part, count]) => `${part}:${count}`).sort().join("|")) mark = Math.imul(mark ^ letter.codePointAt(0), 16777619) >>> 0;
+  return mark.toString(36);
+}
+
+const JUDGES = ["xray", "ct", "photograph", "drawing"];
+
+export function judgedReport(prims, { judged, prepared } = {}) {
+  if (!judged) return { ok: true, text: "judged · no score against a real picture" };
+  prepared = prepared ?? beamPrepare(prims, muOf);
+  const { pictures = [], floor = 70, reason } = judged, bad = [], rows = [], mark = modelMark(prims), long = Math.max(...[0, 1, 2].map((k) => prepared.bounds.max[k] - prepared.bounds.min[k])), near = long * 0.01;
+  let inside = false, good = false;
+  for (const p of pictures) {
+    const name = p.what ?? p.picture ?? "a picture without a name", of = p.of ?? (p.kind === "xray" || p.kind === "ct" ? "inside" : null), scored = Number.isFinite(p.agree), laid = Number.isFinite(p.within), fits = (scored && p.agree >= floor) || (laid && p.within <= near);
+    if (!JUDGES.includes(p.kind)) bad.push(`  ${name}: kind is one of ${JUDGES.join(", ")}`);
+    if (!of) bad.push(`  ${name}: say whether it shows the inside or the outside (of)`);
+    if (!scored && !laid) bad.push(`  ${name}: no number. agree is the share of tiles in percent, within is how far its parts lie off in mm`);
+    if (!p.model && !p.source) bad.push(`  ${name}: a number typed in by hand needs its source; --record writes one that was measured`);
+    if (p.model && p.model !== mark) bad.push(`  ${name}: parts were added or removed since this was scored. Score it again`);
+    if (of === "inside") inside = true;
+    if (fits) good = true;
+    rows.push(`  ${name} · ${p.kind}, ${of ?? "?"}${scored ? ` · ${p.agree}% of the tiles agree` : ""}${laid ? ` · parts within ${p.within} mm` : ""}${fits ? "" : " · short of the bar"}`);
+  }
+  if (!pictures.length) bad.push("  no pictures listed");
+  else if (!spoken(reason)) {
+    if (!good) bad.push(`  nothing reaches ${floor}% of the tiles or ${near.toFixed(1)} mm. Work the list match.mjs prints and score again, or give the reason that holds it back`);
+    if (!inside) bad.push("  every picture shows the outside. Find one of the inside, or give the reason there is none");
+  }
+  const out = [`judged · ${pictures.length} real picture${pictures.length === 1 ? "" : "s"}`, ...rows, ...(spoken(reason) ? [`  ${reason.trim()}`] : []), ...bad, bad.length ? `judged failed: ${bad.length} problems` : "judged passed"];
+  return { ok: !bad.length, text: out.join("\n") };
+}
+
 export function auditOrExit(prims, options = {}) {
+  const declared = declaredReport(options);
+  options = { ...options, ...Object.fromEntries(declared.waived.map(([name]) => [name, undefined])) };
   const views = Array.isArray(options.view) ? options.view : [options.view ?? "top"];
   const allow = options.allow ?? {};
   setSolidScale(options.solidScale ?? {});
@@ -889,6 +952,8 @@ export function auditOrExit(prims, options = {}) {
   }
   const solids = partSolids(prepared);
   const gates = [
+    ["declared", () => declared],
+    ["judged", () => judgedReport(prims, { judged: options.judged, prepared })],
     ["handed", () => handedReport(views, options.handed)],
     ["names", () => namesReport(options.parts)],
     ["inventory", () => inventoryReport(options.parts, options.inventory)],
@@ -917,6 +982,7 @@ export function auditOrExit(prims, options = {}) {
     console.log(report.text);
     if (!report.ok) failed = true;
   }
+  if (!options.only && declared.waived.length) console.log(`not measured, each with its reason above: ${declared.waived.map(([name]) => name).join(", ")}`);
   console.log(failed ? "audit failed" : "audit passed");
   if (failed) process.exit(1);
 }

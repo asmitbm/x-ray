@@ -46,6 +46,9 @@ if (process.argv.includes("--audit")) {
   const gap = 0.12, B = OUT;
   const ENVELOPE = [p.shell({ top: { outline: [[B.x0 - gap, B.y0 - gap], [B.front + 0.3 + gap, B.y0 - gap], [B.front + 0.3 + gap, B.bevel - gap], [B.hump + gap, B.split - 2 * gap], [B.hump + gap, B.y1 + gap], [B.x0 - gap, B.y1 + gap]], depth: B.z1 - B.z0 + 2 * gap, from: B.z0 - gap, fillet: 0.2, smooth: false } }, 0.3, "plastic")].map((q) => ({ ...q, part: "envelope", label: "envelope" }));
   A.auditOrExit(prims, {
+    shows: [{ what: "the reels of the cassette", part: "spindles", of: ["reels", "spindles", "tape"], view: "side" }, { what: "the flywheel", part: "flywheel", of: ["flywheel", "capstan"], view: "side" }, { what: "the two cells", part: "cans", of: ["cans", "cathodes", "anodes"], view: "side" }],
+    tone: { views, emptiest: 0.015, reason: "no radiograph of one exists to set the limits by, so they hold the finished figure where it is", right: { emptiest: 0.05, black: 0.2 } },
+    judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
     view: views, kv: KV, sources: SOURCES, parts: M.parts, marks: M.marks, envelope: ENVELOPE, housings: [], ground: ["cabinet", "grille"], handed: HANDED, explode: EXPLODE,
     ledger: existsSync(join(HERE, "ledger.json")) ? read("ledger.json") : undefined,
     inventory: existsSync(join(HERE, "inventory.json")) ? read("inventory.json") : undefined,

@@ -1,0 +1,24 @@
+{
+  "pictures": [
+    {
+      "what": "straightened photographs of the open movement and the dial side",
+      "kind": "photograph",
+      "of": "inside",
+      "within": 0.2,
+      "source": "ledger.json, photographs"
+    },
+    {
+      "what": "Omega's CT slices of the sister calibre 321, six wheels both share",
+      "kind": "ct",
+      "within": 0.25,
+      "source": "the caption"
+    },
+    {
+      "what": "seven photographs of the case, its outline on average",
+      "kind": "photograph",
+      "of": "outside",
+      "within": 0.4,
+      "source": "the caption"
+    }
+  ]
+}

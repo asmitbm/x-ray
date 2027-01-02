@@ -209,6 +209,8 @@ const TUNE = { sharpen: 0.3, even: 0.35 }, ALLOW = { "hub-bolts": ["profile"], "
 const QUICK = process.argv.some((a) => a.startsWith("--only="));
 const read = (name) => (existsSync(join(HERE, name)) ? JSON.parse(readFileSync(join(HERE, name), "utf8")) : null), LEDGER = read("ledger.json"), OUTLINE = read("outline.json");
 if (process.argv.includes("--audit")) A.auditOrExit(prims, {
+  shows: [{ what: "the ear cups of the headset", part: "earcups", of: ["earcups", "earphones", "microphones", "amplifiers"], view: "profile" }, { what: "the neck ring", part: "helmet-ring", of: ["helmet-ring", "locking-ring", "suit-ring"], view: "profile" }],
+  judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
   view: views, kv: KV, sources: SOURCES, envelope: envelope(), handed: HANDED, mechanics: MECHANICS, wiring: { min: 20, to: ["connector", "earphones", "amplifiers", "splice-block"] },
   outside: OUTSIDE, ground: [], housings: [], explode: EXPLODE, solidScale: { cell: 5, hullStep: 3.5 }, parts: M.parts, marks: M.marks, ledger: LEDGER, size: [356, 400, 405],
   cell: 5, countShells: true, coverage: QUICK ? false : undefined, maxEmpty: 0.1, detail: QUICK ? false : { cell: 5, profile: { cell: 5, minMedian: 6, maxPlain: 0.15, reason: DETAIL_REASON }, elevation: { cell: 5, minMedian: 8, maxPlain: 0.15 }, views: ["elevation"] },

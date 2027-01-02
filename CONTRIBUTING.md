@@ -54,4 +54,4 @@ node scripts/shoot.mjs $F --out shots/small.png --width 390
 
 ## Sending it
 
-Keep a pull request to one subject. Put before and after pictures in it, film and print, for anything that shows. If you relaxed a gate with `allow`, say what you saw that made it all right. Add a line to `CHANGELOG.md`.
+Keep a pull request to one subject. Put before and after pictures in it, film and print, for anything that shows. If you relaxed a gate with `allow`, say what you saw that made it all right. A new figure also needs its names in `scripts/finished.json`, so that agents hand it over instead of building it again, and its score in `judged.json`. Add a line to `CHANGELOG.md`.

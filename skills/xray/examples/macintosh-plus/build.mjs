@@ -43,6 +43,7 @@ const CHAINS = [
 ];
 
 const options = {
+  judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
   view: views, handed: HANDED, kv: KV, sources: SOURCES, parts: M.parts, marks: M.marks, explode: EXPLODE, envelope: ENVELOPE, size: [276, 246, 344],
   ledger: read("ledger.json"), silhouette: read("outline.json"),
   outside: [...THE_HOUSING_ITSELF, ...REACH_THROUGH_ITS_OPENINGS, ...FOAM_PADS_PRESSED_ON_ITS_WALL], housings: [], ground: ["bezel-face"],

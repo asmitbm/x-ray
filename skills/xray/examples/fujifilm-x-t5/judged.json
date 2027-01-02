@@ -1,0 +1,10 @@
+{
+  "pictures": [
+    {
+      "what": "an X-ray of an X-T5 on film, drawn from where the tube stood",
+      "kind": "xray",
+      "agree": 81,
+      "source": "references/examples.md"
+    }
+  ]
+}

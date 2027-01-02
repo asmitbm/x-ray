@@ -21,6 +21,10 @@ const HANDED = [
 ];
 const LEDGER = read("ledger.json"), OUTLINES = read("outline.json");
 if (process.argv.includes("--audit")) A.auditOrExit(prims, {
+  shows: [{ what: "the spring round its tube", part: "spring", of: ["spring"], view: "right" }, { what: "the keycap", part: "keycap", of: ["keycap"], view: "right" }],
+  size: { none: "every part of a switch reaches through its plate or its housing, so nothing closed is left to measure; the widths, the deck and the pins are checked one by one in the ledger" },
+  tone: { views, even: TUNE.even, bright: TUNE.bright, cell: 0.2, patch: 1, rim: 0.6, emptiest: 0.03, reason: "a switch is a plastic box round one spring and two thin leaves, and no radiograph of one exists to set the limits by, so they hold the finished figure where it is", right: { middle: 0.12, black: 0.35 }, side: { middle: 0.3, black: 0.1 }, above: { middle: 0.015, black: 0.27 } },
+  judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
   view: views, handed: HANDED, kv: KV, sources: SOURCES, parts: M.parts, explode: EXPLODE,
   wiring: { none: "a switch has no wires: its circuit runs from one pin through the moving leaf and the gold bars to the stationary contact and out of the other pin, and all of that is drawn" },
   mechanics: { chains: [

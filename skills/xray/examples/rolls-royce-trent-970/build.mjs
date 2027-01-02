@@ -39,6 +39,10 @@ const HANDED = [
 if (process.argv.includes("--audit")) {
   const hull = (profile) => p.shell({ lathe: { profile } }, 3, "carbon", { open: ["-x", "+x"] });
   A.auditOrExit(prims, {
+    shows: [{ what: "the fan", part: "fan-blades", of: ["fan-blades", "fan-disc"], view: "side" }, { what: "the turbines", part: "lp-turbine", of: ["lp-turbine", "ip-turbine", "hp-turbine"], view: "side" }],
+    size: { none: "every part is declared outside, because the engine has no closed housing; its length, its fan and its nacelle are checked in the ledger" },
+    tone: { none: "the limits come from camera-sized radiographs at 60 to 150 kV, and this is a machine 8.4 metres long at 6 MV, where nickel discs burn out white on real film too" },
+    judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
     outside: ["*"], housings: [], envelope: [hull(LINES.outer), hull(LINES.core.filter(([x]) => x > 2400))],
     seated: LEDGER.seated.map((s) => s.pair), ground: ["intermediate-case"],
     view: views, kv: KV, sources: SOURCES, parts: M.parts, handed: HANDED, explode: EXPLODE, ledger: LEDGER, marks: M.marks, mirror: M.mirrored,

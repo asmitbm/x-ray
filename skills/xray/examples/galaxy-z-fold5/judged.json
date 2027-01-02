@@ -1,0 +1,18 @@
+{
+  "pictures": [
+    {
+      "what": "CT volume rebuilt from iFixit's teardown film, straight on",
+      "kind": "ct",
+      "view": "above",
+      "agree": 100,
+      "tiles": 148,
+      "source": "references/examples.md"
+    },
+    {
+      "what": "15 frames of the same film, seen from 28 to 70 degrees",
+      "kind": "ct",
+      "agree": 93,
+      "source": "references/examples.md"
+    }
+  ]
+}

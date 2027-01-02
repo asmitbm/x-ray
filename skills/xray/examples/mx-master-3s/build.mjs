@@ -823,6 +823,8 @@ const HANDED = [
 const PLAIN = [["feet", "0.7 mm of PTFE stops under 4% of the beam, and the CT hardly shows the feet either"], ["thumb-magnet", "a solid neodymium cylinder stops the whole beam; it is pure white in the CT too"], ["hub-magnet", "solid ring magnet, as above"], ["bar-magnet", "solid neodymium bar inside the steel wheel"], ["alnico", "solid alnico bar inside the steel wheel"], ["poles", "solid iron plates inside the steel wheel"], ["shield-spring", "from behind the copper sheet is seen along its 12 mm length"]];
 const OUTLINE = existsSync(join(HERE, "outline.json")) ? read("outline.json") : null;
 if (process.argv.includes("--audit")) A.auditOrExit(prims, {
+  shows: [{ what: "the scroll wheel", part: "wheel", of: ["wheel", "wheel-teeth", "wheel-hub", "wheel-frame"], view: "above" }, { what: "the thumb wheel", part: "thumb-wheel", of: ["thumb-wheel", "thumb-magnet"], view: "above" }],
+  judged: JSON.parse(readFileSync(join(HERE, "judged.json"), "utf8")),
   view: views, kv: KV, allow: Object.fromEntries(PLAIN.map(([part]) => [part, true])), handed: HANDED, sources: SOURCES, parts: M.parts, explode: EXPLODE, marks: M.marks, ledger: existsSync(join(HERE, "ledger.json")) ? read("ledger.json") : undefined,
   size: [84.3, 124.9, 51.0], outside: ["feet", "case-screws", "wheel", "thumb-wheel", "side-buttons", "mode-button", "click-buttons", "slider", "easy-switch", "usb-c", "thumb-magnet", "light-pipe", "top-shell"], free: ["feet", "case-screws"],
   envelope: [p.shell({ surface: { ...skin, top: skin.top.map((v) => Math.max(v, -12)), bottom: skin.bottom.map((v, q) => Math.min(v, LIP[q], 62)) } }, 0.4, "plastic")],

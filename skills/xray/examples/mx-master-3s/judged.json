@@ -1,0 +1,25 @@
+{
+  "pictures": [
+    {
+      "what": "radiographs computed from a CT volume of the MX Master 3, from above",
+      "kind": "ct",
+      "view": "above",
+      "agree": 93,
+      "source": "references/examples.md"
+    },
+    {
+      "what": "the same volume from the right",
+      "kind": "ct",
+      "view": "right",
+      "agree": 94,
+      "source": "references/examples.md"
+    },
+    {
+      "what": "the same volume from behind",
+      "kind": "ct",
+      "view": "back",
+      "agree": 76,
+      "source": "references/examples.md"
+    }
+  ]
+}
