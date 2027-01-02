@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Article, Beside, Section } from "@/components/Article";
+import { Article, Section } from "@/components/Article";
 import { Code } from "@/components/Code";
 import { Terminal } from "@/components/noora/Terminal";
 import { Button } from "@/components/noora/Button";
@@ -78,9 +78,7 @@ export default function Home() {
             <cite className="mark">SKILL.md</cite>
           </blockquote>
           <p>There are no outlines, no labels in the picture, and no order of what sits in front. Each part dims the beam by its material and by how far the beam travels through it. Plastic is almost nothing, so a housing becomes a ghost with a bright rim. Steel and copper carry the picture.</p>
-          <Beside note="A real radiograph is dense everywhere, because a real object is. The skill’s cure for an empty picture is always more of the real thing, never decoration.">
-            <p>Outline the parts and shade them grey, and you have a <b>schematic</b>. Float three shapes in a shell, and you have a <b>guess</b>. What convinces people is the real thing, modelled part by part, with the beam left to do the drawing.</p>
-          </Beside>
+          <p>Outline the parts and shade them grey, and you have a <b>schematic</b>. Float three shapes in a shell, and you have a <b>guess</b>. What convinces people is the real thing, modelled part by part, with the beam left to do the drawing.</p>
           <ul className="cells minis bleed">
             {ENTRIES.map((e) => <li key={e.slug} className="papered" style={paperOf(figure(e.slug))}><Link href={`/${e.slug}`}><span><Still name={`${e.slug}-xray`} alt="" sizes="150px" /></span><b>{e.title}</b><span className="mark">{e.size}</span></Link></li>)}
             <li className="cells-more" style={{ ["--w4" as string]: 4 - (ENTRIES.length % 4), ["--w3" as string]: 3 - (ENTRIES.length % 3) }}><Link href="/collection">See them all</Link></li>
@@ -113,18 +111,14 @@ export default function Home() {
         <Section id="sum" title="One sum per pixel" no={4}>
           <p>Every pixel is one sum: how much of each material the ray crossed, and how strongly that material absorbs. This is the share of the beam each one stops. Raise the beam and metal starts to let it through, while plastic hardly changes.</p>
           <Wedge />
-          <Beside note="The beam has five energies, because a real tube is not one colour. Soft rays are stopped first, so thick metal keeps its structure instead of turning into a flat white shape.">
-            <p>The numbers come from NIST’s attenuation tables. The same sum draws this keyboard switch. At 40 kV its plastic is a ghost; the steel spring and the copper contacts are what you see.</p>
-          </Beside>
+          <p>The numbers come from NIST’s attenuation tables. The same sum draws this keyboard switch. At 40 kV its plastic is a ghost; the steel spring and the copper contacts are what you see.</p>
           <Plate slug="cherry-mx-brown" />
         </Section>
 
         <Section id="depth" title="X-ray and Depth" no={5}>
           <p>An X-ray has one blind spot. It can’t show which part is in front, because the sum is the same from both sides. So each object has a second look, called Depth, that lights the same model and lets nearer parts shade what is behind them.</p>
           <Plate slug="sony-walkman-tps-l2" look="depth" />
-          <Beside note="Depth needs WebGPU. Without it the page falls back to WebGL, which has the X-ray look only.">
-            <p>This is the first Walkman, from 1979, with a tape loaded. Switch it to X-ray and the metal takes over: the motor, the flywheel and the battery cells. Switch back and you can see which parts sit in front. Depth is an illustration, not a radiograph, and it is labelled as one.</p>
-          </Beside>
+          <p>This is the first Walkman, from 1979, with a tape loaded. Switch it to X-ray and the metal takes over: the motor, the flywheel and the battery cells. Switch back and you can see which parts sit in front. Depth is an illustration, not a radiograph, and it is labelled as one.</p>
         </Section>
 
         <Section id="apart" title="Taking it apart" no={6}>
@@ -144,9 +138,7 @@ export default function Home() {
               <tr><th scope="row">Action button length</th><td>6.9 mm</td><td>6.9 mm</td><td>±0.3</td></tr>
             </tbody>
           </Table>
-          <Beside note="All four are from Apple’s dimensional drawing for accessory makers. The inside comes from a CT scan and from Apple’s own repair manual.">
-            <p>The {total} objects have {entries} ledger entries between them. Where no source gives a number, the caption says it was inferred, and from what.</p>
-          </Beside>
+          <p>The {total} objects have {entries} ledger entries between them. Where no source gives a number, the caption says it was inferred, and from what.</p>
         </Section>
 
         <Section id="checks" title="Checks that fail the build" no={8}>
@@ -178,9 +170,7 @@ figure.takeApart(true);`} />
           <p><Button variant="secondary" href={ZIP} download iconLeft={<Icon name="download" />}>Download xray.zip</Button></p>
           <Terminal command={`mkdir -p ~/.agents/skills
 unzip ~/Downloads/xray.zip -d ~/.agents/skills`} />
-          <Beside note={`All ${total} objects ship with the skill as build scripts. The agent opens the closest one before it starts.`}>
-            <p>That is all. It runs on Node 20.10 or newer, with nothing else to set up. Start a session and name something.</p>
-          </Beside>
+          <p>That is all. It runs on Node 20.10 or newer, with nothing else to set up. Start a session and name something.</p>
           <Terminal title="Your agent" command="/xray a Logitech Harmony 650 remote, so I can see what is inside mine" />
           <p>In Codex, type <code>$xray</code> instead of <code>/xray</code>. Plain words work in all of them.</p>
         </Section>

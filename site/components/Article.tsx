@@ -19,7 +19,3 @@ export function Section({ id, title, no, children }: { id: string; title: string
     </section>
   );
 }
-
-export function Beside({ note, children }: { note: ReactNode; children: ReactNode }) {
-  return <div className="beside"><div>{children}</div><aside className="margin note">{note}</aside></div>;
-}
