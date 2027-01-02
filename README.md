@@ -11,7 +11,7 @@ The beam is the whole trick. Nothing is drawn with outlines or shaded to look ri
 It is an [Agent Skill](https://agentskills.io), so it works in any agent that reads them: Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode and others. The skills CLI puts it where your agents look:
 
 ```sh
-npx skills add asmitbm/x-ray -g
+npx skills add asmitbm/xray -g
 ```
 
 By hand, copy `skills/xray` to `~/.agents/skills/xray`, which most agents read. Claude Code reads `~/.claude/skills/xray`.

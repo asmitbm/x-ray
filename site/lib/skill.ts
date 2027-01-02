@@ -1,2 +1,2 @@
-export const REPO: string | null = "asmitbm/x-ray";
+export const REPO: string | null = "asmitbm/xray";
 export const ZIP = "/xray.zip";
