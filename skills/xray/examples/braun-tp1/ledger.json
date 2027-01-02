@@ -11,7 +11,9 @@
   "interior": "radiomuseum.org, photograph 1159489 of an opened T 4, scaled by the case's width",
   "patent": "US 3,027,164, Figs. 1 to 8, scaled by the turntable; the patent prints no sizes",
   "cells": "IEC size R6 (Mignon), from a maker's data sheet: 14.5 by 50.5 mm, 17.5 g",
-  "record": "RIAA dimensional standard for 45 rpm records: centre hole 38.2 mm"
+  "record": "RIAA dimensional standard for 45 rpm records: centre hole 38.2 mm",
+  "baby": "Radiomuseum.org, Pertrix Nr. 235: a Babyzelle of 1.5 V, 25 mm across and 47 to 49 mm long",
+  "magazine": "Funk-Technik no. 18 of 1959, page 15 of the scan: 'mit vier Babyzellen bis zu 1000 Plattenseiten'; the 1961/62 catalogue lists the Pertrix 235, the same size, for the P 1"
  },
  "entries": [
   {
@@ -343,29 +345,48 @@
    "source": "IEC size R6 (Mignon), from a maker's data sheet: 14.5 by 50.5 mm, 17.5 g",
    "tol": 0.5,
    "check": {
-    "part": "player-cans",
+    "part": "cell-cans",
     "what": "size",
     "axis": "z"
    },
    "parts": [
     "cell-cans",
-    "player-cans",
     "cell-mix",
-    "cell-rods",
+    "cell-rods"
+   ]
+  },
+  {
+   "key": "player cells.length",
+   "value": 49,
+   "source": "Radiomuseum.org, Pertrix Nr. 235: a Babyzelle of 1.5 V, 25 mm across and 47 to 49 mm long",
+   "tol": 0.5,
+   "check": {
+    "mark": "baby cell",
+    "what": "size",
+    "axis": "z"
+   },
+   "parts": [
+    "player-cans",
     "player-mix",
     "player-rods"
    ]
   },
   {
-   "key": "cells.radio",
-   "value": 50.5,
-   "source": "IEC size R6 (Mignon), from a maker's data sheet: 14.5 by 50.5 mm, 17.5 g",
-   "tol": 0.5,
+   "key": "player cells.diameter",
+   "value": 25,
+   "source": "Radiomuseum.org, Pertrix Nr. 235: a Babyzelle of 1.5 V, 25 mm across and 47 to 49 mm long",
+   "tol": 0.3,
    "check": {
-    "part": "cell-cans",
+    "mark": "baby cell",
     "what": "size",
-    "axis": "z"
+    "axis": "x"
    }
+  },
+  {
+   "key": "player cells.count",
+   "value": 4,
+   "source": "Funk-Technik no. 18 of 1959, page 15 of the scan: 'mit vier Babyzellen bis zu 1000 Plattenseiten'; the 1961/62 catalogue lists the Pertrix 235, the same size, for the P 1",
+   "unit": "cells"
   },
   {
    "key": "back.holes",
@@ -519,15 +540,15 @@
   },
   "cell-box": {
    "basis": "mechanism",
-   "from": "the battery housing the patent draws in dash-dotted lines under the tone arm, 58 by 16 mm at the turntable's scale",
-   "source": "US 3,027,164, Fig. 5, and an owner's sheet giving 4 x 1.5 V",
-   "note": "four Mignon cells are what fits that housing; the 1961/62 catalogue lists other battery numbers, so the cell size is not certain"
+   "from": "the room the patent's mechanism leaves: of all places for four cells of this size, the ones that touch neither the arm, the cup nor the motor",
+   "source": "Funk-Technik no. 18 of 1959, page 15 of the scan: 'mit vier Babyzellen bis zu 1000 Plattenseiten'; the 1961/62 catalogue lists the Pertrix 235, the same size, for the P 1",
+   "note": "where the cells lie was not seen. The patent draws a flat housing of 58 by 16 mm under the tone arm, which only takes Mignon cells, so the product differs from the patent here"
   },
   "player-contacts": {
    "basis": "mechanism",
-   "from": "the battery housing the patent draws in dash-dotted lines under the tone arm, 58 by 16 mm at the turntable's scale",
-   "source": "US 3,027,164, Fig. 5, and an owner's sheet giving 4 x 1.5 V",
-   "note": "four Mignon cells are what fits that housing; the 1961/62 catalogue lists other battery numbers, so the cell size is not certain"
+   "from": "the room the patent's mechanism leaves: of all places for four cells of this size, the ones that touch neither the arm, the cup nor the motor",
+   "source": "Funk-Technik no. 18 of 1959, page 15 of the scan: 'mit vier Babyzellen bis zu 1000 Plattenseiten'; the 1961/62 catalogue lists the Pertrix 235, the same size, for the P 1",
+   "note": "where the cells lie was not seen. The patent draws a flat housing of 58 by 16 mm under the tone arm, which only takes Mignon cells, so the product differs from the patent here"
   },
   "cord": {
    "basis": "sibling",

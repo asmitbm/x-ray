@@ -124,8 +124,8 @@ const LIST = [
   ["tub", "Record player base", [0, 0, 0], null, [
     ["tub", "Base: the lower shell", "plastic"],
     ["playerScrew", "Base screw: coin slot, into a brass insert", "nickel"],
-    ["cellBox", "Cell holder: a tray under the tone arm", "plastic"],
-    ["playerCans", "Mignon cells: four, zinc cans in paper jackets", "zinc"],
+    ["cellBox", "Cell holder: walls on the floor of the base", "plastic"],
+    ["playerCans", "Baby cells: four, size C, zinc cans in paper jackets", "zinc"],
     ["playerMix", "Cell filling: manganese dioxide and carbon", "cathode"],
     ["playerRods", "Carbon rods: one in each cell, with a brass cap", "carbon"],
     ["playerContacts", "Holder contacts: springs, plates and bridges", "brass"],

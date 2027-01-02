@@ -9,11 +9,10 @@ import { tp1 } from "./model.mjs";
 import { CARRIER, RADIO, PLAYER, RX, RY, RZ, X, Y, Z } from "./place.mjs";
 import { GRILLE, WINDOW, CELLS, ROD, GANG } from "./radio.mjs";
 import { AXIS, HUB } from "./turntable.mjs";
-import { BOX } from "./player.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const theme = process.argv.includes("--print") ? "print" : "film";
-const WIDTH = 600, HEIGHT = 760, KV = 62, TUNE = {};
+const WIDTH = 600, HEIGHT = 760, KV = 62, TUNE = { thin: 0.2 };
 const read = (name) => JSON.parse(readFileSync(join(HERE, name), "utf8"));
 
 const SOURCES = [
@@ -24,6 +23,8 @@ const SOURCES = [
   { label: "designwissen.net, Braun's own photographs of the TP 1 from 1960 (Rat für Formgebung archive): the face from straight above and both long edges, for the carrier, the cord and the sockets", url: "https://designwissen.net/braun-phono-transistor-tp-1/" },
   { label: "das programm, TP 1: face, back and three-quarter photographs, used for the outside", url: "https://www.dasprogramm.co.uk/shop/braun/view/376" },
   { label: "Radio-Katalog 1960/61 and 1961/62 (Radiomuseum Bocket): transistors, loudspeaker, size and weight of the T 4, cells and playing time of the P 1", url: "https://www.radiomuseum-bocket.de/wiki/index.php/Braun_Phono-Transistor-Kombination_TP1" },
+  { label: "Funk-Technik no. 18 of 1959, page 15 of the scan: the record player's motor, friction drive and four Babyzellen (size C)", url: "https://www.worldradiohistory.com/INTERNATIONAL/Funktechnik/50s/Funktechnik-1959-18.pdf" },
+  { label: "Radiomuseum.org, Pertrix Nr. 235, the cell the catalogue lists for the P 1: 25 mm across, 47 to 49 mm long", url: "https://www.radiomuseum.org/r/varta_pertrix_nr_235.html" },
   { label: "The Metropolitan Museum of Art, 2002.244a-e: measured size and weight of the tuner, the turntable and the carrier", url: "https://www.metmuseum.org/art/collection/search/492324" },
   { label: "Los Angeles County Museum of Art, M.2018.75a-c, shown with a record on it and the stylus window open (photograph on Wikimedia Commons)", url: "https://collections.lacma.org/object/243561" },
   { label: "Radiomuseum.org, Braun T 3 and T 31: photographs of their loudspeakers out of the case, a pressed dish with a block magnet, used for the T 4's", url: "https://www.radiomuseum.org/r/braun_transistor_3_t3.html" },
@@ -55,6 +56,7 @@ if (process.argv.includes("--audit")) {
   const C = CARRIER, pad = 0.15;
   const ENVELOPE = [p.shell({ side: { outline: [[-C.x - pad, -(RADIO.z1 + pad)], [C.x + pad, -(RADIO.z1 + pad)], [C.x + pad, -(C.floor - pad)], [-C.x - pad, -(C.floor - pad)]], depth: C.back - C.front + 2 * pad, from: C.front - pad, fillet: 0.3, smooth: false } }, 1.0, "plastic")].map((q) => ({ ...q, part: "envelope", label: "envelope" }));
   A.auditOrExit(prims, {
+    judged: { none: "no X-ray and no teardown of the set could be found; the outside was laid over photographs taken straight on and the inside follows Braun's layout plan and the patent, and neither fit was ever put in numbers" },
     view: views, kv: KV, sources: SOURCES, parts: M.parts, marks: M.marks, envelope: ENVELOPE, housings: [], ground: ["tray"], handed: HANDED, explode: EXPLODE,
     ledger: existsSync(join(HERE, "ledger.json")) ? read("ledger.json") : undefined,
     outside: OUTSIDE, size: [152, 43.6, 234.5],
@@ -83,7 +85,7 @@ if (process.argv.includes("--audit")) {
       { name: "P 1 without cells, 454 g on the Metropolitan Museum's scale", parts: ["platter", "lining", "ring", "balls", "bush", "deck", "spindle", "keeper", "keeper-screw", "slide", "knob", "cam-springs", "upper-lever", "pivot", "lower-lever", "arm-spring", "head-pin", "head", "cartridge", "stylus", "switch-body", "switch-leaves", "mounts", "outlet", "clock", "pickup-lead", "motor", "magnets", "armature", "governor", "cradle", "feeler", "plate", "tub", "player-screw", "cell-box", "player-contacts", "player-leads"], grams: 454 },
       { name: "carrier with strap, 181 g on the same scale", parts: ["tray", "liner", "strap", "eyelets"], grams: 181 },
     ], within: 0.2 },
-    tone: { views: ["side"], middle: 0.3, black: 0.2, white: 0.03, emptiest: 0.06, reason: "both units are thin polystyrene boxes seen face on, and the top 25 mm of the radio stands clear of the carrier's sheet: between the earphone socket and the left cells nothing but the two shells, 4 mm of plastic, lies in the beam" },
+    tone: { views: ["side"], ...TUNE, middle: 0.3, black: 0.2, white: 0.03, emptiest: 0.06, reason: "both units are thin polystyrene boxes seen face on, and the top 25 mm of the radio stands clear of the carrier's sheet: between the earphone socket and the left cells nothing but the two shells, 4 mm of plastic, lies in the beam" },
     shows: [
       { what: "the turntable", part: "platter", of: ["platter", "lining", "ring", "balls", "bush"], view: "side" },
       { what: "the loudspeaker's magnet", part: "yoke", of: ["yoke", "magnet", "basket", "voice-coil", "cone"], view: "side" },
@@ -94,7 +96,7 @@ if (process.argv.includes("--audit")) {
 
 const fits = k.fitViews(prims, views, WIDTH, HEIGHT, 14);
 const initial = k.render(prims, { view: views[0], kv: KV, fit: fits[views[0]] });
-const label = "An X-ray of the Braun TP 1 of 1959, seen from the front with its strap up. The upper third is the T 4 pocket radio: the round loudspeaker with its magnet on the left, the tuning capacitor on the right, three square cans along the bottom, a ferrite rod across the top and two pairs of cells at the ends. Below it is the P 1 record player: the turntable at the lower right with four sprung balls in its hub, the motor above it on four spring bolts with its shaft resting under the turntable's rim, the tone arm and its pickup on the left, and four cells in a holder under the arm.";
+const label = "An X-ray of the Braun TP 1 of 1959, seen from the front with its strap up. The upper third is the T 4 pocket radio: the round loudspeaker with its magnet on the left, the tuning capacitor on the right, three square cans along the bottom, a ferrite rod across the top and two pairs of cells at the ends. Below it is the P 1 record player: the turntable at the lower right with four sprung balls in its hub, the motor above it on four spring bolts with its shaft resting under the turntable's rim, the tone arm and its pickup left of it, and four large cells along the left and the bottom.";
 const svg = k.figureSvg({ width: WIDTH, height: HEIGHT, label, body: initial.body, defs: initial.defs });
 
 const live = `
@@ -114,7 +116,7 @@ const body = k.plateHtml({
   readout: `${KV} kV · ${EXPLODE.assemblies.length} assemblies · ${M.parts.length} parts`,
   legend: M.legend((m) => LABELS[m] ?? k.MATERIALS[m]?.label ?? m),
   assemblies: EXPLODE.assemblies,
-  caption: "Braun's TP 1 of 1959, designed by Dieter Rams: the T 4 pocket radio above the P 1 record player in their aluminium carrier, seen from the face with the strap up. No X-ray of one could be found, so it was built from documents and photographs. The outside is fitted to photographs taken straight on. The radio's board follows Braun's own layout plan and circuit diagram and the photographs of opened sets. The record player follows the patent Braun filed for it: the turntable no bigger than a record's label with four sprung balls in its hub, the motor whose shaft drives the rubber rim from below, and the arm that plays the record from underneath through a window. Some things are estimated. The inside of the motor, the loudspeaker's magnet and the tuning capacitor were seen only from outside or on sister models. The record player's four cells are drawn as Mignon cells in the holder the patent shows, which the catalogue does not confirm. The radio comes out a fifth lighter than the museum's scale says, so something in it is heavier than drawn.",
+  caption: "Braun's TP 1 of 1959, designed by Dieter Rams: the T 4 pocket radio above the P 1 record player in their aluminium carrier, seen from the face with the strap up. No X-ray of one could be found, so it was built from documents and photographs. The outside is fitted to photographs taken straight on. The radio's board follows Braun's own layout plan and circuit diagram and the photographs of opened sets. The record player follows the patent Braun filed for it: the turntable no bigger than a record's label with four sprung balls in its hub, the motor whose shaft drives the rubber rim from below, and the arm that plays the record from underneath through a window. Some things are estimated. The inside of the motor, the loudspeaker's magnet and the tuning capacitor were seen only from outside or on sister models. The record player's four cells have the size a magazine of 1959 and the trade catalogue give, but nobody shows where they lie; they are drawn where the patent's mechanism leaves room for them. The radio comes out a fifth lighter than the museum's scale says, so something in it is heavier than drawn.",
   sources: SOURCES,
   body: `<div class="xr-stage" tabindex="0" role="slider" aria-label="X-ray of a Braun TP 1: tap to take it apart, drag to turn it, arrow keys change the tube voltage, V flips between the face and the edge" aria-valuemin="35" aria-valuemax="110" aria-valuenow="${KV}" aria-valuetext="face view at ${KV} kV"><canvas class="xr-canvas"></canvas>${svg}</div>`,
   controls: k.controlsHtml({ kv: KV, views, apart: true }),

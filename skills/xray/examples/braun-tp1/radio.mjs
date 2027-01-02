@@ -1,7 +1,7 @@
 import * as p from "../../kit/parts.mjs";
 import { RADIO, RX, RZ, RY, face } from "./place.mjs";
 import { plateY, rounded, rect, disc, block, rodX, rodY, ringX, ringY, helix, pan, FRONT, arcThrough } from "./shapes.mjs";
-import { mignon, joint } from "./bits.mjs";
+import { dryCell, joint } from "./bits.mjs";
 
 export const WIDE = RADIO.x1 - RADIO.x0, TALL = RADIO.z1 - RADIO.z0, DEEP = RADIO.y1 - RADIO.y0, WALL = RADIO.wall;
 export const GRILLE = { a: 41.3, b: 42.8, pitch: 5.52, hole: 1.4, rings: [1, 6, 12, 20, 24, 32, 36], turn: [0, 30, 30, 18, 15, 11.25, 10] };
@@ -208,7 +208,7 @@ export function controls({ M, part }) {
 export function radioPower({ M, part }) {
   const { cellCans, cellMix, cellRods, cellContacts, lugs, lockScrew } = part, C = CELLS, W = WALL, low = C.b0 + C.long;
   C.a.forEach((a, side) => C.d.forEach((d, layer) => {
-    const flip = (side + layer) % 2 === 1, q = mignon(flip ? pt(a, low, d) : pt(a, C.b0, d), flip ? [0, 0, 1] : [0, 0, -1], { r: C.r, long: C.long });
+    const flip = (side + layer) % 2 === 1, q = dryCell(flip ? pt(a, low, d) : pt(a, C.b0, d), flip ? [0, 0, 1] : [0, 0, -1], { r: C.r, long: C.long });
     M.many(q.can, cellCans); M.many(q.mix, cellMix); M.many(q.rod, cellRods);
   }));
   C.a.forEach((a, side) => {

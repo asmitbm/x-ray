@@ -7,7 +7,7 @@
   ]
  },
  "title": "Braun TP 1",
- "caption": "Braun's TP 1 of 1959, designed by Dieter Rams: the T 4 pocket radio above the P 1 record player in their aluminium carrier, seen from the face with the strap up. No X-ray of one could be found, so it was built from documents and photographs. The outside is fitted to photographs taken straight on. The radio's board follows Braun's own layout plan and circuit diagram and the photographs of opened sets. The record player follows the patent Braun filed for it: the turntable no bigger than a record's label with four sprung balls in its hub, the motor whose shaft drives the rubber rim from below, and the arm that plays the record from underneath through a window. Some things are estimated. The inside of the motor, the loudspeaker's magnet and the tuning capacitor were seen only from outside or on sister models. The record player's four cells are drawn as Mignon cells in the holder the patent shows, which the catalogue does not confirm. The radio comes out a fifth lighter than the museum's scale says, so something in it is heavier than drawn.",
+ "caption": "Braun's TP 1 of 1959, designed by Dieter Rams: the T 4 pocket radio above the P 1 record player in their aluminium carrier, seen from the face with the strap up. No X-ray of one could be found, so it was built from documents and photographs. The outside is fitted to photographs taken straight on. The radio's board follows Braun's own layout plan and circuit diagram and the photographs of opened sets. The record player follows the patent Braun filed for it: the turntable no bigger than a record's label with four sprung balls in its hub, the motor whose shaft drives the rubber rim from below, and the arm that plays the record from underneath through a window. Some things are estimated. The inside of the motor, the loudspeaker's magnet and the tuning capacitor were seen only from outside or on sister models. The record player's four cells have the size a magazine of 1959 and the trade catalogue give, but nobody shows where they lie; they are drawn where the patent's mechanism leaves room for them. The radio comes out a fifth lighter than the museum's scale says, so something in it is heavier than drawn.",
  "sources": [
   {
    "label": "US 3,027,164, Phonograph (Hasselbach, Bauer and Scherer for Max Braun, filed 1960 on a German application of 23 September 1959): the record player's turntable, friction drive, sprung motor, two-part tone arm, shutter and switch, read off its eight figures to scale",
@@ -36,6 +36,14 @@
   {
    "label": "Radio-Katalog 1960/61 and 1961/62 (Radiomuseum Bocket): transistors, loudspeaker, size and weight of the T 4, cells and playing time of the P 1",
    "url": "https://www.radiomuseum-bocket.de/wiki/index.php/Braun_Phono-Transistor-Kombination_TP1"
+  },
+  {
+   "label": "Funk-Technik no. 18 of 1959, page 15 of the scan: the record player's motor, friction drive and four Babyzellen (size C)",
+   "url": "https://www.worldradiohistory.com/INTERNATIONAL/Funktechnik/50s/Funktechnik-1959-18.pdf"
+  },
+  {
+   "label": "Radiomuseum.org, Pertrix Nr. 235, the cell the catalogue lists for the P 1: 25 mm across, 47 to 49 mm long",
+   "url": "https://www.radiomuseum.org/r/varta_pertrix_nr_235.html"
   },
   {
    "label": "The Metropolitan Museum of Art, 2002.244a-e: measured size and weight of the tuner, the turntable and the carrier",
@@ -762,14 +770,14 @@
   {
    "id": "cell-box",
    "name": "Cell holder",
-   "detail": "a tray under the tone arm",
+   "detail": "walls on the floor of the base",
    "material": "plastic",
    "assembly": "tub"
   },
   {
    "id": "player-cans",
-   "name": "Mignon cells",
-   "detail": "four, zinc cans in paper jackets",
+   "name": "Baby cells",
+   "detail": "four, size C, zinc cans in paper jackets",
    "material": "zinc",
    "assembly": "tub"
   },
@@ -812,8 +820,8 @@
   600,
   760
  ],
- "pieces": 1348,
- "ledger": 36,
+ "pieces": 1352,
+ "ledger": 38,
  "size": [
   164.2,
   52.1,

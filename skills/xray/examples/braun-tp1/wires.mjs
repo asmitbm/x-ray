@@ -1,7 +1,7 @@
 import * as p from "../../kit/parts.mjs";
 import { PLAYER, RX, RY, RZ, at } from "./place.mjs";
 import { GRILLE, BOARD, SUB, GANG, DISC, ROD, CELLS, TIMER, WHEELS, PICKUP_JACK, TAGS, TAG_D, DEEP, WALL, pt } from "./radio.mjs";
-import { BOX, cellAt } from "./player.mjs";
+import { CELL, CELLS as BABY } from "./player.mjs";
 import { OUTLET, CLOCK } from "./carrier.mjs";
 import { place, spot, SHAFT_D, MOTOR } from "./drive.mjs";
 import { headFrame, LOWER, UPPER } from "./arm.mjs";
@@ -45,12 +45,12 @@ export function radioWires({ M, part }) {
 }
 
 export function playerWires({ M, part }) {
-  const { playerLeads, pickupLead } = part, K = BOX, d = K.d0 + 1.0 + K.r, floor = PLAYER.y1 - PLAYER.y0 - PLAYER.floor - 0.7, low = K.w0 - 2.7, plan = (t, r, dd) => place(t, r, dd);
-  M.add(lead([at(cellAt(0), low, d), at(cellAt(0) - 2.4, low - 3.2, d + 4.0), at(5.2, 66.0, floor - 0.5), at(4.7, 50.0, floor), at(4.7, 30.0, floor), at(5.2, 20.5, 33.0), at(7.4, 16.0, 22.0), at(9.6, 14.2, 12.6), at(10.4, CLOCK.w + 2.4, CLOCK.d + 3.35)]), playerLeads);
-  M.add(lead([at(8.6, CLOCK.w - 2.4, CLOCK.d + 2.1), at(6.6, CLOCK.w - 4.4, 13.0), at(4.6, 6.0, 26.0), at(3.3, 9.0, floor - 0.6), at(3.3, 30.0, floor), at(3.3, 110.0, floor), at(3.8, 141.5, floor), at(20.0, 145.3, floor), at(45.0, 143.0, floor - 0.4), at(58.0, 137.5, 35.0), at(64.0, 137.3, 30.0), at(69.4, 139.2, 20.0), at(72.3, 140.8, 12.6), at(72.3, 140.0, 9.4)]), playerLeads);
+  const { playerLeads, pickupLead } = part, floor = PLAYER.y1 - PLAYER.y0 - PLAYER.floor - 0.7, reach = CELL.long / 2 + CELL.gap, plan = (t, r, dd) => place(t, r, dd), last = BABY.right;
+  M.add(lead([at(BABY.across.u - reach + 0.6, BABY.across.w, 13.0), at(4.4, BABY.across.w - 0.2, 11.6), at(7.4, BABY.across.w - 0.8, 10.2), at(10.4, CLOCK.w + 2.4, CLOCK.d + 3.35)]), playerLeads);
+  M.add(lead([at(8.6, CLOCK.w - 2.4, CLOCK.d + 2.1), at(6.2, CLOCK.w - 3.4, 10.4), at(3.6, 14.0, 14.4), at(3.5, 30.0, 15.4), at(3.5, 80.0, 15.6), at(3.5, 122.0, 15.8), at(3.9, 138.5, 22.0), at(8.0, 143.6, 31.0), at(20.0, 145.3, floor), at(45.0, 143.0, floor - 0.4), at(58.0, 137.5, 35.0), at(64.0, 137.3, 30.0), at(69.4, 139.2, 20.0), at(72.3, 140.8, 12.6), at(72.3, 140.0, 9.4)]), playerLeads);
   M.add(lead([at(78.0, 140.0, 9.4), at(79.4, 143.4, 15.5), at(94.0, 144.6, 23.5), at(116.0, 141.6, 24.0), plan(15.5, MOTOR.r1 + 5.6, SHAFT_D + 1.4), plan(14.5, MOTOR.r1 + 2.5, SHAFT_D + 0.2)]), playerLeads);
   const turn = spot(-15.5, MOTOR.r1 + 6.0);
-  M.add(lead([plan(-14.5, MOTOR.r1 + 2.5, SHAFT_D + 0.2), at(turn[0], turn[1], SHAFT_D + 2.0), at(86.0, 133.0, 33.5), at(70.0, 129.5, floor), at(64.3, 112.0, floor), at(64.3, 86.0, floor), at(62.4, 77.6, 34.4), at(58.0, 74.4, 29.0), at(cellAt(3), low, d + 0.3)]), playerLeads);
+  M.add(lead([plan(-14.5, MOTOR.r1 + 2.5, SHAFT_D + 0.2), at(turn[0], turn[1], SHAFT_D + 2.0), at(86.0, 133.0, 33.5), at(70.0, 129.5, floor), at(64.3, 112.0, floor), at(64.3, 86.0, floor), at(62.0, 78.4, floor), at(54.0, 75.6, 35.2), at(last.u + 4.4, last.w - reach - 2.6, CELL.d + 5.6)]), playerLeads);
   const F = headFrame(), top = 1.4, mid = (UPPER.d1 + LOWER.d0) / 2;
   M.many(screened([F.point(8.4, 3.9, top - 4.55), F.point(3.0, 3.4, top - 5.2), at(55.2, 68.5, mid), at(55.2, 82.0, mid), at(55.6, 100.0, mid), at(54.6, 114.0, mid), at(49.5, 121.5, mid), at(44.0, 124.4, 11.6), at(38.0, 129.5, 10.4), at(28.0, 139.0, 9.6), at(16.0, 143.4, 9.4), at(10.4, OUTLET.w + 2.4, OUTLET.d + 3.75)]), pickupLead);
 }

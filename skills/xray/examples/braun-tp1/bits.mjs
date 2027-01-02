@@ -3,12 +3,12 @@ import { axisVector } from "../../kit/xray-kit.mjs";
 
 const add = (a, b, s = 1) => a.map((c, i) => c + b[i] * s);
 
-export function mignon(foot, axis, { r = 7.1, long = 50.5 } = {}) {
-  const a = axisVector(axis), at = (s) => add(foot, a, s), ring = (s0, s1, r1, r0, material, extra) => p.tube(at((s0 + s1) / 2), a, r1, r0, s1 - s0, material, extra), rod = (s0, s1, r1, material, extra) => p.cyl(at((s0 + s1) / 2), a, r1, s1 - s0, material, extra);
+export function dryCell(foot, axis, { r = 7.1, long = 50.5, rod: core = 2 } = {}) {
+  const a = axisVector(axis), k = long / 50.5, at = (s) => add(foot, a, s * k), ring = (s0, s1, r1, r0, material, extra) => p.tube(at((s0 + s1) / 2), a, r1, r0, (s1 - s0) * k, material, extra), rod = (s0, s1, r1, material, extra) => p.cyl(at((s0 + s1) / 2), a, r1, (s1 - s0) * k, material, extra);
   return {
-    can: [ring(0.5, 46.5, r - 0.35, r - 0.85, "zinc"), rod(0.1, 0.5, r - 0.35, "zinc"), ring(0.1, 48.6, r, r - 0.32, "paper", { density: 2 }), rod(0, 0.1, r - 1.2, "steel"), ring(46.5, 48.6, r - 0.4, 2.8, "paper", { density: 2 }), ring(48.6, 49.0, r - 0.3, 2.8, "steel", { density: 0.5 })],
-    mix: [ring(2.0, 40.5, r - 1.1, 2.02, "cathode", { density: 0.45, grams: 1.9 }), ring(40.5, 44.0, r - 0.8, 2.02, "rubber", { density: 0.7 })],
-    rod: [rod(2.6, 48.0, 2.0, "carbon"), ring(47.2, 49.6, 2.75, 2.0, "brass"), rod(49.6, long, 2.75, "brass")],
+    can: [ring(0.5, 46.5, r - 0.35, r - 0.85, "zinc"), rod(0.1, 0.5, r - 0.35, "zinc"), ring(0.1, 48.6, r, r - 0.32, "paper", { density: 2 }), rod(0, 0.1, r - 1.2, "steel"), ring(46.5, 48.6, r - 0.4, core + 0.8, "paper", { density: 2 }), ring(48.6, 49.0, r - 0.3, core + 0.8, "steel", { density: 0.5 })],
+    mix: [ring(2.0, 40.5, r - 1.1, core + 0.02, "cathode", { density: 0.45, grams: 1.9 }), ring(40.5, 44.0, r - 0.8, core + 0.02, "rubber", { density: 0.7 })],
+    rod: [rod(2.6, 48.0, core, "carbon"), ring(47.2, 49.6, core + 0.75, core, "brass"), rod(49.6, 50.5, core + 0.75, "brass")],
   };
 }
 
